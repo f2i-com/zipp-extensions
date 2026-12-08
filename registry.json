@@ -1,8 +1,8 @@
 {
   "$schema": "./schemas/registry.schema.json",
   "schemaVersion": 1,
-  "sequence": 1,
-  "updatedAt": "2026-12-09T00:00:00Z",
+  "sequence": 2,
+  "updatedAt": "2026-12-08T23:12:56Z",
   "repository": "https://github.com/f2i-com/zipp-extensions",
   "license": "LicenseRef-ZIPP-Runtime-Proprietary",
   "licensing": {
@@ -19,5 +19,82 @@
     "userCodeUnencumbered": true
   },
   "revokedReleases": [],
-  "runtimes": {}
+  "runtimes": {
+    "zipp-dotnet": {
+      "version": "0.0.1",
+      "adapterApiVersion": 1,
+      "tag": "dotnet-v0.0.1",
+      "archiveFile": "zipp-dotnet-0.0.1.zip",
+      "archiveBytes": 2625957,
+      "archiveSha256": "7acaf6748ba9b2ef66450b1cd3c6539a85cac7664091866996787c114611f03b",
+      "manifestSha256": "f8eed4934ddfc12a710c4ff5fe833f1d6dbf4caed521ade7e1ce08f3536093e6",
+      "sumsSha256": "a8a2b64ce5226b81f2a4946dea4c4c48fd6b390b8600ac67d3b815429b8411e2",
+      "signatureKeyId": "zipp-ext-release-2026-1",
+      "publishedAt": "2026-12-08T22:29:59Z",
+      "sourceCommit": "656152656adecc09b9feaca446367a15c8276553",
+      "wasmRawBytes": 1735590,
+      "wasmBrotliBytes": 553617,
+      "formats": [
+        "pe-managed",
+        "vb6"
+      ],
+      "optionalModules": [
+        "vb6"
+      ],
+      "license": "LicenseRef-ZIPP-Runtime-Proprietary",
+      "licensing": {
+        "nonCommercialDevelopment": true,
+        "commercialEvaluationPermitted": true,
+        "permittedDevelopmentHosts": [
+          "softn",
+          "oaiy"
+        ],
+        "commercialLicenseRequired": true,
+        "commercialLicensingUrl": "https://formlogic.com",
+        "redistributionRequiresPermission": true,
+        "sourceAvailable": false,
+        "userCodeUnencumbered": true
+      },
+      "experimental": false,
+      "releases": {
+        "0.0.1": {
+          "version": "0.0.1",
+          "adapterApiVersion": 1,
+          "tag": "dotnet-v0.0.1",
+          "archiveFile": "zipp-dotnet-0.0.1.zip",
+          "archiveBytes": 2625957,
+          "archiveSha256": "7acaf6748ba9b2ef66450b1cd3c6539a85cac7664091866996787c114611f03b",
+          "manifestSha256": "f8eed4934ddfc12a710c4ff5fe833f1d6dbf4caed521ade7e1ce08f3536093e6",
+          "sumsSha256": "a8a2b64ce5226b81f2a4946dea4c4c48fd6b390b8600ac67d3b815429b8411e2",
+          "signatureKeyId": "zipp-ext-release-2026-1",
+          "publishedAt": "2026-12-08T22:29:59Z",
+          "sourceCommit": "656152656adecc09b9feaca446367a15c8276553",
+          "wasmRawBytes": 1735590,
+          "wasmBrotliBytes": 553617,
+          "formats": [
+            "pe-managed",
+            "vb6"
+          ],
+          "optionalModules": [
+            "vb6"
+          ],
+          "license": "LicenseRef-ZIPP-Runtime-Proprietary",
+          "licensing": {
+            "nonCommercialDevelopment": true,
+            "commercialEvaluationPermitted": true,
+            "permittedDevelopmentHosts": [
+              "softn",
+              "oaiy"
+            ],
+            "commercialLicenseRequired": true,
+            "commercialLicensingUrl": "https://formlogic.com",
+            "redistributionRequiresPermission": true,
+            "sourceAvailable": false,
+            "userCodeUnencumbered": true
+          },
+          "experimental": false
+        }
+      }
+    }
+  }
 }
