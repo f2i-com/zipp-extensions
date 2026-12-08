@@ -17,7 +17,7 @@ No runtime extension claims arbitrary compatibility with every Windows EXE, Flas
 ## `zipp-android` (APK / DEX / JAR)
 
 - **Supported input kinds:** `apk`, `dex`, `jar`.
-- **Execution model:** Dedicated Web Worker (`worker.js`) compiling DEX/JVM bytecode onto pinned `zipp-vm` (`v0.0.46`) with Canvas host renderer and bounded state snapshots.
+- **Execution model:** Dedicated Web Worker (`worker.js`) compiling DEX/JVM bytecode onto pinned `zipp-vm` (`v0.0.48`) with Canvas host renderer and bounded state snapshots.
 - **Known limits:** Native JNI `.so` libraries (ARM/x86), Google Play Services, background system services, Android hardware drivers, and WebView engines are unsupported. Android manifest permissions do **not** automatically grant browser capabilities.
 
 ## `zipp-ios` (**Experimental Research Runtime**)

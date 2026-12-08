@@ -32,8 +32,8 @@ Compiled `.wasm` packs are published as **immutable GitHub Release ZIPs** (never
 | Runtime ID | Tag Prefix | Input Formats | Status | Internal ZIPP Baseline |
 | :--- | :--- | :--- | :--- | :--- |
 | `zipp-dotnet` | `dotnet-vX.Y.Z` | `.exe`/`.dll` (`pe-managed`, optional lazy `vb6`, optional `zbc`) | Alpha / Experimental (documented subset) | Standalone CIL VM (optional ZBC via `zipp-vm`) |
-| `zipp-flash` | `flash-vX.Y.Z` | `.swf` (`swf`, AVM1/AVM2), `.zbc` | Alpha / Experimental player runtime (decompiler/IDE excluded) | Pinned independently (`v0.0.46`) |
-| `zipp-android` | `android-vX.Y.Z` | `.apk`, `.dex`, `.jar` | Alpha / Experimental (documented JVM/Android subset) | Pinned independently (`v0.0.46`) |
+| `zipp-flash` | `flash-vX.Y.Z` | `.swf` (`swf`, AVM1/AVM2), `.zbc` | Alpha / Experimental player runtime (decompiler/IDE excluded) | Pinned independently (`v0.0.48`) |
+| `zipp-android` | `android-vX.Y.Z` | `.apk`, `.dex`, `.jar` | Alpha / Experimental (documented JVM/Android subset) | Pinned independently (`v0.0.48`) |
 | `zipp-ios` | `ios-vX.Y.Z` | Unencrypted authorized `.ipa` / Mach-O ARM64 | **Alpha / Experimental** (`experimental: true`, requires opt-in) | Standalone ARM64 interpreter |
 
 > All runtimes are currently early alpha (`0.0.x`). No runtime claims arbitrary compatibility with all Windows EXEs, Flash SWFs, Android APKs, or iOS IPAs. See [docs/compatibility.md](docs/compatibility.md).
