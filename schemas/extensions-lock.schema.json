@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/f2i-com/zipp-extensions/schemas/extensions-lock.schema.json",
+  "title": "SoftN Extensions Lock File (extensions.lock.json)",
+  "description": "Consumer lock file selecting exact verified runtime extension pack versions and SHA-256 digests. Prevents silent substitution during build-time staging.",
+  "type": "object",
+  "required": ["lockVersion", "registry", "license", "trustedKeys", "runtimes"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "$comment": { "type": "string" },
+    "lockVersion": { "const": 1 },
+    "registry": {
+      "type": "object",
+      "required": ["repository", "minSequence"],
+      "additionalProperties": false,
+      "properties": {
+        "repository": {
+          "type": "string",
+          "pattern": "^https://github\\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+        },
+        "minSequence": { "type": "integer", "minimum": 0 },
+        "registrySha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" }
+      }
+    },
+    "license": {
+      "const": "LicenseRef-ZIPP-Runtime-Proprietary"
+    },
+    "trustedKeys": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["keyId", "algorithm", "publicKeyBase64Url", "status"],
+        "additionalProperties": false,
+        "properties": {
+          "keyId": { "type": "string", "minLength": 1 },
+          "algorithm": { "const": "Ed25519" },
+          "publicKeyBase64Url": { "type": ["string", "null"], "pattern": "^[A-Za-z0-9_-]{43}$" },
+          "status": { "type": "string", "enum": ["active", "pending-owner-provisioning", "revoked"] }
+        }
+      }
+    },
+    "runtimes": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "zipp-dotnet": { "$ref": "#/$defs/lockedRuntime" },
+        "zipp-flash": { "$ref": "#/$defs/lockedRuntime" },
+        "zipp-android": { "$ref": "#/$defs/lockedRuntime" },
+        "zipp-ios": { "$ref": "#/$defs/lockedRuntime" }
+      }
+    }
+  },
+  "$defs": {
+    "lockedRuntime": {
+      "type": "object",
+      "required": [
+        "enabled",
+        "version",
+        "adapterApiVersion",
+        "tag",
+        "archiveFile",
+        "archiveSha256",
+        "manifestSha256",
+        "license",
+        "licensing",
+        "experimental"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.-]+)?$" },
+        "adapterApiVersion": { "type": "integer", "minimum": 1 },
+        "tag": { "type": "string", "minLength": 1 },
+        "source": { "type": "string", "minLength": 1 },
+        "archiveFile": { "type": "string", "minLength": 1 },
+        "archiveBytes": { "type": ["integer", "null"], "minimum": 1 },
+        "archiveSha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" },
+        "manifestSha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" },
+        "sumsSha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" },
+        "signatureKeyId": { "type": ["string", "null"] },
+        "optionalModules": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "formats": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "license": { "const": "LicenseRef-ZIPP-Runtime-Proprietary" },
+        "licensing": {
+          "type": "object",
+          "required": [
+            "nonCommercialDevelopment",
+            "permittedDevelopmentHosts",
+            "commercialLicenseRequired",
+            "commercialLicensingUrl",
+            "redistributionRequiresPermission",
+            "sourceAvailable"
+          ],
+          "properties": {
+            "nonCommercialDevelopment": { "type": "boolean" },
+            "commercialEvaluationPermitted": { "type": "boolean" },
+            "permittedDevelopmentHosts": { "type": "array", "items": { "type": "string" } },
+            "commercialLicenseRequired": { "type": "boolean" },
+            "commercialLicensingUrl": { "type": "string", "format": "uri" },
+            "redistributionRequiresPermission": { "type": "boolean" },
+            "sourceAvailable": { "const": false },
+            "userCodeUnencumbered": { "type": "boolean" }
+          }
+        },
+        "experimental": { "type": "boolean" },
+        "notes": { "type": "string" }
+      }
+    }
+  }
+}

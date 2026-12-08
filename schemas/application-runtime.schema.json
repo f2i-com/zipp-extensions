@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/f2i-com/zipp-extensions/schemas/application-runtime.schema.json",
+  "title": "SoftN Bundle applicationRuntime Block",
+  "description": "Optional manifest.json block instructing @softn/container to launch a guest application inside an allowlisted sibling ZIPP runtime extension rather than HTML web discovery. Remote URLs and guest-supplied adapters are forbidden.",
+  "type": "object",
+  "required": ["id", "adapterApiVersion", "entry"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "enum": ["zipp-dotnet", "zipp-flash", "zipp-android", "zipp-ios"],
+      "description": "Allowlisted sibling runtime identifier resolved exclusively through the host's verified extensions lock."
+    },
+    "adapterApiVersion": {
+      "const": 1,
+      "description": "Required common RuntimeAdapter contract version."
+    },
+    "entry": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024,
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.?($|/))(?!.*\\\\)(?!.*:).+$",
+      "description": "Normalized relative path to the guest application binary inside the .softn archive (e.g. app/Inventory.exe)."
+    },
+    "runtimeVersion": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.-]+)?$",
+      "description": "Optional recorded exact compatible runtime version for export reproducibility (informational; host lock governs resolution)."
+    },
+    "format": {
+      "type": "string",
+      "enum": ["pe-managed", "vb6", "swf", "zbc", "apk", "dex", "jar", "ipa", "macho-arm64"],
+      "description": "Optional declared binary format hint (verified by signature inspection before loading)."
+    },
+    "optionalModules": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9-]{0,31}$"
+      },
+      "uniqueItems": true,
+      "description": "Optional lazy runtime submodules requested (e.g. ['vb6'] for Classic VB6)."
+    },
+    "args": {
+      "type": "array",
+      "maxItems": 64,
+      "items": { "type": "string", "maxLength": 1024 }
+    },
+    "display": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "width": { "type": "integer", "minimum": 64, "maximum": 4096 },
+        "height": { "type": "integer", "minimum": 64, "maximum": 4096 },
+        "scale": { "type": "number", "minimum": 0.5, "maximum": 4 },
+        "darkMode": { "type": "boolean" },
+        "fitViewport": { "type": "boolean" }
+      }
+    },
+    "experimentalAcknowledged": {
+      "type": "boolean",
+      "description": "Required for experimental runtimes such as zipp-ios."
+    }
+  }
+}

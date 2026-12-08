@@ -1,0 +1,30 @@
+# Compiled runtime packs and archives belong ONLY in GitHub Releases, never committed to git.
+*.wasm
+*.wasm.br
+*.wasm.gz
+*.zip
+*.tar.gz
+*.zbc
+*.exe
+*.dll
+*.apk
+*.dex
+*.ipa
+*.swf
+
+# Private signing keys and entitlement keys MUST NEVER be committed.
+*.pem
+*.key
+*.priv
+*.secret
+.env
+.env.*
+keys/
+
+# Local build/staging caches
+dist/
+.cache/
+.tmp/
+node_modules/
+.DS_Store
+Thumbs.db

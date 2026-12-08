@@ -1,0 +1,64 @@
+name: Verify Registry & Distribution Contract
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  verify:
+    name: Verify registry, clean tree, and SDK tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '24'
+
+      - name: Verify registry schema, licensing metadata, and clean git tree
+        run: node scripts/verify-registry.mjs --check-tree
+
+      - name: Verify JSON schemas are valid JSON
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const path = require("node:path");
+            for (const f of fs.readdirSync("schemas").filter((n) => n.endsWith(".json"))) {
+              JSON.parse(fs.readFileSync(path.join("schemas", f), "utf8"));
+              console.log("Valid schema JSON:", f);
+            }
+            for (const f of fs.readdirSync("examples").filter((n) => n.endsWith(".json"))) {
+              JSON.parse(fs.readFileSync(path.join("examples", f), "utf8"));
+              console.log("Valid example JSON:", f);
+            }
+          '
+
+      - name: Run signing, pack verification, and entitlement unit tests
+        run: node --test scripts/verify.test.mjs
+
+      - name: Enforce signature when active release key is configured
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const keys = JSON.parse(fs.readFileSync("trusted-keys.json", "utf8")).keys || [];
+            const active = keys.filter((k) => k.status === "active" && k.publicKeyBase64Url);
+            if (active.length > 0) {
+              const { execFileSync } = require("node:child_process");
+              execFileSync(process.execPath, ["scripts/verify-registry.mjs", "--require-signature"], { stdio: "inherit" });
+            } else {
+              console.log("No active release-signing public key provisioned yet; skipping --require-signature.");
+            }
+          '

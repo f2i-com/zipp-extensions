@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "description": "Trusted Ed25519 release-signing public keys for verifying registry.json (registry.sig) and runtime-manifest.json (runtime-manifest.sig). Private keys are NEVER stored in this repository.",
+  "keys": [
+    {
+      "keyId": "zipp-ext-release-2026-1",
+      "algorithm": "Ed25519",
+      "purpose": "release-signing",
+      "status": "active",
+      "publicKeyBase64Url": "GbZ9wrpnTokQtWq2wOy-I7VwMiKsagBxdLvpi6Pj8Zg",
+      "validFrom": "2026-12-08T22:22:22Z",
+      "validUntil": null,
+      "notes": "Active Ed25519 release-signing public key. Corresponding private key is stored only in protected GitHub environment secret ZIPP_EXT_SIGNING_PRIVATE_KEY and owner offline backup."
+    }
+  ],
+  "entitlementKeys": [
+    {
+      "keyId": "zipp-ext-entitlement-2026-1",
+      "algorithm": "Ed25519",
+      "purpose": "commercial-entitlement",
+      "status": "pending-owner-provisioning",
+      "publicKeyBase64Url": null,
+      "validFrom": "2026-12-09T00:00:00Z",
+      "validUntil": null,
+      "notes": "Independent key separate from release-signing keys. Store the private key exclusively in the FormLogic / f2i.com licensing backend."
+    }
+  ],
+  "revokedKeys": []
+}

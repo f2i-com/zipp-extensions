@@ -1,0 +1,401 @@
+/**
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 f2i.com
+ *
+ * Self-contained unit & security vector tests for zipp-extensions.
+ */
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import zlib from 'node:zlib';
+import {
+  generateKeyPair,
+  sha256Hex,
+  signEntitlementClaims,
+  signRawBytes,
+  verifyRawBytes,
+} from './sign-artifact.mjs';
+import { PROPRIETARY_LICENSE, verifyPackBuffer } from './verify-pack.mjs';
+import { verifyRegistryBytes } from './verify-registry.mjs';
+import {
+  evaluateRuntimeEntitlement,
+  formatLicensingNotice,
+  hostnameMatchesRule,
+  normalizeHostname,
+  verifyDetachedSignature,
+  verifyEntitlementToken,
+} from '../sdk/runtime-loader.js';
+
+function makeZip(entries) {
+  const localParts = [];
+  const cdParts = [];
+  let offset = 0;
+  for (const { name, data, method = 8 } of entries) {
+    const nameBuf = Buffer.from(name, 'utf8');
+    const raw = Buffer.isBuffer(data) ? data : Buffer.from(data, 'utf8');
+    const crc = zlib.crc32(raw) >>> 0;
+    const comp = method === 8 ? zlib.deflateRawSync(raw) : raw;
+
+    const lh = Buffer.alloc(30);
+    lh.writeUInt32LE(0x04034b50, 0);
+    lh.writeUInt16LE(20, 4);
+    lh.writeUInt16LE(0x0800, 6);
+    lh.writeUInt16LE(method, 8);
+    lh.writeUInt32LE(crc, 14);
+    lh.writeUInt32LE(comp.length, 18);
+    lh.writeUInt32LE(raw.length, 22);
+    lh.writeUInt16LE(nameBuf.length, 26);
+    localParts.push(lh, nameBuf, comp);
+
+    const ch = Buffer.alloc(46);
+    ch.writeUInt32LE(0x02014b50, 0);
+    ch.writeUInt16LE(0x0314, 4);
+    ch.writeUInt16LE(20, 6);
+    ch.writeUInt16LE(0x0800, 8);
+    ch.writeUInt16LE(method, 10);
+    ch.writeUInt32LE(crc, 16);
+    ch.writeUInt32LE(comp.length, 20);
+    ch.writeUInt32LE(raw.length, 24);
+    ch.writeUInt16LE(nameBuf.length, 28);
+    ch.writeUInt32LE((0o100644 << 16) >>> 0, 38);
+    ch.writeUInt32LE(offset, 42);
+    cdParts.push(ch, nameBuf);
+
+    offset += lh.length + nameBuf.length + comp.length;
+  }
+  const cdBuf = Buffer.concat(cdParts);
+  const eocd = Buffer.alloc(22);
+  eocd.writeUInt32LE(0x06054b50, 0);
+  eocd.writeUInt16LE(entries.length, 8);
+  eocd.writeUInt16LE(entries.length, 10);
+  eocd.writeUInt32LE(cdBuf.length, 12);
+  eocd.writeUInt32LE(offset, 16);
+  return Buffer.concat([...localParts, cdBuf, eocd]);
+}
+
+function buildValidPack(overrides = {}, extraEntries = []) {
+  const adapter = Buffer.from('export function createRuntimeAdapter() { return { id: "zipp-dotnet", apiVersion: 1 }; }\n');
+  const lic = Buffer.from(`ZIPP Runtime Extensions (${PROPRIETARY_LICENSE})\n`);
+  const notices = Buffer.from('Third-party notices\n');
+  const manifest = {
+    manifestSchemaVersion: 1,
+    runtimeId: 'zipp-dotnet',
+    displayName: 'ZIPP-.NET',
+    runtimeVersion: '0.1.0',
+    adapterApiVersion: 1,
+    rendererProtocolVersion: 2,
+    sourceCommit: '0123456789abcdef0123456789abcdef01234567',
+    generatedAt: '2026-12-09T00:00:00Z',
+    internalEngines: { dotnetProfile: 'net48-winforms-v1' },
+    supportedInputKinds: ['pe-managed', 'vb6'],
+    requiredHostApis: ['Worker', 'WebAssembly'],
+    license: PROPRIETARY_LICENSE,
+    licensing: {
+      nonCommercialDevelopment: true,
+      commercialEvaluationPermitted: true,
+      permittedDevelopmentHosts: ['softn', 'oaiy'],
+      commercialLicenseRequired: true,
+      commercialLicensingUrl: 'https://formlogic.com',
+      redistributionRequiresPermission: true,
+      sourceAvailable: false,
+      userCodeUnencumbered: true,
+    },
+    noticeFiles: { license: 'LICENSE.txt', thirdPartyNotices: 'THIRD-PARTY-NOTICES.txt' },
+    experimental: false,
+    capabilities: { supported: ['storage'], defaultGranted: [] },
+    resourceDefaults: { maxStepsPerDispatch: 5_000_000, dispatchTimeoutMs: 15_000 },
+    entry: 'adapters/softn-adapter.js',
+    files: [
+      { path: 'adapters/softn-adapter.js', bytes: adapter.length, sha256: sha256Hex(adapter), role: 'adapter' },
+      { path: 'LICENSE.txt', bytes: lic.length, sha256: sha256Hex(lic), role: 'license' },
+      { path: 'THIRD-PARTY-NOTICES.txt', bytes: notices.length, sha256: sha256Hex(notices), role: 'notices' },
+    ],
+    ...overrides,
+  };
+  const manifestBytes = Buffer.from(`${JSON.stringify(manifest, null, 2)}\n`, 'utf8');
+  const zip = makeZip([
+    { name: 'runtime-manifest.json', data: manifestBytes },
+    { name: 'adapters/softn-adapter.js', data: adapter },
+    { name: 'LICENSE.txt', data: lic },
+    { name: 'THIRD-PARTY-NOTICES.txt', data: notices },
+    ...extraEntries,
+  ]);
+  return { zip, manifestBytes, manifest };
+}
+
+test('Ed25519 detached signature verifies exact bytes in Node CLI and Web Crypto SDK', async () => {
+  const { publicRecord, privateKeyPem } = generateKeyPair('k-2026-test');
+  const payload = Buffer.from('{"hello":"world","seq":1}\n', 'utf8');
+  const sig = signRawBytes(payload, privateKeyPem, 'k-2026-test');
+
+  assert.equal(verifyRawBytes(payload, sig, [publicRecord]).valid, true);
+  assert.equal((await verifyDetachedSignature(new Uint8Array(payload), sig, [publicRecord])).valid, true);
+
+  // One whitespace change must break verification (exact UTF-8 bytes)
+  const altered = Buffer.from('{"hello": "world","seq":1}\n', 'utf8');
+  assert.equal(verifyRawBytes(altered, sig, [publicRecord]).valid, false);
+  assert.equal((await verifyDetachedSignature(new Uint8Array(altered), sig, [publicRecord])).valid, false);
+
+  // Revoked key is rejected
+  assert.equal(verifyRawBytes(payload, sig, [publicRecord], ['k-2026-test']).valid, false);
+  assert.equal((await verifyDetachedSignature(new Uint8Array(payload), sig, [publicRecord], ['k-2026-test'])).valid, false);
+
+  // Wrong key is rejected
+  const other = generateKeyPair('k-2026-test');
+  assert.equal(verifyRawBytes(payload, sig, [other.publicRecord]).valid, false);
+});
+
+test('verifyPackBuffer passes a valid signed pack and catches tampering/forbidden files', () => {
+  const { publicRecord, privateKeyPem } = generateKeyPair('rel-1');
+  const { zip, manifestBytes } = buildValidPack();
+  const sig = signRawBytes(manifestBytes, privateKeyPem, 'rel-1');
+
+  const ok = verifyPackBuffer(zip, {
+    signatureEnvelope: sig,
+    trustedKeys: [publicRecord],
+    requireSignature: true,
+    expectedRuntime: 'zipp-dotnet',
+    expectedVersion: '0.1.0',
+  });
+  assert.equal(ok.ok, true, ok.errors.join('; '));
+
+  // Missing signature when required
+  const noSig = verifyPackBuffer(zip, { requireSignature: true });
+  assert.equal(noSig.ok, false);
+
+  // Unexpected unlisted file
+  const withExtra = buildValidPack({}, [{ name: 'sneaky.js', data: 'console.log(1);' }]);
+  assert.equal(verifyPackBuffer(withExtra.zip).ok, false);
+
+  // Forbidden Rust source file
+  const withRs = buildValidPack({}, [{ name: 'src/lib.rs', data: 'fn main() {}' }]);
+  const rsRes = verifyPackBuffer(withRs.zip);
+  assert.equal(rsRes.ok, false);
+  assert.ok(rsRes.errors.some((e) => /Forbidden file/.test(e)));
+
+  // Path traversal rejected
+  const traversalZip = makeZip([{ name: '../escape.js', data: 'bad' }]);
+  assert.equal(verifyPackBuffer(traversalZip).ok, false);
+
+  // Case-insensitive collision rejected
+  const collideZip = makeZip([
+    { name: 'Worker.js', data: 'a' },
+    { name: 'worker.js', data: 'b' },
+  ]);
+  const colRes = verifyPackBuffer(collideZip);
+  assert.equal(colRes.ok, false);
+  assert.ok(colRes.errors.some((e) => /collision/i.test(e)));
+
+  // Non-experimental zipp-ios rejected
+  const badIos = buildValidPack({ runtimeId: 'zipp-ios', experimental: false });
+  assert.equal(verifyPackBuffer(badIos.zip).ok, false);
+
+  // Secret leakage caught
+  const withSecret = buildValidPack({}, [{ name: 'notes.txt', data: '-----BEGIN PRIVATE KEY-----\nabc' }]);
+  const secRes = verifyPackBuffer(withSecret.zip);
+  assert.equal(secRes.ok, false);
+  assert.ok(secRes.errors.some((e) => /Potential secret/.test(e)));
+});
+
+test('verifyRegistryBytes enforces monotonic sequence and proprietary licence', () => {
+  const { publicRecord, privateKeyPem } = generateKeyPair('rel-1');
+  const regBytes = Buffer.from(JSON.stringify({
+    schemaVersion: 1,
+    sequence: 5,
+    updatedAt: '2026-12-09T00:00:00Z',
+    repository: 'https://github.com/f2i-com/zipp-extensions',
+    license: PROPRIETARY_LICENSE,
+    licensing: {
+      nonCommercialDevelopment: true,
+      commercialEvaluationPermitted: true,
+      permittedDevelopmentHosts: ['softn', 'oaiy'],
+      commercialLicenseRequired: true,
+      commercialLicensingUrl: 'https://formlogic.com',
+      redistributionRequiresPermission: true,
+      sourceAvailable: false,
+      userCodeUnencumbered: true,
+    },
+    runtimes: {},
+  }));
+  const sig = signRawBytes(regBytes, privateKeyPem, 'rel-1');
+
+  assert.equal(verifyRegistryBytes(regBytes, { signatureEnvelope: sig, trustedKeys: [publicRecord], minSequence: 5, requireSignature: true }).ok, true);
+  assert.equal(verifyRegistryBytes(regBytes, { minSequence: 6 }).ok, false);
+});
+
+test('entitlement verification enforces free non-commercial, evaluation, domain, audience, expiry & offline grace', async () => {
+  assert.equal(normalizeHostname('https://App.Example.COM:8443/path'), 'app.example.com');
+  assert.equal(hostnameMatchesRule('app.example.com', 'app.example.com'), true);
+  assert.equal(hostnameMatchesRule('sub.example.com', '*.example.com'), true);
+  assert.equal(hostnameMatchesRule('a.b.example.com', '*.example.com'), false);
+  assert.equal(hostnameMatchesRule('evil.com', '*'), false);
+  assert.equal(hostnameMatchesRule('foo.com', '*.com'), false);
+
+  // Free personal use in SoftN and OAIY
+  const freeSoftn = await evaluateRuntimeEntitlement({
+    runtimeId: 'zipp-dotnet',
+    hostKind: 'softn',
+    usageMode: 'personal-noncommercial',
+  });
+  assert.equal(freeSoftn.allowed, true);
+  assert.equal(freeSoftn.mode, 'free-noncommercial');
+
+  const freeOaiy = await evaluateRuntimeEntitlement({
+    runtimeId: 'zipp-flash',
+    hostKind: 'oaiy',
+    usageMode: 'educational',
+  });
+  assert.equal(freeOaiy.allowed, true);
+  assert.equal(freeOaiy.mode, 'free-noncommercial');
+
+  // Commercial evaluation in SoftN
+  const evalSoftn = await evaluateRuntimeEntitlement({
+    runtimeId: 'zipp-android',
+    hostKind: 'softn',
+    usageMode: 'commercial-evaluation',
+  });
+  assert.equal(evalSoftn.allowed, true);
+  assert.equal(evalSoftn.mode, 'commercial-evaluation');
+
+  // Commercial production without token is denied
+  const deniedProd = await evaluateRuntimeEntitlement({
+    runtimeId: 'zipp-dotnet',
+    hostKind: 'formlogic',
+    usageMode: 'commercial-production',
+    hostname: 'app.acme.com',
+  });
+  assert.equal(deniedProd.allowed, false);
+  assert.equal(deniedProd.mode, 'denied');
+
+  // Valid signed token
+  const { publicRecord, privateKeyPem } = generateKeyPair('ent-1', 'commercial-entitlement');
+  const now = 1_800_000_000;
+  const token = signEntitlementClaims(
+    {
+      tokenVersion: 1,
+      iss: 'https://formlogic.com',
+      aud: 'self-hosted',
+      licenseId: 'LIC-2026-0001',
+      customerId: 'CUST-ACME',
+      licenseIdentifier: PROPRIETARY_LICENSE,
+      usageClass: 'commercial-self-hosted',
+      allowedRuntimes: ['zipp-dotnet'],
+      allowedModules: ['vb6'],
+      allowedDomains: ['app.acme.com', '*.staging.acme.com'],
+      iat: now - 60,
+      exp: now + 3600,
+      offlineGraceSeconds: 86400,
+    },
+    privateKeyPem,
+    'ent-1'
+  );
+
+  const okProd = await evaluateRuntimeEntitlement({
+    runtimeId: 'zipp-dotnet',
+    hostKind: 'self-hosted',
+    usageMode: 'commercial-production',
+    hostname: 'app.acme.com',
+    optionalModules: ['vb6'],
+    token,
+    trustedKeys: [publicRecord],
+    nowUnixSeconds: now,
+  });
+  assert.equal(okProd.allowed, true);
+  assert.equal(okProd.mode, 'commercial-entitled');
+
+  // Wrong domain fails
+  const wrongDomain = await verifyEntitlementToken(token, [publicRecord], {
+    runtimeId: 'zipp-dotnet',
+    audience: 'self-hosted',
+    hostname: 'evil.example.org',
+    nowUnixSeconds: now,
+  });
+  assert.equal(wrongDomain.valid, false);
+
+  // Wrong audience fails
+  const wrongAud = await verifyEntitlementToken(token, [publicRecord], {
+    runtimeId: 'zipp-dotnet',
+    audience: 'oem',
+    hostname: 'app.acme.com',
+    nowUnixSeconds: now,
+  });
+  assert.equal(wrongAud.valid, false);
+
+  // Wrong runtime fails
+  const wrongRt = await verifyEntitlementToken(token, [publicRecord], {
+    runtimeId: 'zipp-flash',
+    audience: 'self-hosted',
+    hostname: 'app.acme.com',
+    nowUnixSeconds: now,
+  });
+  assert.equal(wrongRt.valid, false);
+
+  // Expired online fails, expired within offline grace succeeds offline
+  const expOnline = await verifyEntitlementToken(token, [publicRecord], {
+    runtimeId: 'zipp-dotnet',
+    audience: 'self-hosted',
+    hostname: 'app.acme.com',
+    nowUnixSeconds: now + 7200,
+    offline: false,
+  });
+  assert.equal(expOnline.valid, false);
+
+  const expOfflineGrace = await verifyEntitlementToken(token, [publicRecord], {
+    runtimeId: 'zipp-dotnet',
+    audience: 'self-hosted',
+    hostname: 'app.acme.com',
+    nowUnixSeconds: now + 7200,
+    offline: true,
+  });
+  assert.equal(expOfflineGrace.valid, true);
+  assert.equal(expOfflineGrace.inOfflineGrace, true);
+
+  // Licensing notice includes key statements
+  const notice = formatLicensingNotice('zipp-ios', undefined, true);
+  assert.match(notice, /LicenseRef-ZIPP-Runtime-Proprietary/);
+  assert.match(notice, /EXPERIMENTAL/);
+  assert.match(notice, /Apache-2\.0/);
+
+  // IPv6 host normalization & NaN timestamp / usageClass hardening
+  assert.equal(normalizeHostname('https://[::1]:8443/app'), '::1');
+  assert.equal(normalizeHostname('[::1]:8443'), '::1');
+  assert.equal(normalizeHostname('2001:db8::1'), '2001:db8::1');
+  const nanNow = await verifyEntitlementToken(token, [publicRecord], {
+    runtimeId: 'zipp-dotnet',
+    audience: 'self-hosted',
+    hostname: 'app.acme.com',
+    nowUnixSeconds: Number.NaN,
+  });
+  assert.equal(nanNow.valid, false);
+  const devToken = signEntitlementClaims(
+    {
+      tokenVersion: 1,
+      iss: 'https://formlogic.com',
+      aud: 'self-hosted',
+      licenseId: 'LIC-2026-DEV',
+      customerId: 'CUST-ACME',
+      licenseIdentifier: PROPRIETARY_LICENSE,
+      usageClass: 'commercial-dev',
+      allowedRuntimes: ['zipp-dotnet'],
+      iat: now - 60,
+      exp: now + 3600,
+    },
+    privateKeyPem,
+    'ent-1'
+  );
+  const devOnProd = await evaluateRuntimeEntitlement({
+    runtimeId: 'zipp-dotnet',
+    hostKind: 'self-hosted',
+    usageMode: 'commercial-production',
+    token: devToken,
+    trustedKeys: [publicRecord],
+    nowUnixSeconds: now,
+  });
+  assert.equal(devOnProd.allowed, false);
+  const missingModules = await verifyEntitlementToken(devToken, [publicRecord], {
+    runtimeId: 'zipp-dotnet',
+    audience: 'self-hosted',
+    optionalModules: ['vb6'],
+    nowUnixSeconds: now,
+  });
+  assert.equal(missingModules.valid, false);
+});

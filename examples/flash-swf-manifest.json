@@ -1,0 +1,17 @@
+{
+  "engine": 2,
+  "name": "Sample Vector Clock",
+  "version": "1.0.0",
+  "description": "Authorised SWF animation/game running inside ZIPP-Flash player runtime.",
+  "main": "app/vector_clock.swf",
+  "applicationRuntime": {
+    "id": "zipp-flash",
+    "adapterApiVersion": 1,
+    "entry": "app/vector_clock.swf",
+    "format": "swf",
+    "display": {
+      "width": 640,
+      "height": 480
+    }
+  }
+}

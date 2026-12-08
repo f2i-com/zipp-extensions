@@ -1,0 +1,16 @@
+{
+  "engine": 2,
+  "name": "Sample WinForms Inventory",
+  "version": "1.0.0",
+  "description": "Authorised managed .NET WinForms application packaged for SoftN.",
+  "main": "app/Inventory.exe",
+  "applicationRuntime": {
+    "id": "zipp-dotnet",
+    "adapterApiVersion": 1,
+    "entry": "app/Inventory.exe",
+    "format": "pe-managed",
+    "display": {
+      "fitViewport": true
+    }
+  }
+}

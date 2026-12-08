@@ -1,0 +1,19 @@
+{
+  "engine": 2,
+  "name": "Sample iOS Counter (Experimental)",
+  "version": "1.0.0",
+  "description": "Authorised, unencrypted ARM64 iOS binary targeting the experimental ZIPP-iOS subset.",
+  "main": "app/CounterApp.ipa",
+  "applicationRuntime": {
+    "id": "zipp-ios",
+    "adapterApiVersion": 1,
+    "entry": "app/CounterApp.ipa",
+    "format": "ipa",
+    "display": {
+      "width": 390,
+      "height": 844,
+      "scale": 2
+    },
+    "experimentalAcknowledged": true
+  }
+}

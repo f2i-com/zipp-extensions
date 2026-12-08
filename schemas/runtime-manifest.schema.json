@@ -1,0 +1,223 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/f2i-com/zipp-extensions/schemas/runtime-manifest.schema.json",
+  "title": "ZIPP Runtime Extension Manifest",
+  "description": "Common distribution manifest included inside every ZIPP runtime extension archive and signed separately as runtime-manifest.sig. Never includes a self-referential hash of runtime-manifest.json in files[].",
+  "type": "object",
+  "required": [
+    "manifestSchemaVersion",
+    "runtimeId",
+    "displayName",
+    "runtimeVersion",
+    "adapterApiVersion",
+    "sourceCommit",
+    "generatedAt",
+    "internalEngines",
+    "supportedInputKinds",
+    "requiredHostApis",
+    "license",
+    "licensing",
+    "noticeFiles",
+    "experimental",
+    "capabilities",
+    "resourceDefaults",
+    "entry",
+    "files"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "manifestSchemaVersion": { "const": 1 },
+    "runtimeId": {
+      "type": "string",
+      "enum": ["zipp-dotnet", "zipp-flash", "zipp-android", "zipp-ios"]
+    },
+    "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "summary": { "type": "string", "maxLength": 400 },
+    "runtimeVersion": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.-]+)?$"
+    },
+    "adapterApiVersion": { "type": "integer", "minimum": 1 },
+    "rendererProtocolVersion": { "type": ["integer", "null"], "minimum": 1 },
+    "sourceCommit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "generatedAt": { "type": "string", "format": "date-time" },
+    "internalEngines": {
+      "type": "object",
+      "description": "Pinned internal engine and toolchain versions recorded for provenance (extensions evolve independently from SoftN core's ZIPP version).",
+      "additionalProperties": { "type": ["string", "null"] }
+    },
+    "supportedInputKinds": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    },
+    "supportedSubsetSummary": { "type": "string", "maxLength": 800 },
+    "unsupportedFeatures": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "requiredHostApis": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    },
+    "license": {
+      "const": "LicenseRef-ZIPP-Runtime-Proprietary"
+    },
+    "licensing": {
+      "type": "object",
+      "required": [
+        "nonCommercialDevelopment",
+        "permittedDevelopmentHosts",
+        "commercialLicenseRequired",
+        "commercialLicensingUrl",
+        "redistributionRequiresPermission",
+        "sourceAvailable"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "nonCommercialDevelopment": { "type": "boolean" },
+        "commercialEvaluationPermitted": { "type": "boolean" },
+        "permittedDevelopmentHosts": {
+          "type": "array",
+          "items": { "type": "string", "enum": ["softn", "oaiy"] },
+          "uniqueItems": true
+        },
+        "commercialLicenseRequired": { "type": "boolean" },
+        "commercialLicensingUrl": { "type": "string", "format": "uri" },
+        "redistributionRequiresPermission": { "type": "boolean" },
+        "sourceAvailable": { "const": false },
+        "userCodeUnencumbered": { "type": "boolean" }
+      }
+    },
+    "noticeFiles": {
+      "type": "object",
+      "required": ["license", "thirdPartyNotices"],
+      "additionalProperties": false,
+      "properties": {
+        "license": { "const": "LICENSE.txt" },
+        "thirdPartyNotices": { "const": "THIRD-PARTY-NOTICES.txt" }
+      }
+    },
+    "experimental": { "type": "boolean" },
+    "experimentalNotice": { "type": ["string", "null"], "maxLength": 400 },
+    "executionModel": {
+      "type": "string",
+      "enum": ["dedicated-worker", "worker-with-canvas-host", "hybrid-worker-pending"]
+    },
+    "capabilities": {
+      "type": "object",
+      "required": ["supported", "defaultGranted"],
+      "additionalProperties": false,
+      "properties": {
+        "supported": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        },
+        "defaultGranted": {
+          "type": "array",
+          "maxItems": 0,
+          "description": "Default-deny rule: extensions must never receive automatic privileged capabilities."
+        },
+        "stateSnapshot": { "type": "boolean" },
+        "semanticUiTree": { "type": "boolean" },
+        "audioOutput": { "type": "boolean" },
+        "canvasRendering": { "type": "boolean" },
+        "workerOffscreenCanvas": { "type": "boolean" }
+      }
+    },
+    "resourceDefaults": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "maxStepsPerDispatch": { "type": "integer", "minimum": 1 },
+        "dispatchTimeoutMs": { "type": "integer", "minimum": 100 },
+        "maxMemoryBytes": { "type": "integer", "minimum": 1048576 },
+        "maxGuestPackageBytes": { "type": "integer", "minimum": 1024 },
+        "maxStorageBytes": { "type": "integer", "minimum": 0 },
+        "maxConcurrentSessions": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "entry": {
+      "type": "string",
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))[A-Za-z0-9_./-]+\\.m?js$"
+    },
+    "workerEntry": {
+      "type": ["string", "null"],
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))[A-Za-z0-9_./-]+\\.m?js$"
+    },
+    "optionalModules": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["description", "lazy", "files"],
+        "additionalProperties": false,
+        "properties": {
+          "description": { "type": "string" },
+          "lazy": { "type": "boolean" },
+          "files": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    },
+    "sizes": {
+      "type": "object",
+      "additionalProperties": { "type": "integer", "minimum": 0 }
+    },
+    "sourceBundleManifest": {
+      "type": ["string", "null"],
+      "description": "Optional runtime-specific input manifest preserved for traceability (e.g. bundle-manifest.json for zipp-dotnet)."
+    },
+    "files": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["path", "bytes", "sha256"],
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "type": "string",
+            "not": { "enum": ["runtime-manifest.json", "runtime-manifest.sig"] },
+            "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*\\\\)[A-Za-z0-9_.@/-]+$"
+          },
+          "bytes": { "type": "integer", "minimum": 0 },
+          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "role": {
+            "type": "string",
+            "enum": [
+              "adapter",
+              "host",
+              "worker",
+              "renderer",
+              "storage",
+              "wasm-glue",
+              "wasm",
+              "wasm-br",
+              "wasm-gz",
+              "style",
+              "types",
+              "metadata",
+              "license",
+              "notices",
+              "asset"
+            ]
+          },
+          "contentEncoding": { "type": ["string", "null"], "enum": ["br", "gzip", null] },
+          "uncompressedPath": { "type": ["string", "null"] },
+          "uncompressedSha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" },
+          "optionalModule": { "type": ["string", "null"] }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "engine": 2,
+  "name": "Sample Android Utility",
+  "version": "1.0.0",
+  "description": "Authorised pure-DEX Android APK targeting the ZIPP-Android supported subset.",
+  "main": "app/utility.apk",
+  "applicationRuntime": {
+    "id": "zipp-android",
+    "adapterApiVersion": 1,
+    "entry": "app/utility.apk",
+    "format": "apk",
+    "display": {
+      "width": 360,
+      "height": 640,
+      "darkMode": false
+    }
+  }
+}

@@ -1,0 +1,32 @@
+THIRD-PARTY OPEN-SOURCE NOTICES — f2i-com/zipp-extensions
+
+This repository contains zero compiled runtime binaries inside its Git tree.
+Each compiled runtime release ZIP published under GitHub Releases contains a
+per-pack `THIRD-PARTY-NOTICES.txt` generated from that runtime's exact locked
+`Cargo.lock` dependency graph (plus any vendored JS/CSS notices, if present)
+at the exact release commit.
+
+Common open-source components referenced across the distribution pipeline:
+
+1. ZIPP Extensions Public SDK, Schemas & Verification Scripts
+   - Licence: Apache-2.0 (see LICENSE-SDK)
+   - Copyright (c) 2026 f2i.com
+   - Dependencies: None (uses standard Web APIs / Node.js built-ins only)
+
+2. ZIPP Core VM (`zipp-vm`, `zipp-bytecode`, `zipp-plugin-api`, etc.)
+   - Repository: https://github.com/f2i-com/zipp.org
+   - Licence: Apache-2.0
+   - Embedded inside ZIPP-Flash, ZIPP-Android, and optional ZIPP-.NET ZBC sidecars
+
+3. XDB SQLite 3 WASM (`xdb`)
+   - Repository: https://github.com/f2i-com/xdb.org
+   - Note: Each runtime pack embeds its own pinned version's notices where used.
+
+4. Rust WASM Tooling & Runtime Crates (per release pack)
+   - Individual crate names, versions, authors/repositories, and SPDX licence
+     expressions (e.g. MIT, Apache-2.0, Zlib, BSD-3-Clause, Unicode-3.0) are
+     enumerated verbatim in each release archive's `THIRD-PARTY-NOTICES.txt`
+     and companion `sbom.json` generated during Stage 2 of the release pipeline.
+
+No proprietary Microsoft, Adobe, Google, Oracle, or Apple binaries, headers, or
+SDK frameworks are distributed in this repository or its release packs.

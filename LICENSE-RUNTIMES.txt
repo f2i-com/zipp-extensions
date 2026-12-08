@@ -1,0 +1,139 @@
+ZIPP RUNTIME EXTENSIONS PROPRIETARY LICENCE (DRAFT)
+Identifier: LicenseRef-ZIPP-Runtime-Proprietary
+Version: 1.0-draft (2026-12-09)
+Copyright (c) 2026 f2i.com. All Rights Reserved.
+
+===============================================================================
+IMPORTANT NOTICE — DRAFT PENDING FINAL OWNER / LEGAL APPROVAL
+This file implements the technical licensing terms specified for local staging
+and integration. Final legally binding licence terms MUST be reviewed and
+approved by the project owner (f2i.com) before public distribution of any
+proprietary runtime pack.
+===============================================================================
+
+1. SCOPE AND PROPRIETARY OWNERSHIP
+   This licence governs the compiled WebAssembly binaries, generated bindings,
+   Worker hosts, renderers, proprietary adapters, and associated binary runtime
+   pack components ("Proprietary Runtime Extensions") distributed via releases
+   of f2i-com/zipp-extensions for the following f2i.com runtimes:
+
+     - ZIPP-.NET (including optional Classic VB6 runtime submodule)
+     - ZIPP-Android
+     - ZIPP-Flash
+     - ZIPP-iOS (experimental research runtime)
+
+   The Proprietary Runtime Extensions and their underlying private source code
+   are proprietary to f2i.com ("Licensor"). Public availability of compiled
+   WebAssembly release artifacts in f2i-com/zipp-extensions does NOT make them
+   open source, source-available, or public domain. The private source code is
+   not published or licensed under this agreement.
+
+   This repository is a mixed-licence binary distribution and integration
+   catalogue. There is NO repository-wide open-source licence.
+
+2. OPEN-SOURCE COMPONENTS (CARVE-OUT)
+   The following components retain their own independent licences and are NOT
+   restricted by this proprietary licence:
+
+     - ZIPP Core (https://github.com/f2i-com/zipp.org) — Apache-2.0
+     - SoftN Core (https://github.com/f2i-com/softn.com) — Apache-2.0
+     - Explicitly open-source SDK, schemas, verification scripts, and
+       documentation in this repository — Apache-2.0 (see LICENSE-SDK)
+     - Third-party open-source libraries embedded in a runtime pack — see each
+       pack's THIRD-PARTY-NOTICES.txt
+
+   Nothing in this licence restricts standard open-source use of ZIPP Core or
+   SoftN Core (including commercial use of Apache-2.0 SoftN web and legacy-ui
+   containers) or overrides existing third-party licence rights.
+
+3. USER-CREATED APPLICATION CODE
+   Software, assets, and data authored or owned by you ("User Applications")
+   remain subject to their own ownership and licensing arrangements. Using the
+   Proprietary Runtime Extensions to develop, test, or execute a User
+   Application does NOT automatically impose proprietary licensing on your
+   User Application code.
+
+4. FREE NON-COMMERCIAL DEVELOPMENT LICENCE
+   Subject to compliance with this licence, Licensor grants you a revocable,
+   non-exclusive, non-transferable, royalty-free licence to:
+
+     (a) download and cache unmodified Proprietary Runtime Extensions solely
+         for authorised offline and online development and testing;
+     (b) execute supported applications locally inside SoftN and OAIY for
+         personal, educational, and non-commercial application development and
+         testing.
+
+   This free non-commercial licence does NOT permit:
+     - commercial production deployment or paid hosting;
+     - commercial application distribution bundling the runtime binaries;
+     - embedding in third-party commercial products (OEM use);
+     - resale, sublicensing, or unauthorised redistribution or mirroring of
+       the Proprietary Runtime Extensions.
+
+5. LIMITED COMMERCIAL EVALUATION
+   Commercial organisations may perform limited internal, non-production
+   evaluation of the Proprietary Runtime Extensions inside SoftN or OAIY solely
+   to assess technical fit prior to acquiring a commercial licence. Any ongoing
+   commercial development beyond evaluation, commercial production deployment,
+   paid hosting, or external distribution requires a valid commercial licence
+   before launch.
+
+6. COMMERCIAL LICENCE
+   Commercial use, ongoing commercial development and testing, production
+   deployment, paid hosting, commercial application distribution, self-hosted
+   commercial deployments, and embedding into third-party commercial products
+   require an appropriate commercial licence from f2i.com:
+
+     - Commercial hosting on FormLogic: included in eligible paid FormLogic
+       plans (https://formlogic.com).
+     - Commercial self-hosting / Enterprise: separate paid licence from f2i.com.
+     - Third-party commercial product embedding (OEM): separate OEM licence.
+     - Redistribution of compiled runtime packs: explicit prior written
+       permission required from f2i.com.
+
+   Commercial entitlements may be verified via signed entitlement tokens issued
+   by f2i.com. Commercial licences must be obtained via https://formlogic.com.
+
+7. RESTRICTIONS
+   Except to the extent expressly permitted by applicable non-waivable law or a
+   separate written agreement with Licensor, you may not:
+     - reverse engineer, decompile, or disassemble the compiled proprietary
+       WASM runtime binaries in order to extract proprietary source code or
+       circumvent licensing restrictions;
+     - remove, obscure, or alter proprietary licence files, copyright notices,
+       or third-party attribution notices packaged in any runtime pack;
+     - strip or spoof runtime manifest provenance, signatures, or licensing
+       metadata;
+     - redistribute standalone or modified runtime packs without explicit
+       written permission from f2i.com.
+
+8. AUTHORISED GUEST BINARIES & NO PLATFORM ASSETS
+   You are solely responsible for ensuring you hold all rights and licences to
+   any application binaries (.exe, .dll, .swf, .apk, .dex, .ipa, Mach-O) you
+   load into a runtime. ZIPP-iOS supports only authorised, unencrypted ARM64
+   binaries targeting its implemented subset and does NOT support App Store DRM
+   decryption. No proprietary Microsoft, Adobe, Google, Oracle, or Apple system
+   binaries or SDKs are included in any runtime pack.
+
+9. SUMMARY USAGE MATRIX
+   - Developing personal applications in SoftN ........ Free (non-commercial)
+   - Developing personal applications in OAIY ......... Free (non-commercial)
+   - Educational development and testing .............. Free (non-commercial)
+   - Limited internal commercial evaluation ........... Permitted (non-prod)
+   - Commercial development and testing ............... Commercial licence
+   - Commercial hosting on FormLogic .................. Eligible paid plans
+   - Commercial self-hosting .......................... Separate paid licence
+   - Embedding in third-party commercial products ..... OEM licence
+   - Redistributing the proprietary runtime ........... Explicit permission
+
+10. DISCLAIMER OF WARRANTY & EXPERIMENTAL STATUS
+    UNLESS EXPRESSLY AGREED IN A SEPARATE COMMERCIAL CONTRACT, THE PROPRIETARY
+    RUNTIME EXTENSIONS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
+    RUNTIMES MARKED `"experimental": true` (INCLUDING ZIPP-iOS) ARE RESEARCH
+    RUNTIMES AND ARE NOT WARRANTED FOR PRODUCTION COMPATIBILITY.
+    No runtime claims arbitrary compatibility with all Windows EXEs, Flash
+    SWFs, Android APKs, or iOS IPAs; only documented subsets are supported.
+
+11. CONTACT
+    Commercial licensing and redistribution permissions: https://formlogic.com
+    Licensor: f2i.com

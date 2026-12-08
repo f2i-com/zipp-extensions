@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/f2i-com/zipp-extensions/schemas/registry.schema.json",
+  "title": "ZIPP Extensions Registry",
+  "description": "Canonical public catalogue of compiled ZIPP runtime extension packs published via GitHub Releases of f2i-com/zipp-extensions.",
+  "type": "object",
+  "required": ["schemaVersion", "sequence", "updatedAt", "repository", "license", "licensing", "runtimes"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "schemaVersion": { "const": 1 },
+    "sequence": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Monotonically increasing sequence number for rollback protection during online updates."
+    },
+    "updatedAt": { "type": "string", "format": "date-time" },
+    "repository": {
+      "type": "string",
+      "pattern": "^https://github\\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+    },
+    "license": {
+      "const": "LicenseRef-ZIPP-Runtime-Proprietary"
+    },
+    "licensing": { "$ref": "#/$defs/licensingPolicy" },
+    "revokedReleases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["runtimeId", "version", "reason", "revokedAt"],
+        "additionalProperties": false,
+        "properties": {
+          "runtimeId": { "$ref": "#/$defs/runtimeId" },
+          "version": { "$ref": "#/$defs/semver" },
+          "tag": { "type": "string", "minLength": 1 },
+          "manifestSha256": { "$ref": "#/$defs/sha256" },
+          "reason": { "type": "string", "minLength": 1 },
+          "revokedAt": { "type": "string", "format": "date-time" }
+        }
+      }
+    },
+    "runtimes": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "zipp-dotnet": { "$ref": "#/$defs/runtimeEntry" },
+        "zipp-flash": { "$ref": "#/$defs/runtimeEntry" },
+        "zipp-android": { "$ref": "#/$defs/runtimeEntry" },
+        "zipp-ios": { "$ref": "#/$defs/runtimeEntry" }
+      }
+    }
+  },
+  "$defs": {
+    "runtimeId": {
+      "type": "string",
+      "enum": ["zipp-dotnet", "zipp-flash", "zipp-android", "zipp-ios"]
+    },
+    "semver": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.-]+)?$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "licensingPolicy": {
+      "type": "object",
+      "required": [
+        "nonCommercialDevelopment",
+        "permittedDevelopmentHosts",
+        "commercialLicenseRequired",
+        "commercialLicensingUrl",
+        "redistributionRequiresPermission",
+        "sourceAvailable"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "nonCommercialDevelopment": { "type": "boolean" },
+        "commercialEvaluationPermitted": { "type": "boolean" },
+        "permittedDevelopmentHosts": {
+          "type": "array",
+          "items": { "type": "string", "enum": ["softn", "oaiy"] },
+          "uniqueItems": true
+        },
+        "commercialLicenseRequired": { "type": "boolean" },
+        "commercialLicensingUrl": { "type": "string", "format": "uri" },
+        "redistributionRequiresPermission": { "type": "boolean" },
+        "sourceAvailable": { "const": false },
+        "userCodeUnencumbered": { "type": "boolean" }
+      }
+    },
+    "runtimeReleaseRecord": {
+      "type": "object",
+      "required": [
+        "version",
+        "adapterApiVersion",
+        "tag",
+        "archiveFile",
+        "archiveBytes",
+        "archiveSha256",
+        "manifestSha256",
+        "sumsSha256",
+        "publishedAt",
+        "formats",
+        "license",
+        "licensing",
+        "experimental"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "version": { "$ref": "#/$defs/semver" },
+        "adapterApiVersion": { "type": "integer", "minimum": 1 },
+        "tag": {
+          "type": "string",
+          "pattern": "^(dotnet|flash|android|ios)-v[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.-]+)?$"
+        },
+        "archiveFile": { "type": "string", "pattern": "^zipp-(dotnet|flash|android|ios)-[0-9A-Za-z.-]+\\.zip$" },
+        "archiveBytes": { "type": "integer", "minimum": 1 },
+        "archiveSha256": { "$ref": "#/$defs/sha256" },
+        "manifestSha256": { "$ref": "#/$defs/sha256" },
+        "sumsSha256": { "$ref": "#/$defs/sha256" },
+        "signatureKeyId": { "type": "string", "minLength": 1 },
+        "publishedAt": { "type": "string", "format": "date-time" },
+        "sourceCommit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "wasmRawBytes": { "type": "integer", "minimum": 0 },
+        "wasmBrotliBytes": { "type": "integer", "minimum": 0 },
+        "formats": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        },
+        "optionalModules": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        },
+        "compatibilityRange": { "type": "string", "minLength": 1 },
+        "license": { "const": "LicenseRef-ZIPP-Runtime-Proprietary" },
+        "licensing": { "$ref": "#/$defs/licensingPolicy" },
+        "experimental": { "type": "boolean" }
+      }
+    },
+    "runtimeEntry": {
+      "allOf": [
+        { "$ref": "#/$defs/runtimeReleaseRecord" },
+        {
+          "type": "object",
+          "properties": {
+            "releases": {
+              "type": "object",
+              "description": "Immutable historical release versions indexed by exact SemVer.",
+              "additionalProperties": { "$ref": "#/$defs/runtimeReleaseRecord" }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,27 @@
+# Compatibility & Supported Subsets
+
+No runtime extension claims arbitrary compatibility with every Windows EXE, Flash SWF, Android APK, or iOS IPA. Always run `adapter.audit(pkg)` before launching and display unsupported APIs or native library findings to the user.
+
+## `zipp-dotnet` (`.NET` / WinForms + optional lazy Classic `VB6`)
+
+- **Supported input kinds:** `pe-managed` (`.exe`, `.dll`, `.zip` app packages), `vb6` (lazy-loaded `pkg-vb6/` submodule), optional `zbc` sidecar (`pkg-zbc/`).
+- **Default pack excludes:** Optional Roslyn compiler (`pkg-compiler/`).
+- **Known limits:** Targets managed `.NET` WinForms / console subset (`net48-winforms-v1` profile) plus Classic VB6 business runtime subset. Native x86/x64 P/Invoke DLLs, COM ActiveX outside built-in shims, OS registry writes, and unrestricted filesystem/network access are unsupported or denied by default.
+
+## `zipp-flash` (Player Runtime)
+
+- **Supported input kinds:** `swf` (FWS/CWS/ZWS, AVM1 & AVM2 subset), `zbc` (compiled ZIPP bytecode container).
+- **Default pack excludes:** VZFD authoring IDE (`ide/`) and optional decompiler WASM (`pkg-decompiler/`).
+- **Known limits:** Isolated Canvas 2D + Web Audio playback. Arbitrary socket/XMLSocket, native AIR extensions, Adobe DRM, and unrestricted `navigateToURL` are blocked by default. SharedObjects stay scoped per container namespace.
+
+## `zipp-android` (APK / DEX / JAR)
+
+- **Supported input kinds:** `apk`, `dex`, `jar`.
+- **Execution model:** Dedicated Web Worker (`worker.js`) compiling DEX/JVM bytecode onto pinned `zipp-vm` (`v0.0.46`) with Canvas host renderer and bounded state snapshots.
+- **Known limits:** Native JNI `.so` libraries (ARM/x86), Google Play Services, background system services, Android hardware drivers, and WebView engines are unsupported. Android manifest permissions do **not** automatically grant browser capabilities.
+
+## `zipp-ios` (**Experimental Research Runtime**)
+
+- **Supported input kinds:** `ipa`, `macho-arm64` — **authorised, unencrypted ARM64 binaries only**, targeting the independently authored Foundation/UIKit subset.
+- **Status:** `experimental: true` — requires explicit host flag (`allowExperimental: true`) and manifest acknowledgement.
+- **Explicitly unsupported:** Encrypted App Store IPAs (no FairPlay/DRM decryption), Apple system libraries/SDK frameworks, Metal/ARKit, arbitrary third-party native frameworks.
