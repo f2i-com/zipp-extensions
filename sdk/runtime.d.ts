@@ -48,6 +48,7 @@ export type EntitlementAudience =
   | 'oem';
 
 export interface ExtensionLicensingMetadata {
+  licensor?: string;
   nonCommercialDevelopment: boolean;
   commercialEvaluationPermitted?: boolean;
   commercialEvaluationDays?: number;

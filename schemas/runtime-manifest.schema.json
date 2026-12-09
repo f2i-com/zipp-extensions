@@ -91,6 +91,7 @@
       ],
       "additionalProperties": false,
       "properties": {
+        "licensor": { "type": "string", "minLength": 1, "maxLength": 160 },
         "nonCommercialDevelopment": { "type": "boolean" },
         "commercialEvaluationPermitted": { "type": "boolean" },
         "commercialEvaluationDays": { "type": "integer", "minimum": 0, "maximum": 365 },

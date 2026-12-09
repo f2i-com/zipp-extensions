@@ -2,8 +2,9 @@ ZIPP RUNTIME EXTENSIONS PROPRIETARY LICENCE
 Identifier: LicenseRef-ZIPP-Runtime-Proprietary
 Version: 1.0
 Effective Date: 2026-12-09
-Licensor: Website Live Pty Ltd (ABN 71 656 677 280, ACN 656 677 280), trading as f2i.com
-Copyright (c) 2026 Website Live Pty Ltd (ABN 71 656 677 280). All Rights Reserved.
+Licensor: Website Live Pty Ltd (ABN 71 656 677 280, ACN 656 677 280)
+Official website: https://f2i.com
+Copyright (c) 2026 Website Live Pty Ltd. All Rights Reserved.
 
 ===============================================================================
 PLAIN-LANGUAGE OVERVIEW (Informational Only — Terms Below Govern)
@@ -13,15 +14,18 @@ PLAIN-LANGUAGE OVERVIEW (Informational Only — Terms Below Govern)
     ZIPP Extensions SDK are Apache-2.0 licensed, including for commercial use.
   - Proprietary runtime packs: Compiled WebAssembly packs for ZIPP-.NET (incl.
     VB6), ZIPP-Android, ZIPP-Flash, and ZIPP-iOS are proprietary to Website
-    Live Pty Ltd (trading as f2i.com). Public binary availability does NOT make
-    them open source or public domain.
-  - Free to create locally: Free for personal, educational, and non-commercial
-    local development and testing inside SoftN and OAIY.
-  - 30-day commercial evaluation: Free up to 30 calendar days for internal,
-    non-production business evaluation inside SoftN and OAIY.
-  - Paid to deploy commercially / host publicly: Commercial use beyond the
-    30-day evaluation, and all public or production hosting (whether commercial
-    or non-commercial), require an appropriate licence via https://formlogic.com.
+    Live Pty Ltd (excluding independently licensed third-party components).
+    Public binary availability does NOT make them open source or public domain.
+  - Free to develop & test: Free for personal, educational, and non-commercial
+    development and testing inside official SoftN and OAIY distributions.
+  - 30-day commercial evaluation: One organisation-wide period of up to 30
+    calendar days for genuine internal, non-production technical evaluation
+    only. Ongoing commercial development outside genuine evaluation requires a
+    commercial licence even during the first 30 days.
+  - Paid to deploy commercially / host publicly: Commercial use outside the
+    permitted 30-day evaluation, and all public or production hosting (whether
+    commercial or non-commercial), require an appropriate licence via
+    https://formlogic.com.
   - You own what you create: Your applications, source code, and data remain
     yours and may be licensed or sold independently without royalties on your
     application code.
@@ -48,20 +52,25 @@ TERMS AND CONDITIONS
        under this Licence and does not require a proprietary runtime licence.
 
    (b) "Licensor" means Website Live Pty Ltd (ABN 71 656 677 280, ACN
-       656 677 280), an Australian proprietary company trading as f2i.com, the
-       owner of the intellectual property rights in the Proprietary Runtime
-       Extensions (and its permitted successors and assigns).
+       656 677 280), an Australian proprietary company, the owner or authorised
+       licensor of the intellectual property rights in the Proprietary Runtime
+       Extensions (and its permitted successors and assigns). Official website:
+       https://f2i.com. Product and ecosystem brands operated under Website
+       Live Pty Ltd include f2i.com, ZIPP, SoftN, OAIY, and FormLogic.
 
-   (c) "Permitted Development Hosts" means SoftN
-       (https://github.com/f2i-com/softn.com) and OAIY, operated locally for
-       authorised development and testing.
+   (c) "Permitted Development Hosts" means official distributions of SoftN and
+       OAIY made available or expressly authorised by the Licensor, including
+       locally installed and Licensor-operated browser-based development
+       environments (such as https://softn.com), solely for authorised
+       development and testing.
 
    (d) "Proprietary Runtime Extensions" means the compiled WebAssembly
        binaries, generated bindings, Worker hosts, renderers, proprietary
        adapters, and associated binary runtime pack components distributed via
        releases of https://github.com/f2i-com/zipp-extensions for the following
        runtimes, together with any updates or replacements licensed under this
-       Version 1.0:
+       Version 1.0 (excluding independently licensed third-party open-source
+       components identified in THIRD-PARTY-NOTICES.txt):
          - ZIPP-.NET (including optional Classic VB6 runtime submodule)
          - ZIPP-Android
          - ZIPP-Flash
@@ -91,11 +100,17 @@ TERMS AND CONDITIONS
 2. SCOPE, PROPRIETARY OWNERSHIP & OPEN-SOURCE CARVE-OUT
 
    2.1 Proprietary Ownership & Private Source
-       The Proprietary Runtime Extensions and their underlying private source
-       code are proprietary to the Licensor. Public availability of compiled
-       WebAssembly release artifacts in f2i-com/zipp-extensions does NOT make
-       them open source, source-available, or public domain. Private source
-       code is NOT published or licensed under this Licence.
+       Subject to Section 2.3, the Proprietary Runtime Extensions and their
+       underlying private source code are proprietary to the Licensor. This
+       ownership claim excludes independently licensed third-party open-source
+       components embedded or referenced inside a runtime pack, which remain
+       owned by their respective authors and governed by their respective
+       licences as listed in each pack's THIRD-PARTY-NOTICES.txt.
+
+       Public availability of compiled WebAssembly release artifacts in
+       f2i-com/zipp-extensions does NOT make the Proprietary Runtime Extensions
+       open source, source-available, or public domain. Private source code is
+       NOT published or licensed under this Licence.
 
        The f2i-com/zipp-extensions repository is a mixed-licence binary
        distribution and integration catalogue. There is NO repository-wide
@@ -140,29 +155,33 @@ TERMS AND CONDITIONS
    (For example, a User Application authored for native Windows or standalone
    execution may be sold independently without owing royalties to the Licensor
    on the sale itself; any Commercial Use of the Proprietary Runtime Extensions
-   during development, testing beyond Section 5, distribution, or hosting
+   during development, testing outside Section 5, distribution, or hosting
    remains subject to this Licence.)
 
 4. FREE NON-COMMERCIAL DEVELOPMENT LICENCE
 
-   4.1 Permitted Local Development and Testing
+   4.1 Permitted Development and Testing
        Subject to compliance with this Licence, the Licensor grants You a
        worldwide, non-exclusive, non-transferable, non-sublicensable,
        royalty-free licence to use the unmodified Proprietary Runtime
        Extensions solely for personal, educational, and non-commercial
-       application development and testing locally within Permitted Development
-       Hosts (SoftN and OAIY).
+       application development and testing within Permitted Development Hosts
+       (official SoftN and OAIY distributions, including Licensor-operated
+       browser-based development environments).
 
-   4.2 Authorised Local Workflow Copies, Caching and Serving
+   4.2 Authorised Workflow Copies, Caching, Serving & CI/CD
        Solely to the extent necessary to perform authorised development and
-       testing under Section 4.1 (or authorised evaluation under Section 5)
-       within SoftN and OAIY, You are expressly permitted to download, copy,
-       install, store in online or offline developer caches, and serve locally
-       (for example over localhost / loopback as required for same-origin
-       WebAssembly and Worker execution) unmodified Proprietary Runtime
-       Extension files, provided all accompanying licence files, copyright
-       notices, manifests, signatures, and THIRD-PARTY-NOTICES.txt remain
-       intact.
+       testing under Section 4.1 (or authorised technical evaluation under
+       Section 5) within Permitted Development Hosts, You are expressly
+       permitted to download, copy, install, store in online or offline
+       developer caches, run in private non-commercial CI/CD build-and-test
+       workflows (such as verifying Your own non-commercial bundles), and serve
+       locally (for example over localhost / loopback as required for
+       same-origin WebAssembly and Worker execution) unmodified Proprietary
+       Runtime Extension files, provided all accompanying licence files,
+       copyright notices, manifests, signatures, and THIRD-PARTY-NOTICES.txt
+       remain intact and the runtime files are not published or redistributed
+       to third parties.
 
    4.3 Restriction on Public or Production Hosting & Redistribution
        The free development licence does NOT authorise Public or Production
@@ -175,9 +194,10 @@ TERMS AND CONDITIONS
        platforms require an appropriate licence.
 
        In addition, the free development licence does NOT permit:
-         (a) Commercial Use outside the 30-day evaluation period in Section 5;
-         (b) ordinary execution outside local development and testing within
-             SoftN and OAIY unless separately authorised;
+         (a) Commercial Use outside the 30-day technical evaluation permitted
+             under Section 5;
+         (b) ordinary execution outside authorised development and testing
+             within Permitted Development Hosts unless separately authorised;
          (c) commercial application distribution bundling or embedding the
              Proprietary Runtime Extensions;
          (d) embedding in third-party commercial products or platforms (OEM);
@@ -187,31 +207,38 @@ TERMS AND CONDITIONS
 5. LIMITED COMMERCIAL EVALUATION LICENCE (30 DAYS)
 
    Commercial organisations may perform a limited evaluation of the unmodified
-   Proprietary Runtime Extensions within Permitted Development Hosts (SoftN or
-   OAIY) solely to assess technical fit, subject to ALL of the following
-   conditions:
+   Proprietary Runtime Extensions within Permitted Development Hosts solely to
+   assess technical fit, subject to ALL of the following conditions:
 
      (a) Duration: Maximum of thirty (30) calendar days from the date Your
-         organisation first downloads, installs, or executes the Proprietary
-         Runtime Extensions for commercial evaluation.
-     (b) Internal, non-production testing only.
-     (c) No delivery of services to external customers or third parties.
-     (d) No revenue-generating deployments (including paid, subscription, or
+         organisation first downloads, installs, or executes any Proprietary
+         Runtime Extension for commercial evaluation.
+     (b) Single Organisation-Wide Period: The evaluation period applies per
+         organisation and does NOT restart upon reinstallation, installation on
+         another device, creation of additional accounts, installation of
+         another runtime, or upgrading to a newer runtime version.
+     (c) Internal, non-production technical evaluation and testing only.
+     (d) No ongoing commercial product development outside genuine technical
+         evaluation (active commercial development requires a commercial
+         licence even during the first 30 days).
+     (e) No delivery of services to external customers or third parties.
+     (f) No revenue-generating deployments (including paid, subscription, or
          advertising-supported deployments).
-     (e) Extensions: Extensions to the 30-day evaluation period may be granted
+     (g) Extensions: Extensions to the 30-day evaluation period may be granted
          only in writing by the Licensor.
 
-   Any Commercial Use beyond these conditions — including ongoing commercial
-   development, commercial testing beyond 30 days, production deployment, paid
-   hosting, self-hosting, or external distribution — requires a valid
-   commercial licence before commencing any Commercial Use outside the
-   permitted evaluation period.
+   Any Commercial Use beyond these conditions — including commercial
+   development outside genuine evaluation, evaluation beyond 30 days,
+   production deployment, paid hosting, self-hosting, or external distribution
+   — requires a valid commercial licence before commencing any Commercial Use
+   outside the permitted evaluation period.
 
 6. COMMERCIAL LICENCES & ENTITLEMENT VERIFICATION
 
    Commercial Use (outside Section 5), Public or Production Hosting, commercial
    self-hosting, OEM embedding, and runtime redistribution require an
-   appropriate commercial licence from the Licensor via https://formlogic.com:
+   appropriate commercial licence from Website Live Pty Ltd via
+   https://formlogic.com:
 
      - FormLogic Hosted Licence: Commercial production hosting through
        FormLogic, included in eligible paid FormLogic hosting plans.
@@ -249,7 +276,7 @@ TERMS AND CONDITIONS
              written permission from the Licensor.
 
    7.2 Australian and Mandatory Statutory Rights
-       Nothing in Section 7.1 excludes, restricts, or modifies any
+       Nothing in this Licence excludes, restricts, or modifies any
        non-waivable statutory right to decompile, reproduce, study, or test
        computer programs under applicable law — including Part III, Division 4A
        and section 47H of the Copyright Act 1968 (Cth) (Australia) — relating
@@ -270,8 +297,10 @@ TERMS AND CONDITIONS
    independently implemented subset and does NOT perform or support App Store
    or FairPlay DRM decryption.
 
-   No proprietary Microsoft, Adobe, Google, Oracle, or Apple system binaries,
-   headers, frameworks, or SDKs are included in any runtime pack.
+   The Licensor does not intentionally include proprietary Microsoft, Adobe,
+   Google, Oracle, or Apple system binaries, headers, frameworks, or SDKs in
+   the Proprietary Runtime Extensions (and packagers run automated allowlist
+   checks to exclude them).
 
 9. TERMINATION AND SUSPENSION
 
@@ -285,7 +314,9 @@ TERMS AND CONDITIONS
        the Proprietary Runtime Extensions where reasonably necessary to address
        serious security risks, unlawful redistribution, or deliberate
        circumvention of licensing restrictions, providing written notice as
-       soon as reasonably practicable.
+       soon as reasonably practicable. Any such suspension must be
+       proportionate to the risk or breach and will be lifted promptly once
+       the underlying justification no longer applies.
 
    9.3 Effect of Termination
        Upon lawful termination of this Licence, You must cease all unauthorised
@@ -304,10 +335,11 @@ TERMS AND CONDITIONS
 
     This Licence grants NO rights to use any trademarks, service marks, trade
     names, domain names, or logos of the Licensor — including Website Live,
-    ZIPP, SoftN, FormLogic, OAIY, and f2i.com — except as reasonably required for truthful,
-    nominative reference and mandatory copyright or attribution notices. You
-    must not use those marks in any way that implies sponsorship, affiliation,
-    or endorsement by the Licensor without prior written permission.
+    ZIPP, SoftN, FormLogic, OAIY, and f2i.com — except as reasonably required
+    for truthful, nominative reference and mandatory copyright or attribution
+    notices. You must not use those marks in any way that implies sponsorship,
+    affiliation, or endorsement by the Licensor without prior written
+    permission.
 
 11. SUPPORT, UPDATES & EXPERIMENTAL STATUS
 
@@ -341,18 +373,21 @@ TERMS AND CONDITIONS
 
     Subject to Section 12 and any mandatory law that cannot be excluded:
 
-    (a) Where the Licensor is permitted by law to limit its liability for
-        breach of a non-excludable guarantee, condition, or warranty (including
-        under section 64A of the Australian Consumer Law for goods or services
-        not ordinarily acquired for personal, domestic, or household use or
-        consumption), the Licensor's liability is limited, at the Licensor's
-        option, to supplying the Proprietary Runtime Extensions again or paying
-        the cost of having them supplied again.
+    (a) Where permitted under section 64A of the Australian Consumer Law, and
+        where reliance on such a limitation is fair and reasonable, the
+        Licensor's liability for failure to comply with an applicable consumer
+        guarantee is limited, at the Licensor's option, to one or more of the
+        remedies permitted under that section for the relevant supply of goods
+        or services.
 
-    (b) Neither party is liable for any indirect, consequential, special,
-        incidental, or punitive loss, or any loss of profit, revenue, goodwill,
-        business opportunity, or data, arising out of or in connection with
-        this Licence, even if advised of the possibility of such loss.
+    (b) Except for liability arising from Your breach of Sections 4.3, 5, 6,
+        7.1, or 10 (including unauthorised Commercial Use, unauthorised Public
+        or Production Hosting, unauthorised redistribution, or intellectual
+        property infringement), neither party is liable for any indirect,
+        consequential, special, incidental, or punitive loss, or any loss of
+        profit, revenue, goodwill, business opportunity, or data, arising out
+        of or in connection with this Licence, even if advised of the
+        possibility of such loss.
 
     (c) For use under the free development licence (Section 4) or 30-day
         commercial evaluation licence (Section 5), the Licensor's aggregate
@@ -371,15 +406,16 @@ TERMS AND CONDITIONS
 14. VERSIONING, COMMERCIAL AGREEMENTS, SEVERABILITY & GOVERNING LAW
 
     14.1 Versioning & Non-Retroactivity
-         Each runtime pack release embeds its governing LICENSE.txt and may
-         declare licenseVersion and licenseSha256 in its signed
+         Every new runtime pack release published under Version 1.0 or later
+         embeds its governing LICENSE.txt and declares its mandatory
+         licenseVersion and licenseSha256 inside its cryptographically signed
          runtime-manifest.json. The Licensor may publish updated versions of
-         this Licence for future runtime pack releases. Updated terms do NOT
-         arbitrarily or retrospectively revoke or alter existing licence grants
-         for earlier, unmodified immutable release versions obtained under a
-         prior licence version (including pre-1.0 0.0.1 draft releases), unless
-         You install or upgrade to a release governed by the updated version or
-         expressly accept those updated terms.
+         this Licence for future runtime pack releases. Each Licence version
+         governs only the runtime pack releases distributed under it; updating
+         or upgrading to a newer release governs that newer release and does
+         NOT retrospectively revoke or alter existing licence grants attached
+         to previously acquired, unmodified immutable release versions
+         (including pre-1.0 0.0.1 draft releases).
 
     14.2 Precedence of Commercial Agreements
          Where You have executed a separate commercial agreement with the
@@ -404,10 +440,12 @@ TERMS AND CONDITIONS
 
     Licensing Tiers:
     - Developer Licence ................... Free (personal / educational /
-                                            non-commercial local dev & test in
-                                            SoftN and OAIY)
-    - Commercial Evaluation Licence ....... Free for 30 calendar days (internal
-                                            non-production testing only)
+                                            non-commercial dev & test within
+                                            official SoftN & OAIY hosts)
+    - Commercial Evaluation Licence ....... Free up to 30 calendar days per
+                                            organisation (genuine internal
+                                            non-production technical evaluation
+                                            only; non-restarting)
     - FormLogic Hosted Licence ............ Included in eligible paid plans
     - Commercial Self-Hosted Licence ...... Paid annual licence (production on
                                             customer-owned infrastructure)
@@ -416,12 +454,14 @@ TERMS AND CONDITIONS
                                             runtime redistribution)
 
     Usage Mapping:
-    - Personal local development in SoftN ............. Free (non-commercial)
-    - Personal local development in OAIY .............. Free (non-commercial)
-    - Educational local development and testing ....... Free (non-commercial)
-    - Offline caching & local serving for dev/test .... Permitted (unmodified)
-    - Internal commercial evaluation (up to 30 days) .. Free (non-production)
-    - Commercial development/testing (> 30 days) ...... Commercial licence
+    - Personal dev & testing in official SoftN / OAIY . Free (non-commercial)
+    - Educational dev & testing in SoftN / OAIY ....... Free (non-commercial)
+    - Offline caching, local serving & private CI/CD .. Permitted (unmodified,
+                                                        non-commercial)
+    - Genuine internal commercial evaluation (<=30d) .. Free (1x per org,
+                                                        non-production)
+    - Commercial development (outside evaluation) ..... Commercial licence req.
+                                                        (even during first 30d)
     - Non-commercial public or production hosting ..... Separate licence req.
     - Commercial hosting on FormLogic ................. Eligible paid plans
     - Commercial self-hosting (production) ............ Paid annual licence
@@ -433,15 +473,19 @@ TERMS AND CONDITIONS
 
 16. ACCEPTANCE & CONTACT
 
-    By clicking to accept this Licence in SoftN, OAIY, or FormLogic — or by
-    downloading, installing, copying, or executing a Proprietary Runtime
-    Extension release that carries this Licence — You agree to be bound by its
-    terms. SoftN and OAIY record acceptance locally (runtime ID, version,
-    licence version, licence SHA-256 digest, and UTC timestamp), and commercial
-    accounts maintain corresponding server-side records.
+    By confirming acceptance in an official host prompt — or by downloading,
+    installing, copying, or executing a Proprietary Runtime Extension release
+    that carries this Licence — You agree to be bound by its terms. Official
+    hosts implementing the ZIPP Runtime Extensions acceptance prompt (including
+    SoftN and compatible OAIY/FormLogic integrations) display the applicable
+    licence summary before installing or booting the runtime and record
+    acceptance locally (runtime ID, version, licence version, licence SHA-256
+    digest, and UTC timestamp), with server-side records maintained for
+    commercial accounts.
 
-    Commercial licensing, evaluation extensions, and written permissions:
-      Licensor:   Website Live Pty Ltd (trading as f2i.com)
-      ABN / ACN:  ABN 71 656 677 280 | ACN 656 677 280
-      Website:    https://formlogic.com
-      Catalogue:  https://github.com/f2i-com/zipp-extensions
+    Commercial licensing, evaluation extensions, notices, and permissions:
+      Licensor:           Website Live Pty Ltd
+      ABN / ACN:          ABN 71 656 677 280 | ACN 656 677 280
+      Official website:   https://f2i.com
+      Commercial portal:  https://formlogic.com
+      Release catalogue:  https://github.com/f2i-com/zipp-extensions

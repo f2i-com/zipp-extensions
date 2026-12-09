@@ -1,10 +1,10 @@
 # ZIPP Runtime Extensions (`f2i-com/zipp-extensions`)
 
-Public **binary distribution catalogue and integration SDK** for the proprietary WebAssembly runtime extensions built by **Website Live Pty Ltd** (ABN `71 656 677 280`, ACN `656 677 280`, trading as **f2i.com**) for **SoftN**, **FormLogic**, and **OAIY**.
+Public **binary distribution catalogue and integration SDK** for the proprietary WebAssembly runtime extensions built by **Website Live Pty Ltd** (ABN `71 656 677 280`, ACN `656 677 280`; [f2i.com](https://f2i.com)) for **SoftN**, **FormLogic**, and **OAIY**.
 
 > **Important Licensing Notice:** This repository is a **mixed-licence binary distribution and integration catalogue**, **not** an open-source distribution of the proprietary runtime implementations.
 >
-> - **Proprietary Runtime Binaries (`LicenseRef-ZIPP-Runtime-Proprietary`, Version 1.0):** Compiled WebAssembly packs published under GitHub Releases for `zipp-dotnet` (including optional VB6 support), `zipp-flash`, `zipp-android`, and `zipp-ios` remain **private and proprietary to Website Live Pty Ltd (ABN 71 656 677 280, trading as f2i.com)**. Public availability of compiled `.wasm` files does **not** make them open source or public domain. Their source repositories remain private. See [LICENSE-RUNTIMES.txt](LICENSE-RUNTIMES.txt) *(Version 1.0, effective 2026-12-09)*.
+> - **Proprietary Runtime Binaries (`LicenseRef-ZIPP-Runtime-Proprietary`, Version 1.0):** Compiled WebAssembly packs published under GitHub Releases for `zipp-dotnet` (including optional VB6 support), `zipp-flash`, `zipp-android`, and `zipp-ios` remain **private and proprietary to Website Live Pty Ltd (ABN 71 656 677 280, ACN 656 677 280)**. Public availability of compiled `.wasm` files does **not** make them open source or public domain. Their source repositories remain private. See [LICENSE-RUNTIMES.txt](LICENSE-RUNTIMES.txt) *(Version 1.0, effective 2026-12-09)*.
 > - **Public SDK, Schemas & Verification Scripts (`Apache-2.0`):** The integration loader (`sdk/`), JSON schemas (`schemas/`), verification scripts (`scripts/`), and documentation (`docs/`) are Apache-2.0 licensed. See [LICENSE-SDK](LICENSE-SDK).
 > - **ZIPP Core & SoftN Core (`Apache-2.0`):** Retain their existing Apache-2.0 licences and remain free for both commercial and non-commercial use.
 > - **User Applications:** Software created by users retains its own ownership and licensing and may be sold or licensed independently without royalties, provided it does not involve unauthorised commercial use, embedding, or redistribution of the proprietary runtime binaries.
@@ -13,11 +13,11 @@ Public **binary distribution catalogue and integration SDK** for the proprietary
 
 | Usage | Licence |
 | :--- | :--- |
-| Developing personal applications locally in SoftN or OAIY | Free (non-commercial) |
-| Educational local development and testing | Free (non-commercial) |
-| Offline caching & local serving of unmodified packs for authorised dev | Permitted |
-| Internal commercial evaluation (non-production, **max 30 days**) | Free for 30 days |
-| Commercial development and testing beyond 30-day evaluation | Commercial licence |
+| Developing personal applications in official SoftN or OAIY distributions | Free (non-commercial) |
+| Educational development and testing | Free (non-commercial) |
+| Offline caching, local serving & private non-commercial CI/CD | Permitted (unmodified) |
+| Genuine internal commercial evaluation (non-production, **max 30 days, 1x per org**) | Free for 30 days |
+| Commercial development outside genuine technical evaluation | Commercial licence (even during first 30 days) |
 | Non-commercial public or production hosting | Separate licence required |
 | Commercial hosting on FormLogic | Included in eligible paid plans |
 | Commercial self-hosting (production) | Paid annual licence |

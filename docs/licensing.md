@@ -1,6 +1,6 @@
 # Licensing & Commercial Entitlements
 
-**Canonical Proprietary Runtime Licence:** [../LICENSE-RUNTIMES.txt](../LICENSE-RUNTIMES.txt) — **`LicenseRef-ZIPP-Runtime-Proprietary`**, **Version 1.0** (Effective Date: **2026-12-09**; Licensor: **Website Live Pty Ltd**, ABN `71 656 677 280`, ACN `656 677 280`, trading as **f2i.com**; governed by the laws of New South Wales, Australia, subject to mandatory legal protections including the Australian Consumer Law and *Copyright Act 1968* (Cth) s.47H).
+**Canonical Proprietary Runtime Licence:** [../LICENSE-RUNTIMES.txt](../LICENSE-RUNTIMES.txt) — **`LicenseRef-ZIPP-Runtime-Proprietary`**, **Version 1.0** (Effective Date: **2026-12-09**; Licensor: **Website Live Pty Ltd**, ABN `71 656 677 280`, ACN `656 677 280`; official website: `https://f2i.com`; governed by the laws of New South Wales, Australia, subject to mandatory legal protections including the Australian Consumer Law and *Copyright Act 1968* (Cth) s.47H).
 
 > **Legal Transition Note:** Earlier `0.0.1` release archives are immutable and preserved unmodified with the licence file embedded at publication time. Version 1.0 governs new runtime pack releases that embed Version 1.0 and stamp `"licenseVersion": "1.0"` and `"licenseSha256"` inside their signed `runtime-manifest.json`. Licence updates do not retrospectively alter grants for earlier unmodified immutable releases unless a user upgrades or expressly accepts the new version.
 
@@ -19,8 +19,8 @@
 
 | Tier | Pricing | Scope |
 | :--- | :--- | :--- |
-| **Developer Licence** | **Free** | Personal, educational, and non-commercial local development, caching, local serving, and offline testing inside SoftN and OAIY. |
-| **Commercial Evaluation Licence** | **Free for 30 days** | Internal, non-production business evaluation inside SoftN or OAIY (no external customer delivery, no revenue-generating deployments; extensions in writing only). |
+| **Developer Licence** | **Free** | Personal, educational, and non-commercial development, caching, local serving, private CI/CD, and offline testing inside official SoftN and OAIY distributions (including Licensor-operated browser-based dev environments). |
+| **Commercial Evaluation Licence** | **Free for 30 days** | Single non-restarting organisation-wide period for genuine internal, non-production technical evaluation only (commercial development outside evaluation requires a licence even during the first 30 days; extensions in writing only). |
 | **FormLogic Hosted Licence** | **Included in eligible paid plans** | Commercial production hosting through FormLogic (`https://formlogic.com`). |
 | **Commercial Self-Hosted Licence** | **Paid annual licence** | Production deployment on customer-owned or customer-controlled infrastructure. |
 | **OEM & Redistribution Licence** | **Negotiated pricing** | Embedding in third-party commercial products, hosting platforms, and authorised runtime redistribution. |
@@ -35,6 +35,7 @@ Every `runtime-manifest.json` (and new `registry.json` / `extensions.lock.json` 
   "licenseVersion": "1.0",
   "licenseSha256": "<64-char lowercase SHA-256 of packaged LICENSE.txt>",
   "licensing": {
+    "licensor": "Website Live Pty Ltd",
     "nonCommercialDevelopment": true,
     "commercialEvaluationPermitted": true,
     "commercialEvaluationDays": 30,

@@ -286,6 +286,12 @@ export function validateLicensingObject(licensing, errors, prefix = 'licensing')
     errors.push(`${prefix}.publicHostingRequiresLicense must be boolean`);
   }
   if (
+    licensing.licensor !== undefined &&
+    (typeof licensing.licensor !== 'string' || !licensing.licensor.trim())
+  ) {
+    errors.push(`${prefix}.licensor must be a non-empty string`);
+  }
+  if (
     licensing.licenseUrl !== undefined &&
     (typeof licensing.licenseUrl !== 'string' || !/^https:\/\//.test(licensing.licenseUrl))
   ) {

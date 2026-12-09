@@ -26,7 +26,10 @@ export const DEFAULT_COMMERCIAL_EVALUATION_DAYS = 30;
 export const DEFAULT_LICENSE_URL =
   'https://github.com/f2i-com/zipp-extensions/blob/main/LICENSE-RUNTIMES.txt';
 
+export const DEFAULT_LICENSOR = 'Website Live Pty Ltd';
+
 export const DEFAULT_LICENSING_METADATA = Object.freeze({
+  licensor: DEFAULT_LICENSOR,
   nonCommercialDevelopment: true,
   commercialEvaluationPermitted: true,
   commercialEvaluationDays: DEFAULT_COMMERCIAL_EVALUATION_DAYS,
@@ -150,8 +153,8 @@ export function formatLicensingNotice(runtimeId, licensing = DEFAULT_LICENSING_M
     ? licensing.permittedDevelopmentHosts.map((h) => (h === 'softn' ? 'SoftN' : h === 'oaiy' ? 'OAIY' : h.toUpperCase())).join(' and ')
     : 'SoftN and OAIY';
   const parts = [
-    `${runtimeId} is a proprietary compiled runtime extension (${PROPRIETARY_LICENSE_ID} v${PROPRIETARY_LICENSE_VERSION}, Copyright Website Live Pty Ltd, ABN 71 656 677 280, trading as f2i.com). Source code is not published.`,
-    `Free for personal, educational, and non-commercial local development and testing in ${hosts}.`,
+    `${runtimeId} is a proprietary compiled runtime extension (${PROPRIETARY_LICENSE_ID} v${PROPRIETARY_LICENSE_VERSION}, Copyright Website Live Pty Ltd, ABN 71 656 677 280, ACN 656 677 280). Source code is not published.`,
+    `Free for personal, educational, and non-commercial development and testing in official ${hosts} distributions.`,
   ];
   if (licensing?.commercialEvaluationPermitted !== false) {
     parts.push(

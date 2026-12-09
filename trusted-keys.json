@@ -22,7 +22,7 @@
       "publicKeyBase64Url": "JR9MkvH1JY6p7tmOPl-HJVMggPTs7PUuYVvB_2sWOK4",
       "validFrom": "2026-12-09T00:04:09Z",
       "validUntil": null,
-      "notes": "Active independent commercial entitlement signing public key (Website Live Pty Ltd, ABN 71 656 677 280, trading as f2i.com). Completely separate from release-signing keys. Private key is stored exclusively in the FormLogic licensing server / owner offline vault — never in runtime build repos."
+      "notes": "Active independent commercial entitlement signing public key (Website Live Pty Ltd, ABN 71 656 677 280, ACN 656 677 280; https://f2i.com). Completely separate from release-signing keys. Private key is stored exclusively in the FormLogic licensing server / owner offline vault — never in runtime build repos."
     }
   ],
   "revokedKeys": []

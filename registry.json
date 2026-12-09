@@ -1,13 +1,14 @@
 {
   "$schema": "./schemas/registry.schema.json",
   "schemaVersion": 1,
-  "sequence": 4,
-  "updatedAt": "2026-12-09T00:08:41Z",
+  "sequence": 5,
+  "updatedAt": "2026-12-09T00:14:15Z",
   "repository": "https://github.com/f2i-com/zipp-extensions",
   "license": "LicenseRef-ZIPP-Runtime-Proprietary",
   "licenseVersion": "1.0",
-  "licenseSha256": "f10d66479b1274ffade8b3c1d1c85ac94d6a438386cc0fa4201c1e6538f0cbb4",
+  "licenseSha256": "7fdea0daf5bdfbeb2e227e264633572319805bb168d8a67cd89b08f8645101ae",
   "licensing": {
+    "licensor": "Website Live Pty Ltd",
     "nonCommercialDevelopment": true,
     "commercialEvaluationPermitted": true,
     "commercialEvaluationDays": 30,
