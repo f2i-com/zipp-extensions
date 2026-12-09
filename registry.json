@@ -1,8 +1,8 @@
 {
   "$schema": "./schemas/registry.schema.json",
   "schemaVersion": 1,
-  "sequence": 6,
-  "updatedAt": "2026-12-09T00:19:37Z",
+  "sequence": 7,
+  "updatedAt": "2026-12-09T00:28:47Z",
   "repository": "https://github.com/f2i-com/zipp-extensions",
   "license": "LicenseRef-ZIPP-Runtime-Proprietary",
   "licenseVersion": "1.0",
@@ -169,6 +169,88 @@
             "userCodeUnencumbered": true
           },
           "experimental": false
+        }
+      }
+    },
+    "zipp-ios": {
+      "version": "0.0.1",
+      "adapterApiVersion": 1,
+      "tag": "ios-v0.0.1",
+      "archiveFile": "zipp-ios-0.0.1.zip",
+      "archiveBytes": 1372212,
+      "archiveSha256": "56cba0d8b3197b81a1ccf4275b6f4f4a46fe0300416fef334a179a197f3d52de",
+      "manifestSha256": "732e5375ccbb050c553833278460a49c2eb63a2d5133797fca7eaaf1799e11d8",
+      "sumsSha256": "2e7575773793b99e8aa6104f3d4c89495c5f1ee9897d353c18a19772e06a1d15",
+      "signatureKeyId": "zipp-ext-release-2026-1",
+      "publishedAt": "2026-12-09T00:20:11Z",
+      "sourceCommit": "5d9478d438f5db2cd5ba38485a69bbd095b0b9ef",
+      "wasmRawBytes": 2185187,
+      "wasmBrotliBytes": 553418,
+      "formats": [
+        "ipa",
+        "macho-arm64"
+      ],
+      "license": "LicenseRef-ZIPP-Runtime-Proprietary",
+      "licenseVersion": "1.0",
+      "licenseSha256": "48c84031bcb07bd0036dbc414f8446841a30ebad7028036e807969899ced43f6",
+      "licensing": {
+        "licensor": "Website Live Pty Ltd",
+        "nonCommercialDevelopment": true,
+        "commercialEvaluationPermitted": true,
+        "commercialEvaluationDays": 30,
+        "publicHostingRequiresLicense": true,
+        "permittedDevelopmentHosts": [
+          "softn",
+          "oaiy"
+        ],
+        "commercialLicenseRequired": true,
+        "commercialLicensingUrl": "https://formlogic.com",
+        "licenseUrl": "https://github.com/f2i-com/zipp-extensions/blob/main/LICENSE-RUNTIMES.txt",
+        "redistributionRequiresPermission": true,
+        "sourceAvailable": false,
+        "userCodeUnencumbered": true
+      },
+      "experimental": true,
+      "releases": {
+        "0.0.1": {
+          "version": "0.0.1",
+          "adapterApiVersion": 1,
+          "tag": "ios-v0.0.1",
+          "archiveFile": "zipp-ios-0.0.1.zip",
+          "archiveBytes": 1372212,
+          "archiveSha256": "56cba0d8b3197b81a1ccf4275b6f4f4a46fe0300416fef334a179a197f3d52de",
+          "manifestSha256": "732e5375ccbb050c553833278460a49c2eb63a2d5133797fca7eaaf1799e11d8",
+          "sumsSha256": "2e7575773793b99e8aa6104f3d4c89495c5f1ee9897d353c18a19772e06a1d15",
+          "signatureKeyId": "zipp-ext-release-2026-1",
+          "publishedAt": "2026-12-09T00:20:11Z",
+          "sourceCommit": "5d9478d438f5db2cd5ba38485a69bbd095b0b9ef",
+          "wasmRawBytes": 2185187,
+          "wasmBrotliBytes": 553418,
+          "formats": [
+            "ipa",
+            "macho-arm64"
+          ],
+          "license": "LicenseRef-ZIPP-Runtime-Proprietary",
+          "licenseVersion": "1.0",
+          "licenseSha256": "48c84031bcb07bd0036dbc414f8446841a30ebad7028036e807969899ced43f6",
+          "licensing": {
+            "licensor": "Website Live Pty Ltd",
+            "nonCommercialDevelopment": true,
+            "commercialEvaluationPermitted": true,
+            "commercialEvaluationDays": 30,
+            "publicHostingRequiresLicense": true,
+            "permittedDevelopmentHosts": [
+              "softn",
+              "oaiy"
+            ],
+            "commercialLicenseRequired": true,
+            "commercialLicensingUrl": "https://formlogic.com",
+            "licenseUrl": "https://github.com/f2i-com/zipp-extensions/blob/main/LICENSE-RUNTIMES.txt",
+            "redistributionRequiresPermission": true,
+            "sourceAvailable": false,
+            "userCodeUnencumbered": true
+          },
+          "experimental": true
         }
       }
     }
