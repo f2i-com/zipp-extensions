@@ -23,7 +23,7 @@ export const ALLOWLISTED_RUNTIME_IDS = Object.freeze([
 ]);
 
 export const PROPRIETARY_LICENSE_ID = 'LicenseRef-ZIPP-Runtime-Proprietary';
-export const PROPRIETARY_LICENSE_VERSION = '1.0';
+export const PROPRIETARY_LICENSE_VERSION = '1.1';
 export const DEFAULT_COMMERCIAL_EVALUATION_DAYS = 30;
 export const DEFAULT_LICENSE_URL =
   'https://github.com/f2i-com/zipp-extensions/blob/main/LICENSE-RUNTIMES.txt';

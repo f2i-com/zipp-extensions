@@ -1,6 +1,6 @@
 ZIPP RUNTIME EXTENSIONS PROPRIETARY LICENCE
 Identifier: LicenseRef-ZIPP-Runtime-Proprietary
-Version: 1.0
+Version: 1.1
 Effective Date: 2026-12-09
 Licensor: Website Live Pty Ltd (ABN 71 656 677 280, ACN 656 677 280)
 Official website: https://f2i.com
@@ -13,9 +13,10 @@ PLAIN-LANGUAGE OVERVIEW (Informational Only — Terms Below Govern)
   - Open-source core stays open source: ZIPP Core, SoftN Core, and the public
     ZIPP Extensions SDK are Apache-2.0 licensed, including for commercial use.
   - Proprietary runtime packs: Compiled WebAssembly packs for ZIPP-.NET (incl.
-    VB6), ZIPP-Android, ZIPP-Flash, and ZIPP-iOS are proprietary to Website
-    Live Pty Ltd (excluding independently licensed third-party components).
-    Public binary availability does NOT make them open source or public domain.
+    VB6), ZIPP-Android, ZIPP-Flash, ZIPP-iOS, ZIPP-Office (VBA, Access &
+    Excel), and ZIPP-BI are proprietary to Website Live Pty Ltd (excluding
+    independently licensed third-party components). Public binary availability
+    does NOT make them open source or public domain.
   - Free to develop & test: Free for personal, educational, and non-commercial
     development and testing inside official SoftN and OAIY distributions.
   - 30-day commercial evaluation: One organisation-wide period of up to 30
@@ -69,12 +70,14 @@ TERMS AND CONDITIONS
        adapters, and associated binary runtime pack components distributed via
        releases of https://github.com/f2i-com/zipp-extensions for the following
        runtimes, together with any updates or replacements licensed under this
-       Version 1.0 (excluding independently licensed third-party open-source
+       Version 1.1 (excluding independently licensed third-party open-source
        components identified in THIRD-PARTY-NOTICES.txt):
          - ZIPP-.NET (including optional Classic VB6 runtime submodule)
          - ZIPP-Android
          - ZIPP-Flash
          - ZIPP-iOS (experimental research runtime)
+         - ZIPP-Office (VBA, including optional Access and Excel submodules)
+         - ZIPP-BI (analytics and BI compatibility runtime)
 
    (e) "Public or Production Hosting" means making an application executed by
        the Proprietary Runtime Extensions accessible over a network to the
@@ -309,18 +312,22 @@ TERMS AND CONDITIONS
 8. AUTHORISED GUEST BINARIES & NO PLATFORM ASSETS
 
    You are solely responsible for ensuring that You hold all necessary rights,
-   consents, and licences for any application binaries (.exe, .dll, .swf, .apk,
-   .dex, .jar, .ipa, Mach-O) and associated assets that You load into a
-   Proprietary Runtime Extension.
+   consents, and licences for any application binaries, documents, workbooks,
+   databases, projects, or scripts (.exe, .dll, .swf, .apk, .dex, .jar, .ipa,
+   Mach-O, .bas, .cls, .vba, .mdb, .accdb, .xlsx, .xlsm, .xlsb, .xls, .pbip,
+   .pbix, .pbit) and associated assets that You load into a Proprietary
+   Runtime Extension.
 
    ZIPP-iOS supports ONLY authorised, unencrypted ARM64 binaries targeting its
    independently implemented subset and does NOT perform or support App Store
-   or FairPlay DRM decryption.
+   or FairPlay DRM decryption. ZIPP-Office refuses encrypted or
+   password-protected Office workbooks, databases, and VBA projects.
 
-   The Licensor does not intentionally include proprietary Microsoft, Adobe,
-   Google, Oracle, or Apple system binaries, headers, frameworks, or SDKs in
-   the Proprietary Runtime Extensions (and packagers run automated allowlist
-   checks to exclude them).
+   The Licensor does not intentionally include proprietary Microsoft (including
+   Microsoft Office, Access, Excel, Power BI, Analysis Services, or Fabric),
+   Adobe, Google, Oracle, or Apple system binaries, headers, frameworks, or
+   SDKs in the Proprietary Runtime Extensions (and packagers run automated
+   allowlist checks to exclude them).
 
 9. TERMINATION AND SUSPENSION
 
@@ -373,7 +380,8 @@ TERMS AND CONDITIONS
     ZIPP-iOS) are early-stage research runtimes intended for evaluation and
     development against documented subsets only, and are NOT warranted or
     recommended for production compatibility. No runtime claims arbitrary
-    compatibility with all Windows EXEs, Flash SWFs, Android APKs, or iOS IPAs.
+    compatibility with all Windows EXEs, Flash SWFs, Android APKs, iOS IPAs,
+    Office documents/databases/macros, or Power BI projects/reports.
 
 12. AUSTRALIAN CONSUMER LAW & DISCLAIMER OF WARRANTY
 

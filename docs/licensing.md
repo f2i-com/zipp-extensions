@@ -1,8 +1,8 @@
 # Licensing & Commercial Entitlements
 
-**Canonical Proprietary Runtime Licence:** [../LICENSE-RUNTIMES.txt](../LICENSE-RUNTIMES.txt) — **`LicenseRef-ZIPP-Runtime-Proprietary`**, **Version 1.0** (Effective Date: **2026-12-09**; Licensor: **Website Live Pty Ltd**, ABN `71 656 677 280`, ACN `656 677 280`; official website: `https://f2i.com`; governed by the laws of New South Wales, Australia, subject to mandatory legal protections including the Australian Consumer Law and *Copyright Act 1968* (Cth) s.47H).
+**Canonical Proprietary Runtime Licence:** [../LICENSE-RUNTIMES.txt](../LICENSE-RUNTIMES.txt) — **`LicenseRef-ZIPP-Runtime-Proprietary`**, **Version 1.1** (Effective Date: **2026-12-09**; Licensor: **Website Live Pty Ltd**, ABN `71 656 677 280`, ACN `656 677 280`; official website: `https://f2i.com`; governed by the laws of New South Wales, Australia, subject to mandatory legal protections including the Australian Consumer Law and *Copyright Act 1968* (Cth) s.47H).
 
-> **Legal Transition Note:** Earlier `0.0.1` release archives are immutable and preserved unmodified with the licence file embedded at publication time. Version 1.0 governs new runtime pack releases that embed Version 1.0 and stamp `"licenseVersion": "1.0"` and `"licenseSha256"` inside their signed `runtime-manifest.json`. Licence updates do not retrospectively alter grants for earlier unmodified immutable releases unless a user upgrades or expressly accepts the new version.
+> **Legal Transition Note:** Earlier `0.0.1` draft archives and `Version 1.0` release archives (`dotnet-v0.0.2`, `flash-v0.0.3`, `android-v0.0.2`, `ios-v0.0.1`) are immutable and preserved unmodified with the licence file embedded at publication time. Version 1.1 adds `ZIPP-Office` and `ZIPP-BI` to Section 1(d) and governs new runtime pack releases that embed Version 1.1 and stamp `"licenseVersion": "1.1"` and `"licenseSha256"` inside their signed `runtime-manifest.json`. Licence updates do not retrospectively alter grants for earlier unmodified immutable releases unless a user upgrades or expressly accepts the new version.
 
 ## Licence Separation
 
@@ -11,7 +11,7 @@
 | ZIPP Core (`f2i-com/zipp.org`) | `Apache-2.0` | Upstream `LICENSE-APACHE` |
 | SoftN Core (`f2i-com/softn.com`) | `Apache-2.0` | Upstream `LICENSE` |
 | `zipp-extensions` SDK, schemas, scripts, docs | `Apache-2.0` | [LICENSE-SDK](../LICENSE-SDK) |
-| Compiled runtime packs (`zipp-dotnet`, `zipp-flash`, `zipp-android`, `zipp-ios`, `zipp-bi`, `zipp-office`) | `LicenseRef-ZIPP-Runtime-Proprietary` (`1.0`) | [LICENSE-RUNTIMES.txt](../LICENSE-RUNTIMES.txt) & per-pack `LICENSE.txt` |
+| Compiled runtime packs (`zipp-dotnet`, `zipp-flash`, `zipp-android`, `zipp-ios`, `zipp-bi`, `zipp-office`) | `LicenseRef-ZIPP-Runtime-Proprietary` (`1.1`, earlier packs `1.0`) | [LICENSE-RUNTIMES.txt](../LICENSE-RUNTIMES.txt) & per-pack `LICENSE.txt` |
 | Third-party open-source crates compiled into packs | Per-crate SPDX | Per-pack `THIRD-PARTY-NOTICES.txt` |
 | User-created applications | User's own licence | Unencumbered; royalty-free independent sale without runtime bundling |
 
@@ -32,7 +32,7 @@ Every `runtime-manifest.json` (and new `registry.json` / `extensions.lock.json` 
 ```json
 {
   "license": "LicenseRef-ZIPP-Runtime-Proprietary",
-  "licenseVersion": "1.0",
+  "licenseVersion": "1.1",
   "licenseSha256": "<64-char lowercase SHA-256 of packaged LICENSE.txt>",
   "licensing": {
     "licensor": "Website Live Pty Ltd",
