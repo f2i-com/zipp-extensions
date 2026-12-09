@@ -30,7 +30,7 @@
     "manifestSchemaVersion": { "const": 1 },
     "runtimeId": {
       "type": "string",
-      "enum": ["zipp-dotnet", "zipp-flash", "zipp-android", "zipp-ios"]
+      "enum": ["zipp-dotnet", "zipp-flash", "zipp-android", "zipp-ios", "zipp-bi"]
     },
     "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
     "summary": { "type": "string", "maxLength": 400 },

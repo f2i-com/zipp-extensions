@@ -1,0 +1,16 @@
+{
+  "engine": 2,
+  "name": "Regional Sales Analytics",
+  "version": "1.0.0",
+  "description": "Source-backed PBIP or native FormLogic analytics dashboard packaged for SoftN.",
+  "main": "report/sales-pbip.zip",
+  "applicationRuntime": {
+    "id": "zipp-bi",
+    "adapterApiVersion": 1,
+    "entry": "report/sales-pbip.zip",
+    "format": "pbip-zip",
+    "display": {
+      "fitViewport": true
+    }
+  }
+}

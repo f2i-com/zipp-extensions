@@ -11,7 +11,7 @@
 | ZIPP Core (`f2i-com/zipp.org`) | `Apache-2.0` | Upstream `LICENSE-APACHE` |
 | SoftN Core (`f2i-com/softn.com`) | `Apache-2.0` | Upstream `LICENSE` |
 | `zipp-extensions` SDK, schemas, scripts, docs | `Apache-2.0` | [LICENSE-SDK](../LICENSE-SDK) |
-| Compiled runtime packs (`zipp-dotnet`, `zipp-flash`, `zipp-android`, `zipp-ios`) | `LicenseRef-ZIPP-Runtime-Proprietary` (`1.0`) | [LICENSE-RUNTIMES.txt](../LICENSE-RUNTIMES.txt) & per-pack `LICENSE.txt` |
+| Compiled runtime packs (`zipp-dotnet`, `zipp-flash`, `zipp-android`, `zipp-ios`, `zipp-bi`) | `LicenseRef-ZIPP-Runtime-Proprietary` (`1.0`) | [LICENSE-RUNTIMES.txt](../LICENSE-RUNTIMES.txt) & per-pack `LICENSE.txt` |
 | Third-party open-source crates compiled into packs | Per-crate SPDX | Per-pack `THIRD-PARTY-NOTICES.txt` |
 | User-created applications | User's own licence | Unencumbered; royalty-free independent sale without runtime bundling |
 

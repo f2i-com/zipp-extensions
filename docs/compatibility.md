@@ -25,3 +25,9 @@ No runtime extension claims arbitrary compatibility with every Windows EXE, Flas
 - **Supported input kinds:** `ipa`, `macho-arm64` — **authorised, unencrypted ARM64 binaries only**, targeting the independently authored Foundation/UIKit subset.
 - **Status:** `experimental: true` — requires explicit host flag (`allowExperimental: true`) and manifest acknowledgement.
 - **Explicitly unsupported:** Encrypted App Store IPAs (no FairPlay/DRM decryption), Apple system libraries/SDK frameworks, Metal/ARKit, arbitrary third-party native frameworks.
+
+## `zipp-bi` (Analytics & Power BI PBIP / Native FormLogic Runtime)
+
+- **Supported input kinds:** `pbip-zip` (source-backed PBIP + enhanced PBIR + TMDL/TMSL project archives with explicit CSV/JSON/XDB datasets), `bi-native` (identical semantic model & visual IR authored natively for FormLogic), plus inspect-only `pbix` / `pbit` containers.
+- **Execution model:** Dedicated Web Worker (`worker.js`) evaluating an independent Rust/WASM semantic engine (DAX D1–D3 subset, Power Query M PQ1 + selected PQ2 subset, atomic refresh) paired with a zero-dependency XSS-safe host SVG/DOM renderer (`renderer.js`).
+- **Explicitly unsupported:** Arbitrary PBIX/PBIT/ABF binary cache decoding, VertiPaq binary compatibility, DirectQuery, composite models, live connections, custom `.pbiviz` visuals, gateway integration, cross-highlighting, and unapproved imported RLS/OLS in hosted mode (unsupported required features block launch fail-closed).

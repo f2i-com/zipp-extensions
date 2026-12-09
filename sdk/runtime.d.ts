@@ -13,7 +13,8 @@ export type ExtensionRuntimeId =
   | 'zipp-dotnet'
   | 'zipp-flash'
   | 'zipp-android'
-  | 'zipp-ios';
+  | 'zipp-ios'
+  | 'zipp-bi';
 
 export type ExtensionLicenseIdentifier = 'LicenseRef-ZIPP-Runtime-Proprietary';
 
@@ -26,7 +27,11 @@ export type ExtensionInputFormat =
   | 'dex'
   | 'jar'
   | 'ipa'
-  | 'macho-arm64';
+  | 'macho-arm64'
+  | 'pbip-zip'
+  | 'bi-native'
+  | 'pbix'
+  | 'pbit';
 
 export type PermittedDevelopmentHost = 'softn' | 'oaiy';
 

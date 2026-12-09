@@ -73,7 +73,8 @@
         "zipp-dotnet": { "$ref": "#/$defs/lockedRuntime" },
         "zipp-flash": { "$ref": "#/$defs/lockedRuntime" },
         "zipp-android": { "$ref": "#/$defs/lockedRuntime" },
-        "zipp-ios": { "$ref": "#/$defs/lockedRuntime" }
+        "zipp-ios": { "$ref": "#/$defs/lockedRuntime" },
+        "zipp-bi": { "$ref": "#/$defs/lockedRuntime" }
       }
     }
   },

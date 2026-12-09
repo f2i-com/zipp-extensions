@@ -20,7 +20,7 @@ import { ALLOWLISTED_RUNTIMES, PROPRIETARY_LICENSE, validateLicensingObject } fr
 const HEX64_RE = /^[0-9a-f]{64}$/;
 const SEMVER_RE = /^[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?$/;
 const LICENSE_VERSION_RE = /^[0-9]+\.[0-9]+(?:\.[0-9]+)?(?:-[0-9A-Za-z.-]+)?$/;
-const TAG_RE = /^(dotnet|flash|android|ios)-v[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?$/;
+const TAG_RE = /^(dotnet|flash|android|ios|bi)-v[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?$/;
 const REPO_URL_RE = /^https:\/\/github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
 
 const TAG_PREFIX = {
@@ -28,6 +28,7 @@ const TAG_PREFIX = {
   'zipp-flash': 'flash-v',
   'zipp-android': 'android-v',
   'zipp-ios': 'ios-v',
+  'zipp-bi': 'bi-v',
 };
 
 function validateReleaseRecord(runtimeId, rec, errors, label) {
@@ -164,7 +165,7 @@ export function verifyRegistryBytes(registryBytes, options = {}) {
 
 function checkCleanRepoTree(repoDir) {
   const problems = [];
-  const forbiddenExt = new Set(['.wasm', '.br', '.gz', '.zip', '.rs', '.pem', '.key', '.exe', '.dll', '.apk', '.dex', '.ipa', '.swf']);
+  const forbiddenExt = new Set(['.wasm', '.br', '.gz', '.zip', '.rs', '.pem', '.key', '.exe', '.dll', '.apk', '.dex', '.ipa', '.swf', '.abf', '.pbix', '.pbit']);
   const walk = (dir) => {
     for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
       if (ent.name === '.git' || ent.name === 'node_modules' || ent.name === 'dist' || ent.name === '.cache' || ent.name === '.tmp') continue;

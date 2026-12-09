@@ -9,7 +9,7 @@
   "properties": {
     "id": {
       "type": "string",
-      "enum": ["zipp-dotnet", "zipp-flash", "zipp-android", "zipp-ios"],
+      "enum": ["zipp-dotnet", "zipp-flash", "zipp-android", "zipp-ios", "zipp-bi"],
       "description": "Allowlisted sibling runtime identifier resolved exclusively through the host's verified extensions lock."
     },
     "adapterApiVersion": {
@@ -30,7 +30,7 @@
     },
     "format": {
       "type": "string",
-      "enum": ["pe-managed", "vb6", "swf", "zbc", "apk", "dex", "jar", "ipa", "macho-arm64"],
+      "enum": ["pe-managed", "vb6", "swf", "zbc", "apk", "dex", "jar", "ipa", "macho-arm64", "pbip-zip", "bi-native", "pbix", "pbit"],
       "description": "Optional declared binary format hint (verified by signature inspection before loading)."
     },
     "optionalModules": {

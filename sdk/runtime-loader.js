@@ -18,6 +18,7 @@ export const ALLOWLISTED_RUNTIME_IDS = Object.freeze([
   'zipp-flash',
   'zipp-android',
   'zipp-ios',
+  'zipp-bi',
 ]);
 
 export const PROPRIETARY_LICENSE_ID = 'LicenseRef-ZIPP-Runtime-Proprietary';

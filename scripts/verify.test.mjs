@@ -440,3 +440,106 @@ test('entitlement verification enforces free non-commercial, evaluation, domain,
   });
   assert.equal(missingModules.valid, false);
 });
+
+test('zipp-bi runtime pack, registry record (bi-v*), .abf rejection, and entitlements verify cleanly', async () => {
+  const { publicRecord, privateKeyPem } = generateKeyPair('rel-bi-1');
+  const { zip, manifestBytes } = buildValidPack({
+    runtimeId: 'zipp-bi',
+    displayName: 'ZIPP-BI Analytics Runtime',
+    runtimeVersion: '0.1.0',
+    supportedInputKinds: ['pbip-zip', 'bi-native', 'pbix', 'pbit'],
+    internalEngines: { dax: '0.1.0', powerQueryM: '0.1.0' },
+  });
+  const sig = signRawBytes(manifestBytes, privateKeyPem, 'rel-bi-1');
+
+  const ok = verifyPackBuffer(zip, {
+    signatureEnvelope: sig,
+    trustedKeys: [publicRecord],
+    requireSignature: true,
+    requireLicenseDigest: true,
+    expectedRuntime: 'zipp-bi',
+    expectedVersion: '0.1.0',
+  });
+  assert.equal(ok.ok, true, ok.errors.join('; '));
+
+  // Forbidden Power BI cache/binary files (.abf) must never enter public packs
+  const withAbf = buildValidPack(
+    { runtimeId: 'zipp-bi', displayName: 'ZIPP-BI Analytics Runtime' },
+    [{ name: 'cache.abf', data: 'fake-abf' }]
+  );
+  const abfRes = verifyPackBuffer(withAbf.zip);
+  assert.equal(abfRes.ok, false);
+  assert.ok(abfRes.errors.some((e) => /Forbidden file/.test(e)));
+
+  // Registry record with bi-v0.1.0 tag validates cleanly
+  const regBytes = Buffer.from(JSON.stringify({
+    schemaVersion: 1,
+    sequence: 12,
+    updatedAt: '2026-12-09T00:00:00Z',
+    repository: 'https://github.com/f2i-com/zipp-extensions',
+    license: PROPRIETARY_LICENSE,
+    licenseVersion: '1.0',
+    licenseSha256: 'a'.repeat(64),
+    licensing: {
+      nonCommercialDevelopment: true,
+      commercialEvaluationPermitted: true,
+      commercialEvaluationDays: 30,
+      publicHostingRequiresLicense: true,
+      permittedDevelopmentHosts: ['softn', 'oaiy'],
+      commercialLicenseRequired: true,
+      commercialLicensingUrl: 'https://formlogic.com',
+      licenseUrl: 'https://github.com/f2i-com/zipp-extensions/blob/main/LICENSE-RUNTIMES.txt',
+      redistributionRequiresPermission: true,
+      sourceAvailable: false,
+      userCodeUnencumbered: true,
+    },
+    runtimes: {
+      'zipp-bi': {
+        version: '0.1.0',
+        adapterApiVersion: 1,
+        tag: 'bi-v0.1.0',
+        archiveFile: 'zipp-bi-0.1.0.zip',
+        archiveBytes: zip.length,
+        archiveSha256: sha256Hex(zip),
+        manifestSha256: sha256Hex(manifestBytes),
+        sumsSha256: 'b'.repeat(64),
+        publishedAt: '2026-12-09T00:00:00Z',
+        formats: ['pbip-zip', 'bi-native', 'pbix', 'pbit'],
+        license: PROPRIETARY_LICENSE,
+        licenseVersion: '1.0',
+        licenseSha256: 'a'.repeat(64),
+        licensing: {
+          nonCommercialDevelopment: true,
+          commercialEvaluationPermitted: true,
+          commercialEvaluationDays: 30,
+          publicHostingRequiresLicense: true,
+          permittedDevelopmentHosts: ['softn', 'oaiy'],
+          commercialLicenseRequired: true,
+          commercialLicensingUrl: 'https://formlogic.com',
+          licenseUrl: 'https://github.com/f2i-com/zipp-extensions/blob/main/LICENSE-RUNTIMES.txt',
+          redistributionRequiresPermission: true,
+          sourceAvailable: false,
+          userCodeUnencumbered: true,
+        },
+        experimental: false,
+      },
+    },
+  }));
+  const regSig = signRawBytes(regBytes, privateKeyPem, 'rel-bi-1');
+  const regRes = verifyRegistryBytes(regBytes, {
+    signatureEnvelope: regSig,
+    trustedKeys: [publicRecord],
+    minSequence: 12,
+    requireSignature: true,
+  });
+  assert.equal(regRes.ok, true, regRes.errors.join('; '));
+
+  // Entitlement evaluation accepts zipp-bi
+  const freeBi = await evaluateRuntimeEntitlement({
+    runtimeId: 'zipp-bi',
+    hostKind: 'softn',
+    usageMode: 'personal-noncommercial',
+  });
+  assert.equal(freeBi.allowed, true);
+  assert.equal(freeBi.mode, 'free-noncommercial');
+});
