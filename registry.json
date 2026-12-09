@@ -1,19 +1,24 @@
 {
   "$schema": "./schemas/registry.schema.json",
   "schemaVersion": 1,
-  "sequence": 3,
-  "updatedAt": "2026-12-08T23:15:21Z",
+  "sequence": 4,
+  "updatedAt": "2026-12-09T00:08:41Z",
   "repository": "https://github.com/f2i-com/zipp-extensions",
   "license": "LicenseRef-ZIPP-Runtime-Proprietary",
+  "licenseVersion": "1.0",
+  "licenseSha256": "f10d66479b1274ffade8b3c1d1c85ac94d6a438386cc0fa4201c1e6538f0cbb4",
   "licensing": {
     "nonCommercialDevelopment": true,
     "commercialEvaluationPermitted": true,
+    "commercialEvaluationDays": 30,
+    "publicHostingRequiresLicense": true,
     "permittedDevelopmentHosts": [
       "softn",
       "oaiy"
     ],
     "commercialLicenseRequired": true,
     "commercialLicensingUrl": "https://formlogic.com",
+    "licenseUrl": "https://github.com/f2i-com/zipp-extensions/blob/main/LICENSE-RUNTIMES.txt",
     "redistributionRequiresPermission": true,
     "sourceAvailable": false,
     "userCodeUnencumbered": true

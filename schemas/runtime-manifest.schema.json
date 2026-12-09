@@ -69,6 +69,16 @@
     "license": {
       "const": "LicenseRef-ZIPP-Runtime-Proprietary"
     },
+    "licenseVersion": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+(?:\\.[0-9]+)?(?:-[0-9A-Za-z.-]+)?$",
+      "description": "Version of LICENSE-RUNTIMES.txt embedded in this release pack (e.g. '1.0')."
+    },
+    "licenseSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "Lowercase hex SHA-256 digest of the exact LICENSE.txt bytes packaged in this archive."
+    },
     "licensing": {
       "type": "object",
       "required": [
@@ -83,6 +93,8 @@
       "properties": {
         "nonCommercialDevelopment": { "type": "boolean" },
         "commercialEvaluationPermitted": { "type": "boolean" },
+        "commercialEvaluationDays": { "type": "integer", "minimum": 0, "maximum": 365 },
+        "publicHostingRequiresLicense": { "type": "boolean" },
         "permittedDevelopmentHosts": {
           "type": "array",
           "items": { "type": "string", "enum": ["softn", "oaiy"] },
@@ -90,6 +102,7 @@
         },
         "commercialLicenseRequired": { "type": "boolean" },
         "commercialLicensingUrl": { "type": "string", "format": "uri" },
+        "licenseUrl": { "type": "string", "format": "uri" },
         "redistributionRequiresPermission": { "type": "boolean" },
         "sourceAvailable": { "const": false },
         "userCodeUnencumbered": { "type": "boolean" }

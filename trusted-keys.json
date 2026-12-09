@@ -18,11 +18,11 @@
       "keyId": "zipp-ext-entitlement-2026-1",
       "algorithm": "Ed25519",
       "purpose": "commercial-entitlement",
-      "status": "pending-owner-provisioning",
-      "publicKeyBase64Url": null,
-      "validFrom": "2026-12-09T00:00:00Z",
+      "status": "active",
+      "publicKeyBase64Url": "JR9MkvH1JY6p7tmOPl-HJVMggPTs7PUuYVvB_2sWOK4",
+      "validFrom": "2026-12-09T00:04:09Z",
       "validUntil": null,
-      "notes": "Independent key separate from release-signing keys. Store the private key exclusively in the FormLogic / f2i.com licensing backend."
+      "notes": "Active independent commercial entitlement signing public key (Website Live Pty Ltd, ABN 71 656 677 280, trading as f2i.com). Completely separate from release-signing keys. Private key is stored exclusively in the FormLogic licensing server / owner offline vault — never in runtime build repos."
     }
   ],
   "revokedKeys": []

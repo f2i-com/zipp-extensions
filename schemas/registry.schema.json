@@ -22,6 +22,11 @@
     "license": {
       "const": "LicenseRef-ZIPP-Runtime-Proprietary"
     },
+    "licenseVersion": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+(?:\\.[0-9]+)?(?:-[0-9A-Za-z.-]+)?$"
+    },
+    "licenseSha256": { "$ref": "#/$defs/sha256" },
     "licensing": { "$ref": "#/$defs/licensingPolicy" },
     "revokedReleases": {
       "type": "array",
@@ -77,6 +82,8 @@
       "properties": {
         "nonCommercialDevelopment": { "type": "boolean" },
         "commercialEvaluationPermitted": { "type": "boolean" },
+        "commercialEvaluationDays": { "type": "integer", "minimum": 0, "maximum": 365 },
+        "publicHostingRequiresLicense": { "type": "boolean" },
         "permittedDevelopmentHosts": {
           "type": "array",
           "items": { "type": "string", "enum": ["softn", "oaiy"] },
@@ -84,6 +91,7 @@
         },
         "commercialLicenseRequired": { "type": "boolean" },
         "commercialLicensingUrl": { "type": "string", "format": "uri" },
+        "licenseUrl": { "type": "string", "format": "uri" },
         "redistributionRequiresPermission": { "type": "boolean" },
         "sourceAvailable": { "const": false },
         "userCodeUnencumbered": { "type": "boolean" }
@@ -137,6 +145,11 @@
         },
         "compatibilityRange": { "type": "string", "minLength": 1 },
         "license": { "const": "LicenseRef-ZIPP-Runtime-Proprietary" },
+        "licenseVersion": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+(?:\\.[0-9]+)?(?:-[0-9A-Za-z.-]+)?$"
+        },
+        "licenseSha256": { "$ref": "#/$defs/sha256" },
         "licensing": { "$ref": "#/$defs/licensingPolicy" },
         "experimental": { "type": "boolean" }
       }

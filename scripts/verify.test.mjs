@@ -17,9 +17,11 @@ import {
 import { PROPRIETARY_LICENSE, verifyPackBuffer } from './verify-pack.mjs';
 import { verifyRegistryBytes } from './verify-registry.mjs';
 import {
+  createLicenseAcceptanceRecord,
   evaluateRuntimeEntitlement,
   formatLicensingNotice,
   hostnameMatchesRule,
+  isLicenseAcceptanceValid,
   normalizeHostname,
   verifyDetachedSignature,
   verifyEntitlementToken,
@@ -89,12 +91,17 @@ function buildValidPack(overrides = {}, extraEntries = []) {
     supportedInputKinds: ['pe-managed', 'vb6'],
     requiredHostApis: ['Worker', 'WebAssembly'],
     license: PROPRIETARY_LICENSE,
+    licenseVersion: '1.0',
+    licenseSha256: sha256Hex(lic),
     licensing: {
       nonCommercialDevelopment: true,
       commercialEvaluationPermitted: true,
+      commercialEvaluationDays: 30,
+      publicHostingRequiresLicense: true,
       permittedDevelopmentHosts: ['softn', 'oaiy'],
       commercialLicenseRequired: true,
       commercialLicensingUrl: 'https://formlogic.com',
+      licenseUrl: 'https://github.com/f2i-com/zipp-extensions/blob/main/LICENSE-RUNTIMES.txt',
       redistributionRequiresPermission: true,
       sourceAvailable: false,
       userCodeUnencumbered: true,
@@ -194,6 +201,35 @@ test('verifyPackBuffer passes a valid signed pack and catches tampering/forbidde
   const secRes = verifyPackBuffer(withSecret.zip);
   assert.equal(secRes.ok, false);
   assert.ok(secRes.errors.some((e) => /Potential secret/.test(e)));
+
+  // License digest tampering is rejected fail-closed
+  const badLicSha = buildValidPack({ licenseSha256: 'f'.repeat(64) });
+  const licRes = verifyPackBuffer(badLicSha.zip, { requireLicenseDigest: true });
+  assert.equal(licRes.ok, false);
+  assert.ok(licRes.errors.some((e) => /licenseSha256 mismatch/.test(e)));
+
+  // Legacy immutable 0.0.1 packs without licenseVersion/licenseSha256 remain readable unless requireLicenseDigest=true
+  const legacyPack = buildValidPack({ licenseVersion: undefined, licenseSha256: undefined });
+  assert.equal(verifyPackBuffer(legacyPack.zip).ok, true);
+  assert.equal(verifyPackBuffer(legacyPack.zip, { requireLicenseDigest: true }).ok, false);
+});
+
+test('licence acceptance records bind runtimeId, licenseVersion, and exact LICENSE.txt SHA-256', () => {
+  const shaV1 = 'a'.repeat(64);
+  const shaV2 = 'b'.repeat(64);
+  const rec = createLicenseAcceptanceRecord({
+    runtimeId: 'zipp-dotnet',
+    runtimeVersion: '0.0.2',
+    hostKind: 'softn',
+    licenseVersion: '1.0',
+    licenseSha256: shaV1,
+    usageMode: 'personal-noncommercial',
+  });
+  assert.equal(isLicenseAcceptanceValid(rec, { runtimeId: 'zipp-dotnet', licenseVersion: '1.0', licenseSha256: shaV1 }), true);
+  assert.equal(isLicenseAcceptanceValid(rec, { runtimeId: 'zipp-flash', licenseVersion: '1.0', licenseSha256: shaV1 }), false);
+  assert.equal(isLicenseAcceptanceValid(rec, { runtimeId: 'zipp-dotnet', licenseVersion: '1.1', licenseSha256: shaV1 }), false);
+  assert.equal(isLicenseAcceptanceValid(rec, { runtimeId: 'zipp-dotnet', licenseVersion: '1.0', licenseSha256: shaV2 }), false);
+  assert.throws(() => createLicenseAcceptanceRecord({ runtimeId: 'zipp-dotnet', licenseSha256: 'not-hex' }));
 });
 
 test('verifyRegistryBytes enforces monotonic sequence and proprietary licence', () => {
@@ -204,12 +240,17 @@ test('verifyRegistryBytes enforces monotonic sequence and proprietary licence', 
     updatedAt: '2026-12-09T00:00:00Z',
     repository: 'https://github.com/f2i-com/zipp-extensions',
     license: PROPRIETARY_LICENSE,
+    licenseVersion: '1.0',
+    licenseSha256: 'a'.repeat(64),
     licensing: {
       nonCommercialDevelopment: true,
       commercialEvaluationPermitted: true,
+      commercialEvaluationDays: 30,
+      publicHostingRequiresLicense: true,
       permittedDevelopmentHosts: ['softn', 'oaiy'],
       commercialLicenseRequired: true,
       commercialLicensingUrl: 'https://formlogic.com',
+      licenseUrl: 'https://github.com/f2i-com/zipp-extensions/blob/main/LICENSE-RUNTIMES.txt',
       redistributionRequiresPermission: true,
       sourceAvailable: false,
       userCodeUnencumbered: true,

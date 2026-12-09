@@ -81,6 +81,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       ? { optionalModules: Object.keys(manifest.optionalModules).sort() }
       : {}),
     license: manifest.license,
+    ...(typeof manifest.licenseVersion === 'string' ? { licenseVersion: manifest.licenseVersion } : {}),
+    ...(typeof manifest.licenseSha256 === 'string' ? { licenseSha256: manifest.licenseSha256 } : {}),
     licensing: manifest.licensing,
     experimental: manifest.experimental,
   };

@@ -2,7 +2,7 @@
 
 ## One-Time Owner Setup (Before First Public Release)
 
-1. **Approve legal licence terms:** Review and approve [../LICENSE-RUNTIMES.txt](../LICENSE-RUNTIMES.txt) and each runtime's generated `THIRD-PARTY-NOTICES.txt`.
+1. **Approve legal licence terms:** Verify [../LICENSE-RUNTIMES.txt](../LICENSE-RUNTIMES.txt) (currently **Version 1.0**, effective `2026-12-09`) and each runtime's generated `THIRD-PARTY-NOTICES.txt`. When updating the licence in future, never mutate already-published immutable release tags (`0.0.1`, etc.); publish a new SemVer tag whose signed `runtime-manifest.json` records the updated `licenseVersion` and exact `licenseSha256` of `LICENSE.txt` (verified with `verify-pack.mjs --require-license-digest`).
 2. **Generate independent Ed25519 key pairs** (offline on a trusted workstation — never commit private keys):
    ```bash
    # Release-signing key (signs runtime-manifest.json & registry.json)

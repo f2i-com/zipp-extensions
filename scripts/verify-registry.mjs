@@ -19,6 +19,7 @@ import { ALLOWLISTED_RUNTIMES, PROPRIETARY_LICENSE, validateLicensingObject } fr
 
 const HEX64_RE = /^[0-9a-f]{64}$/;
 const SEMVER_RE = /^[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?$/;
+const LICENSE_VERSION_RE = /^[0-9]+\.[0-9]+(?:\.[0-9]+)?(?:-[0-9A-Za-z.-]+)?$/;
 const TAG_RE = /^(dotnet|flash|android|ios)-v[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?$/;
 const REPO_URL_RE = /^https:\/\/github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
 
@@ -60,6 +61,18 @@ function validateReleaseRecord(runtimeId, rec, errors, label) {
   }
   if (rec.license !== PROPRIETARY_LICENSE) {
     errors.push(`${label}.license must be "${PROPRIETARY_LICENSE}"`);
+  }
+  if (
+    rec.licenseVersion !== undefined &&
+    (typeof rec.licenseVersion !== 'string' || !LICENSE_VERSION_RE.test(rec.licenseVersion))
+  ) {
+    errors.push(`${label}.licenseVersion "${String(rec.licenseVersion)}" is invalid`);
+  }
+  if (
+    rec.licenseSha256 !== undefined &&
+    (typeof rec.licenseSha256 !== 'string' || !HEX64_RE.test(rec.licenseSha256))
+  ) {
+    errors.push(`${label}.licenseSha256 must be 64-char lowercase hex SHA-256`);
   }
   validateLicensingObject(rec.licensing, errors, `${label}.licensing`);
   if (typeof rec.experimental !== 'boolean') {
@@ -109,6 +122,18 @@ export function verifyRegistryBytes(registryBytes, options = {}) {
   }
   if (reg.license !== PROPRIETARY_LICENSE) {
     errors.push(`license must be "${PROPRIETARY_LICENSE}"`);
+  }
+  if (
+    reg.licenseVersion !== undefined &&
+    (typeof reg.licenseVersion !== 'string' || !LICENSE_VERSION_RE.test(reg.licenseVersion))
+  ) {
+    errors.push(`licenseVersion "${String(reg.licenseVersion)}" is invalid`);
+  }
+  if (
+    reg.licenseSha256 !== undefined &&
+    (typeof reg.licenseSha256 !== 'string' || !HEX64_RE.test(reg.licenseSha256))
+  ) {
+    errors.push('licenseSha256 must be 64-char lowercase hex SHA-256');
   }
   validateLicensingObject(reg.licensing, errors);
 

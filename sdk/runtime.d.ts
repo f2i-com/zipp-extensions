@@ -50,12 +50,33 @@ export type EntitlementAudience =
 export interface ExtensionLicensingMetadata {
   nonCommercialDevelopment: boolean;
   commercialEvaluationPermitted?: boolean;
+  commercialEvaluationDays?: number;
+  publicHostingRequiresLicense?: boolean;
   permittedDevelopmentHosts: PermittedDevelopmentHost[];
   commercialLicenseRequired: boolean;
   commercialLicensingUrl: string;
+  licenseUrl?: string;
   redistributionRequiresPermission: boolean;
   sourceAvailable: false;
   userCodeUnencumbered?: boolean;
+}
+
+export interface LicenseAcceptanceRecord {
+  schemaVersion: 1;
+  runtimeId: ExtensionRuntimeId;
+  runtimeVersion: string;
+  hostKind: 'softn' | 'oaiy' | 'formlogic' | 'self-hosted' | 'oem';
+  license: ExtensionLicenseIdentifier;
+  licenseVersion: string;
+  licenseSha256: string | null;
+  acceptedAt: string;
+  usageMode:
+    | 'personal-noncommercial'
+    | 'educational'
+    | 'commercial-evaluation'
+    | 'commercial-dev'
+    | 'commercial-production';
+  commercialRequested?: boolean;
 }
 
 export interface DetachedEd25519Signature {
@@ -120,6 +141,8 @@ export interface RuntimeManifest {
   unsupportedFeatures?: string[];
   requiredHostApis: string[];
   license: ExtensionLicenseIdentifier;
+  licenseVersion?: string;
+  licenseSha256?: string;
   licensing: ExtensionLicensingMetadata;
   noticeFiles: {
     license: 'LICENSE.txt';
@@ -178,6 +201,8 @@ export interface RegistryReleaseRecord {
   optionalModules?: string[];
   compatibilityRange?: string;
   license: ExtensionLicenseIdentifier;
+  licenseVersion?: string;
+  licenseSha256?: string;
   licensing: ExtensionLicensingMetadata;
   experimental: boolean;
 }
@@ -188,6 +213,8 @@ export interface ExtensionRegistry {
   updatedAt: string;
   repository: string;
   license: ExtensionLicenseIdentifier;
+  licenseVersion?: string;
+  licenseSha256?: string;
   licensing: ExtensionLicensingMetadata;
   revokedReleases?: Array<{
     runtimeId: ExtensionRuntimeId;
@@ -410,6 +437,9 @@ export interface EntitlementCheckResult {
 
 export const ALLOWLISTED_RUNTIME_IDS: readonly ExtensionRuntimeId[];
 export const PROPRIETARY_LICENSE_ID: ExtensionLicenseIdentifier;
+export const PROPRIETARY_LICENSE_VERSION: string;
+export const DEFAULT_COMMERCIAL_EVALUATION_DAYS: number;
+export const DEFAULT_LICENSE_URL: string;
 export const DEFAULT_LICENSING_METADATA: Readonly<ExtensionLicensingMetadata>;
 
 export function isAllowlistedRuntimeId(id: unknown): id is ExtensionRuntimeId;
@@ -420,6 +450,24 @@ export function formatLicensingNotice(
   licensing?: Partial<ExtensionLicensingMetadata>,
   experimental?: boolean
 ): string;
+export function createLicenseAcceptanceRecord(options: {
+  runtimeId: ExtensionRuntimeId;
+  runtimeVersion?: string;
+  hostKind?: LicenseAcceptanceRecord['hostKind'];
+  licenseVersion?: string;
+  licenseSha256?: string | null;
+  acceptedAt?: string;
+  usageMode?: LicenseAcceptanceRecord['usageMode'];
+  commercialRequested?: boolean;
+}): LicenseAcceptanceRecord;
+export function isLicenseAcceptanceValid(
+  record: unknown,
+  expected: {
+    runtimeId: ExtensionRuntimeId;
+    licenseVersion?: string;
+    licenseSha256?: string | null;
+  }
+): record is LicenseAcceptanceRecord;
 export function verifyDetachedSignature(
   payloadBytes: Uint8Array,
   signatureEnvelope: DetachedEd25519Signature,

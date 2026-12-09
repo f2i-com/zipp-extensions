@@ -26,6 +26,11 @@
     "license": {
       "const": "LicenseRef-ZIPP-Runtime-Proprietary"
     },
+    "licenseVersion": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+(?:\\.[0-9]+)?(?:-[0-9A-Za-z.-]+)?$"
+    },
+    "licenseSha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" },
     "trustedKeys": {
       "type": "array",
       "items": {
@@ -35,8 +40,29 @@
         "properties": {
           "keyId": { "type": "string", "minLength": 1 },
           "algorithm": { "const": "Ed25519" },
+          "purpose": { "type": "string", "enum": ["release-signing"] },
           "publicKeyBase64Url": { "type": ["string", "null"], "pattern": "^[A-Za-z0-9_-]{43}$" },
-          "status": { "type": "string", "enum": ["active", "pending-owner-provisioning", "revoked"] }
+          "status": { "type": "string", "enum": ["active", "pending-owner-provisioning", "revoked"] },
+          "validFrom": { "type": "string", "format": "date-time" },
+          "validUntil": { "type": ["string", "null"], "format": "date-time" }
+        }
+      }
+    },
+    "entitlementKeys": {
+      "type": "array",
+      "description": "Independent Ed25519 public keys used strictly to verify signed commercial entitlement tokens (never release manifests).",
+      "items": {
+        "type": "object",
+        "required": ["keyId", "algorithm", "publicKeyBase64Url", "status"],
+        "additionalProperties": false,
+        "properties": {
+          "keyId": { "type": "string", "minLength": 1 },
+          "algorithm": { "const": "Ed25519" },
+          "purpose": { "type": "string", "enum": ["commercial-entitlement"] },
+          "publicKeyBase64Url": { "type": ["string", "null"], "pattern": "^[A-Za-z0-9_-]{43}$" },
+          "status": { "type": "string", "enum": ["active", "pending-owner-provisioning", "revoked"] },
+          "validFrom": { "type": "string", "format": "date-time" },
+          "validUntil": { "type": ["string", "null"], "format": "date-time" }
         }
       }
     },
@@ -88,6 +114,11 @@
           "items": { "type": "string", "minLength": 1 }
         },
         "license": { "const": "LicenseRef-ZIPP-Runtime-Proprietary" },
+        "licenseVersion": {
+          "type": ["string", "null"],
+          "pattern": "^[0-9]+\\.[0-9]+(?:\\.[0-9]+)?(?:-[0-9A-Za-z.-]+)?$"
+        },
+        "licenseSha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" },
         "licensing": {
           "type": "object",
           "required": [
@@ -101,9 +132,12 @@
           "properties": {
             "nonCommercialDevelopment": { "type": "boolean" },
             "commercialEvaluationPermitted": { "type": "boolean" },
+            "commercialEvaluationDays": { "type": "integer", "minimum": 0, "maximum": 365 },
+            "publicHostingRequiresLicense": { "type": "boolean" },
             "permittedDevelopmentHosts": { "type": "array", "items": { "type": "string" } },
             "commercialLicenseRequired": { "type": "boolean" },
             "commercialLicensingUrl": { "type": "string", "format": "uri" },
+            "licenseUrl": { "type": "string", "format": "uri" },
             "redistributionRequiresPermission": { "type": "boolean" },
             "sourceAvailable": { "const": false },
             "userCodeUnencumbered": { "type": "boolean" }

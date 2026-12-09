@@ -21,13 +21,20 @@ export const ALLOWLISTED_RUNTIME_IDS = Object.freeze([
 ]);
 
 export const PROPRIETARY_LICENSE_ID = 'LicenseRef-ZIPP-Runtime-Proprietary';
+export const PROPRIETARY_LICENSE_VERSION = '1.0';
+export const DEFAULT_COMMERCIAL_EVALUATION_DAYS = 30;
+export const DEFAULT_LICENSE_URL =
+  'https://github.com/f2i-com/zipp-extensions/blob/main/LICENSE-RUNTIMES.txt';
 
 export const DEFAULT_LICENSING_METADATA = Object.freeze({
   nonCommercialDevelopment: true,
   commercialEvaluationPermitted: true,
+  commercialEvaluationDays: DEFAULT_COMMERCIAL_EVALUATION_DAYS,
+  publicHostingRequiresLicense: true,
   permittedDevelopmentHosts: Object.freeze(['softn', 'oaiy']),
   commercialLicenseRequired: true,
   commercialLicensingUrl: 'https://formlogic.com',
+  licenseUrl: DEFAULT_LICENSE_URL,
   redistributionRequiresPermission: true,
   sourceAvailable: false,
   userCodeUnencumbered: true,
@@ -135,24 +142,79 @@ export function hostnameMatchesRule(hostname, rule) {
  */
 export function formatLicensingNotice(runtimeId, licensing = DEFAULT_LICENSING_METADATA, experimental = false) {
   const url = licensing?.commercialLicensingUrl || DEFAULT_LICENSING_METADATA.commercialLicensingUrl;
+  const evalDays =
+    Number.isInteger(licensing?.commercialEvaluationDays) && licensing.commercialEvaluationDays > 0
+      ? licensing.commercialEvaluationDays
+      : DEFAULT_COMMERCIAL_EVALUATION_DAYS;
   const hosts = Array.isArray(licensing?.permittedDevelopmentHosts) && licensing.permittedDevelopmentHosts.length > 0
-    ? licensing.permittedDevelopmentHosts.map((h) => h.toUpperCase()).join(' and ')
+    ? licensing.permittedDevelopmentHosts.map((h) => (h === 'softn' ? 'SoftN' : h === 'oaiy' ? 'OAIY' : h.toUpperCase())).join(' and ')
     : 'SoftN and OAIY';
   const parts = [
-    `${runtimeId} is a proprietary compiled runtime extension (${PROPRIETARY_LICENSE_ID}, Copyright f2i.com). Source code is not published.`,
-    `Free for personal, educational, and non-commercial development/testing in ${hosts}.`,
+    `${runtimeId} is a proprietary compiled runtime extension (${PROPRIETARY_LICENSE_ID} v${PROPRIETARY_LICENSE_VERSION}, Copyright Website Live Pty Ltd, ABN 71 656 677 280, trading as f2i.com). Source code is not published.`,
+    `Free for personal, educational, and non-commercial local development and testing in ${hosts}.`,
   ];
   if (licensing?.commercialEvaluationPermitted !== false) {
-    parts.push('Limited internal commercial evaluation is permitted before production deployment.');
+    parts.push(
+      `Limited internal, non-production commercial evaluation is permitted for up to ${evalDays} days; a commercial licence is required before commencing any commercial use outside the permitted evaluation period.`
+    );
   }
   parts.push(
-    `Commercial use, production deployment, paid hosting, self-hosting, OEM embedding, or redistribution requires a commercial licence (${url}).`,
-    'Your own application code remains under your own licence. ZIPP Core and SoftN Core remain Apache-2.0.'
+    `Public or production hosting (commercial or non-commercial), commercial self-hosting, OEM embedding, or redistribution requires an appropriate licence (${url}).`,
+    'Your applications, source code, and data remain yours and may be sold independently without runtime bundling. ZIPP Core and SoftN Core remain Apache-2.0.'
   );
   if (experimental) {
     parts.push('EXPERIMENTAL: Research runtime covering a documented subset only — not for arbitrary production binaries.');
   }
   return parts.join(' ');
+}
+
+/**
+ * Create a structured licence acceptance record suitable for local persistence
+ * in SoftN / OAIY and server-side audit logging for commercial accounts.
+ */
+export function createLicenseAcceptanceRecord(options) {
+  if (!isAllowlistedRuntimeId(options?.runtimeId)) {
+    throw new Error(`Cannot record licence acceptance for unknown runtime "${String(options?.runtimeId)}"`);
+  }
+  const sha =
+    typeof options.licenseSha256 === 'string' && HEX64_RE.test(options.licenseSha256)
+      ? options.licenseSha256
+      : null;
+  if (options.licenseSha256 !== undefined && options.licenseSha256 !== null && sha === null) {
+    throw new Error('licenseSha256 must be a 64-character lowercase hex SHA-256 digest or null');
+  }
+  return {
+    schemaVersion: 1,
+    runtimeId: options.runtimeId,
+    runtimeVersion: String(options.runtimeVersion ?? ''),
+    hostKind: options.hostKind || 'softn',
+    license: PROPRIETARY_LICENSE_ID,
+    licenseVersion: String(options.licenseVersion || PROPRIETARY_LICENSE_VERSION),
+    licenseSha256: sha,
+    acceptedAt: options.acceptedAt || new Date().toISOString().replace(/\.\d{3}Z$/, 'Z'),
+    usageMode: options.usageMode || 'personal-noncommercial',
+    ...(options.commercialRequested ? { commercialRequested: true } : {}),
+  };
+}
+
+/**
+ * Verify whether a persisted acceptance record still matches the runtime pack's
+ * required licence identifier, version, and SHA-256 digest.
+ * Bumping `licenseVersion` or changing `LICENSE.txt` automatically returns `false`.
+ */
+export function isLicenseAcceptanceValid(record, expected) {
+  if (!record || typeof record !== 'object' || Array.isArray(record)) return false;
+  if (record.schemaVersion !== 1) return false;
+  if (record.license !== PROPRIETARY_LICENSE_ID) return false;
+  if (!isAllowlistedRuntimeId(record.runtimeId) || record.runtimeId !== expected?.runtimeId) return false;
+  if (typeof record.acceptedAt !== 'string' || Number.isNaN(Date.parse(record.acceptedAt))) return false;
+  if (expected?.licenseVersion && record.licenseVersion !== expected.licenseVersion) return false;
+  if (expected?.licenseSha256) {
+    if (typeof record.licenseSha256 !== 'string' || record.licenseSha256 !== expected.licenseSha256) {
+      return false;
+    }
+  }
+  return true;
 }
 
 /**
@@ -415,11 +477,15 @@ export async function evaluateRuntimeEntitlement(options) {
 
   if (options.usageMode === 'commercial-evaluation') {
     if (licensing.commercialEvaluationPermitted !== false && permittedHosts.has(options.hostKind)) {
+      const evalDays =
+        Number.isInteger(licensing.commercialEvaluationDays) && licensing.commercialEvaluationDays > 0
+          ? licensing.commercialEvaluationDays
+          : DEFAULT_COMMERCIAL_EVALUATION_DAYS;
       return {
         allowed: true,
         mode: 'commercial-evaluation',
         license: PROPRIETARY_LICENSE_ID,
-        reason: `Permitted for limited internal commercial evaluation in ${options.hostKind}; commercial licence required before production deployment.`,
+        reason: `Permitted for up to ${evalDays} days of internal, non-production commercial evaluation in ${options.hostKind}; commercial licence required before commencing any commercial use outside the permitted evaluation period.`,
         notice,
       };
     }

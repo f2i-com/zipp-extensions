@@ -49,3 +49,29 @@ resolve verified pack
 - Serve precompressed `.wasm.br` only when `Accept-Encoding` includes `br`, with `Content-Type: application/wasm`, `Content-Encoding: br`, and `Vary: Accept-Encoding`.
 - Keep COOP/COEP/CORP isolation headers consistent with SoftN (`Cross-Origin-Opener-Policy: same-origin`, `Cross-Origin-Embedder-Policy: credentialless`, `Cross-Origin-Resource-Policy: same-origin`).
 - Cache immutable versioned directories (`/runtime/extensions/<id>/<version>/...`) aggressively; revalidate `catalogue.json` / `registry.json`.
+
+## Per-Runtime Standalone `.wasm` Files & Embed Formats
+
+Each GitHub Release attaches the raw `.wasm` and `.wasm.br` modules alongside `LICENSE.txt`, `THIRD-PARTY-NOTICES.txt`, and the full directory-preserving `.zip` pack (required for `wasm-bindgen` JS glue, Worker scripts, and SoftN adapter imports):
+
+| Runtime | Attached `.wasm` Assets | Default `format` | Special Notes |
+| :--- | :--- | :--- | :--- |
+| `zipp-dotnet` | `zipp_dotnet_wasm_bg.wasm` (+ `.br`), `zipp_vb6_wasm_bg.wasm` (+ `.br`) | `pe-managed` / `vb6` | Optional `vb6` submodule loads lazily |
+| `zipp-flash` | `zipp_flash_wasm_bg.wasm` (+ `.br`) | `swf` / `zbc` | Player-only (decompiler & IDE excluded) |
+| `zipp-android` | `zipp_android_wasm_bg.wasm` (+ `.br`) | `apk` / `dex` / `jar` | Dedicated Worker + Canvas 2D renderer |
+| `zipp-ios` | `zipp_ios_wasm_bg.wasm` (+ `.br`) | `ipa` / `macho-arm64` | Pass `allowExperimental: true`; unencrypted ARM64 only |
+
+### Direct Release Verification (PowerShell / Bash)
+
+```bash
+# Download release assets and verify every .wasm, .wasm.br, and .zip digest
+sha256sum -c SHA256SUMS --strict
+
+# Verify Ed25519 manifest signature & Licence v1.0 digest inside the atomic pack
+node scripts/verify-pack.mjs zipp-dotnet-0.0.2.zip \
+  --sig runtime-manifest.sig \
+  --trusted-keys trusted-keys.json \
+  --sums SHA256SUMS \
+  --require-signature \
+  --require-license-digest
+```

@@ -44,6 +44,7 @@ export const PACK_LIMITS = Object.freeze({
 const HEX64_RE = /^[0-9a-f]{64}$/;
 const COMMIT40_RE = /^[0-9a-f]{40}$/;
 const SEMVER_RE = /^[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?$/;
+const LICENSE_VERSION_RE = /^[0-9]+\.[0-9]+(?:\.[0-9]+)?(?:-[0-9A-Za-z.-]+)?$/;
 const UNSAFE_SEGMENTS = new Set(['', '.', '..', '__proto__', 'constructor', 'prototype']);
 
 const FORBIDDEN_PATH_PATTERNS = [
@@ -270,6 +271,26 @@ export function validateLicensingObject(licensing, errors, prefix = 'licensing')
   if (licensing.sourceAvailable !== false) {
     errors.push(`${prefix}.sourceAvailable must be false`);
   }
+  if (
+    licensing.commercialEvaluationDays !== undefined &&
+    (!Number.isInteger(licensing.commercialEvaluationDays) ||
+      licensing.commercialEvaluationDays < 0 ||
+      licensing.commercialEvaluationDays > 365)
+  ) {
+    errors.push(`${prefix}.commercialEvaluationDays must be an integer between 0 and 365`);
+  }
+  if (
+    licensing.publicHostingRequiresLicense !== undefined &&
+    typeof licensing.publicHostingRequiresLicense !== 'boolean'
+  ) {
+    errors.push(`${prefix}.publicHostingRequiresLicense must be boolean`);
+  }
+  if (
+    licensing.licenseUrl !== undefined &&
+    (typeof licensing.licenseUrl !== 'string' || !/^https:\/\//.test(licensing.licenseUrl))
+  ) {
+    errors.push(`${prefix}.licenseUrl must be an https:// URL`);
+  }
 }
 
 export function validateRuntimeManifest(manifest) {
@@ -307,6 +328,18 @@ export function validateRuntimeManifest(manifest) {
   }
   if (manifest.license !== PROPRIETARY_LICENSE) {
     errors.push(`license must be "${PROPRIETARY_LICENSE}" (got "${String(manifest.license)}")`);
+  }
+  if (
+    manifest.licenseVersion !== undefined &&
+    (typeof manifest.licenseVersion !== 'string' || !LICENSE_VERSION_RE.test(manifest.licenseVersion))
+  ) {
+    errors.push(`licenseVersion "${String(manifest.licenseVersion)}" is not a valid version string`);
+  }
+  if (
+    manifest.licenseSha256 !== undefined &&
+    (typeof manifest.licenseSha256 !== 'string' || !HEX64_RE.test(manifest.licenseSha256))
+  ) {
+    errors.push('licenseSha256 must be a 64-character lowercase hex SHA-256 digest');
   }
   validateLicensingObject(manifest.licensing, errors);
   if (manifest.noticeFiles?.license !== 'LICENSE.txt' || manifest.noticeFiles?.thirdPartyNotices !== 'THIRD-PARTY-NOTICES.txt') {
@@ -467,12 +500,28 @@ export function verifyPackBuffer(zipBuffer, options = {}) {
     }
   }
 
-  // Verify LICENSE.txt references LicenseRef-ZIPP-Runtime-Proprietary
+  // Verify LICENSE.txt references LicenseRef-ZIPP-Runtime-Proprietary and matches manifest licenseSha256
   const licBytes = files.get('LICENSE.txt');
+  const actualLicenseSha256 = licBytes ? sha256Hex(licBytes) : null;
   if (licBytes) {
     const licText = licBytes.toString('utf8');
     if (!licText.includes(PROPRIETARY_LICENSE)) {
       warnings.push(`LICENSE.txt does not explicitly mention ${PROPRIETARY_LICENSE}`);
+    }
+    if (typeof manifest.licenseSha256 === 'string' && HEX64_RE.test(manifest.licenseSha256)) {
+      if (manifest.licenseSha256 !== actualLicenseSha256) {
+        errors.push(
+          `licenseSha256 mismatch: manifest=${manifest.licenseSha256}, LICENSE.txt=${actualLicenseSha256}`
+        );
+      }
+    }
+  }
+  if (options.requireLicenseDigest) {
+    if (!manifest.licenseVersion) {
+      errors.push('manifest.licenseVersion is required (--require-license-digest)');
+    }
+    if (!manifest.licenseSha256) {
+      errors.push('manifest.licenseSha256 is required (--require-license-digest)');
     }
   }
 
@@ -485,6 +534,7 @@ export function verifyPackBuffer(zipBuffer, options = {}) {
     totalExpandedBytes: totalExpanded,
     fileCount: files.size,
     manifestSha256,
+    licenseSha256: actualLicenseSha256,
     manifest,
   };
 }
@@ -507,6 +557,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const pubB64 = getOpt(args, '--public-key');
   const sumsPath = getOpt(args, '--sums');
   const requireSignature = args.includes('--require-signature');
+  const requireLicenseDigest = args.includes('--require-license-digest');
   const asJson = args.includes('--json');
 
   let signatureEnvelope = null;
@@ -528,6 +579,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     trustedKeys,
     revokedKeyIds,
     requireSignature,
+    requireLicenseDigest,
     expectedRuntime: getOpt(args, '--expected-runtime'),
     expectedVersion: getOpt(args, '--expected-version'),
   });
@@ -551,9 +603,10 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   }
 
   if (asJson) {
-    console.log(JSON.stringify({ ...res, manifest: res.manifest ? { runtimeId: res.manifest.runtimeId, runtimeVersion: res.manifest.runtimeVersion, license: res.manifest.license, experimental: res.manifest.experimental } : null }, null, 2));
+    console.log(JSON.stringify({ ...res, manifest: res.manifest ? { runtimeId: res.manifest.runtimeId, runtimeVersion: res.manifest.runtimeVersion, license: res.manifest.license, licenseVersion: res.manifest.licenseVersion ?? null, licenseSha256: res.manifest.licenseSha256 ?? null, experimental: res.manifest.experimental } : null }, null, 2));
   } else if (res.ok) {
-    console.log(`PASS: ${path.basename(zipPath)} (${res.manifest.runtimeId} ${res.manifest.runtimeVersion}, ${res.fileCount} files, ${(res.archiveBytes / 1024).toFixed(1)} KB zip, ${(res.totalExpandedBytes / 1024).toFixed(1)} KB expanded, license=${res.manifest.license})`);
+    const licVer = res.manifest.licenseVersion ? ` v${res.manifest.licenseVersion}` : '';
+    console.log(`PASS: ${path.basename(zipPath)} (${res.manifest.runtimeId} ${res.manifest.runtimeVersion}, ${res.fileCount} files, ${(res.archiveBytes / 1024).toFixed(1)} KB zip, ${(res.totalExpandedBytes / 1024).toFixed(1)} KB expanded, license=${res.manifest.license}${licVer})`);
     for (const w of res.warnings) console.warn(`  WARN: ${w}`);
   } else {
     console.error(`FAIL: ${path.basename(zipPath)}`);
