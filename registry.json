@@ -1,8 +1,8 @@
 {
   "$schema": "./schemas/registry.schema.json",
   "schemaVersion": 1,
-  "sequence": 11,
-  "updatedAt": "2026-12-09T01:06:02Z",
+  "sequence": 12,
+  "updatedAt": "2026-12-09T11:18:28Z",
   "repository": "https://github.com/f2i-com/zipp-extensions",
   "license": "LicenseRef-ZIPP-Runtime-Proprietary",
   "licenseVersion": "1.0",
@@ -449,6 +449,92 @@
           "licenseVersion": "1.0",
           "licenseSha256": "48c84031bcb07bd0036dbc414f8446841a30ebad7028036e807969899ced43f6",
           "licensing": {
+            "nonCommercialDevelopment": true,
+            "commercialEvaluationPermitted": true,
+            "commercialEvaluationDays": 30,
+            "publicHostingRequiresLicense": true,
+            "permittedDevelopmentHosts": [
+              "softn",
+              "oaiy"
+            ],
+            "commercialLicenseRequired": true,
+            "commercialLicensingUrl": "https://formlogic.com",
+            "licenseUrl": "https://github.com/f2i-com/zipp-extensions/blob/main/LICENSE-RUNTIMES.txt",
+            "redistributionRequiresPermission": true,
+            "sourceAvailable": false,
+            "userCodeUnencumbered": true
+          },
+          "experimental": false
+        }
+      }
+    },
+    "zipp-bi": {
+      "version": "0.0.1",
+      "adapterApiVersion": 1,
+      "tag": "bi-v0.0.1",
+      "archiveFile": "zipp-bi-0.0.1.zip",
+      "archiveBytes": 1154593,
+      "archiveSha256": "41b6c5edd5e2ef28567a09ed3e12af6816b3dad72f3c1db3712d5a810dd737fc",
+      "manifestSha256": "9de8138387ad16fe0b1f2997dd291f092830b365010cd1c879da1dbea8556dd7",
+      "sumsSha256": "f3558c0e03a8af1f8807abc5ca801d203679b9539473bf5467ef782852aa19ce",
+      "signatureKeyId": "zipp-ext-release-2026-1",
+      "publishedAt": "2026-12-09T11:11:18Z",
+      "sourceCommit": "a5b874fe053112a59765587d39d8ed652b603373",
+      "wasmRawBytes": 1750787,
+      "wasmBrotliBytes": 478920,
+      "formats": [
+        "pbip-zip",
+        "bi-native",
+        "pbix",
+        "pbit"
+      ],
+      "license": "LicenseRef-ZIPP-Runtime-Proprietary",
+      "licenseVersion": "1.1",
+      "licenseSha256": "ea2f3a011efb858b90249ef89ada6b54c50c9ab99549ce786df8b4e9af98beec",
+      "licensing": {
+        "licensor": "Website Live Pty Ltd",
+        "nonCommercialDevelopment": true,
+        "commercialEvaluationPermitted": true,
+        "commercialEvaluationDays": 30,
+        "publicHostingRequiresLicense": true,
+        "permittedDevelopmentHosts": [
+          "softn",
+          "oaiy"
+        ],
+        "commercialLicenseRequired": true,
+        "commercialLicensingUrl": "https://formlogic.com",
+        "licenseUrl": "https://github.com/f2i-com/zipp-extensions/blob/main/LICENSE-RUNTIMES.txt",
+        "redistributionRequiresPermission": true,
+        "sourceAvailable": false,
+        "userCodeUnencumbered": true
+      },
+      "experimental": false,
+      "releases": {
+        "0.0.1": {
+          "version": "0.0.1",
+          "adapterApiVersion": 1,
+          "tag": "bi-v0.0.1",
+          "archiveFile": "zipp-bi-0.0.1.zip",
+          "archiveBytes": 1154593,
+          "archiveSha256": "41b6c5edd5e2ef28567a09ed3e12af6816b3dad72f3c1db3712d5a810dd737fc",
+          "manifestSha256": "9de8138387ad16fe0b1f2997dd291f092830b365010cd1c879da1dbea8556dd7",
+          "sumsSha256": "f3558c0e03a8af1f8807abc5ca801d203679b9539473bf5467ef782852aa19ce",
+          "signatureKeyId": "zipp-ext-release-2026-1",
+          "publishedAt": "2026-12-09T11:11:18Z",
+          "sourceCommit": "a5b874fe053112a59765587d39d8ed652b603373",
+          "wasmRawBytes": 1750787,
+          "wasmBrotliBytes": 478920,
+          "formats": [
+            "pbip-zip",
+            "bi-native",
+            "pbix",
+            "pbit"
+          ],
+          "license": "LicenseRef-ZIPP-Runtime-Proprietary",
+          "licenseVersion": "1.1",
+          "licenseSha256": "ea2f3a011efb858b90249ef89ada6b54c50c9ab99549ce786df8b4e9af98beec",
+          "licensing": {
+            "licensor": "Website Live Pty Ltd",
             "nonCommercialDevelopment": true,
             "commercialEvaluationPermitted": true,
             "commercialEvaluationDays": 30,
