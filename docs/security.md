@@ -14,7 +14,7 @@
 - Verified adapters/renderers are trusted host-side code; guest binaries (`.exe`, `.swf`, `.apk`, `.ipa`) are **untrusted input**.
 - Every runtime executes with default-deny capabilities (`capabilities.defaultGranted: []`).
 - Effective capabilities = `appRequest ∩ runtimeSupported ∩ hostPolicy ∩ userConsent`. Commercial entitlement **never** widens sandbox capabilities.
-- Dedicated Web Workers isolate guest CPU execution where supported (`zipp-dotnet`, `zipp-android`, `zipp-ios`), backed by external host watchdogs, step/fuel limits, memory ceilings, and storage quotas. Note: `zipp-flash`'s existing `ZippFlash` engine drives a main-thread Canvas 2D player and exposes bounded frame/step controls (documented as `hybrid-worker-pending` in its manifest until a dedicated Worker DrawList bridge is added).
+- Dedicated Web Workers isolate guest CPU execution across all four proprietary runtimes (`zipp-dotnet`, `zipp-android`, `zipp-ios`, and `zipp-flash` ≥ `0.0.3` via `worker-with-canvas-host`, transferring binary DrawLists to a zero-WASM host Canvas 2D renderer), backed by external host watchdogs, step/fuel limits, memory ceilings, and storage quotas. Earlier `zipp-flash` releases (`0.0.1`–`0.0.2`) drove a main-thread Canvas 2D player (`hybrid-worker-pending`).
 - Persistence is namespaced by `tenantId / userId / appId / runtimeId`. Guests cannot address another tenant's keys.
 - Closed Shadow DOM is treated as a presentation boundary, not a security boundary.
 - Server-side native execution fallback is prohibited.
