@@ -1,8 +1,8 @@
 {
   "$schema": "./schemas/registry.schema.json",
   "schemaVersion": 1,
-  "sequence": 10,
-  "updatedAt": "2026-12-09T00:56:24Z",
+  "sequence": 11,
+  "updatedAt": "2026-12-09T01:06:02Z",
   "repository": "https://github.com/f2i-com/zipp-extensions",
   "license": "LicenseRef-ZIPP-Runtime-Proprietary",
   "licenseVersion": "1.0",
@@ -27,17 +27,17 @@
   "revokedReleases": [],
   "runtimes": {
     "zipp-flash": {
-      "version": "0.0.2",
+      "version": "0.0.3",
       "adapterApiVersion": 1,
-      "tag": "flash-v0.0.2",
-      "archiveFile": "zipp-flash-0.0.2.zip",
-      "archiveBytes": 2402457,
-      "archiveSha256": "42aa5a9c7b597a81e4506cb7fea12e7b6cd783f4d231d6031006ff5dfa051d65",
-      "manifestSha256": "1d25b15fa68ce491fe676a62a8f5f269f0c280ee0963ebf0a5ab6bdb9764a71a",
-      "sumsSha256": "a348f0840cee694540eda6097458c2baf636fe02f48fa1ad6a2648c3f4da249c",
+      "tag": "flash-v0.0.3",
+      "archiveFile": "zipp-flash-0.0.3.zip",
+      "archiveBytes": 2425834,
+      "archiveSha256": "73f6f75e11ca03f3b5c621b24c93a1b95f82752598890dbcc43c0812292d001c",
+      "manifestSha256": "06ae666ad3a61cc14f7f64f88c3d61bf934bc59233fd3bbaab5a9384e447ab47",
+      "sumsSha256": "f895587ea5e20513515a90045ad3d47011f8fe0c8ff2c6f088a199996170c307",
       "signatureKeyId": "zipp-ext-release-2026-1",
-      "publishedAt": "2026-12-09T00:09:07Z",
-      "sourceCommit": "dfa7ac6e67f07784ca9b10accf74150370cb6332",
+      "publishedAt": "2026-12-09T00:21:06Z",
+      "sourceCommit": "159edf3baee90d26039e8b2bc29c29ff470ab7c1",
       "wasmRawBytes": 3703344,
       "wasmBrotliBytes": 1027604,
       "formats": [
@@ -48,6 +48,7 @@
       "licenseVersion": "1.0",
       "licenseSha256": "48c84031bcb07bd0036dbc414f8446841a30ebad7028036e807969899ced43f6",
       "licensing": {
+        "licensor": "Website Live Pty Ltd",
         "nonCommercialDevelopment": true,
         "commercialEvaluationPermitted": true,
         "commercialEvaluationDays": 30,
@@ -121,6 +122,46 @@
           "licenseVersion": "1.0",
           "licenseSha256": "48c84031bcb07bd0036dbc414f8446841a30ebad7028036e807969899ced43f6",
           "licensing": {
+            "nonCommercialDevelopment": true,
+            "commercialEvaluationPermitted": true,
+            "commercialEvaluationDays": 30,
+            "publicHostingRequiresLicense": true,
+            "permittedDevelopmentHosts": [
+              "softn",
+              "oaiy"
+            ],
+            "commercialLicenseRequired": true,
+            "commercialLicensingUrl": "https://formlogic.com",
+            "licenseUrl": "https://github.com/f2i-com/zipp-extensions/blob/main/LICENSE-RUNTIMES.txt",
+            "redistributionRequiresPermission": true,
+            "sourceAvailable": false,
+            "userCodeUnencumbered": true
+          },
+          "experimental": false
+        },
+        "0.0.3": {
+          "version": "0.0.3",
+          "adapterApiVersion": 1,
+          "tag": "flash-v0.0.3",
+          "archiveFile": "zipp-flash-0.0.3.zip",
+          "archiveBytes": 2425834,
+          "archiveSha256": "73f6f75e11ca03f3b5c621b24c93a1b95f82752598890dbcc43c0812292d001c",
+          "manifestSha256": "06ae666ad3a61cc14f7f64f88c3d61bf934bc59233fd3bbaab5a9384e447ab47",
+          "sumsSha256": "f895587ea5e20513515a90045ad3d47011f8fe0c8ff2c6f088a199996170c307",
+          "signatureKeyId": "zipp-ext-release-2026-1",
+          "publishedAt": "2026-12-09T00:21:06Z",
+          "sourceCommit": "159edf3baee90d26039e8b2bc29c29ff470ab7c1",
+          "wasmRawBytes": 3703344,
+          "wasmBrotliBytes": 1027604,
+          "formats": [
+            "swf",
+            "zbc"
+          ],
+          "license": "LicenseRef-ZIPP-Runtime-Proprietary",
+          "licenseVersion": "1.0",
+          "licenseSha256": "48c84031bcb07bd0036dbc414f8446841a30ebad7028036e807969899ced43f6",
+          "licensing": {
+            "licensor": "Website Live Pty Ltd",
             "nonCommercialDevelopment": true,
             "commercialEvaluationPermitted": true,
             "commercialEvaluationDays": 30,
