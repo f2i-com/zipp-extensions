@@ -23,14 +23,14 @@
 4. **Configure GitHub App or fine-grained PAT** scoped **only** to `f2i-com/zipp-extensions` with:
    - `Contents: Read and write` (for GitHub Release upload and registry update branch push)
    - `Pull requests: Read and write` (for automated registry update PRs)
-5. **Create protected GitHub Environment `extensions-release`** (with required owner reviewers) in each private repository (`zipp-dotnet`, `zipp-flash`, `zipp-android`, `zipp-ios`, `zipp-bi`), and store secrets inside that environment **only** (never repository-wide for untrusted PR jobs):
+5. **Create protected GitHub Environment `extensions-release`** (with required owner reviewers) in each private repository (`zipp-dotnet`, `zipp-flash`, `zipp-android`, `zipp-ios`, `zipp-bi`, `zipp-office`), and store secrets inside that environment **only** (never repository-wide for untrusted PR jobs):
    - `ZIPP_EXTENSIONS_PUBLISH_TOKEN` — fine-grained PAT or GitHub App token scoped to `f2i-com/zipp-extensions`
    - `ZIPP_EXT_SIGNING_PRIVATE_KEY` — PKCS8 PEM of the active Ed25519 release-signing key
    - `ZIPP_EXT_SIGNING_KEY_ID` — e.g. `zipp-ext-release-2026-1` (may be stored as an environment variable instead of secret)
 
 ## 4-Stage Release Pipeline (Each Private Repo)
 
-Push a standard SemVer `v*` tag (e.g. `git tag v0.0.1 && git push origin v0.0.1`) on any of the private runtime repos (`zipp-dotnet`, `zipp-flash`, `zipp-android`, `zipp-ios`, `zipp-bi`), or run `publish-extension.yml` manually via `workflow_dispatch` (`dry_run: true` by default). No GitHub Release is created on the private repo — only on `f2i-com/zipp-extensions` under `<short>-v<version>` (`dotnet-v0.0.1`, `flash-v0.0.1`, `android-v0.0.1`, `ios-v0.0.1`, `bi-v0.1.0`).
+Push a standard SemVer `v*` tag (e.g. `git tag v0.0.1 && git push origin v0.0.1`) on any of the private runtime repos (`zipp-dotnet`, `zipp-flash`, `zipp-android`, `zipp-ios`, `zipp-bi`, `zipp-office`), or run `publish-extension.yml` manually via `workflow_dispatch` (`dry_run: true` by default). No GitHub Release is created on the private repo — only on `f2i-com/zipp-extensions` under `<short>-v<version>` (`dotnet-v0.0.1`, `flash-v0.0.1`, `android-v0.0.1`, `ios-v0.0.1`, `bi-v0.1.0`, `office-v0.0.1`).
 
 1. **Stage 1 (`build-and-test`, `permissions: contents: read`):** Exact checkout SHA validation, SemVer input validation (no shell interpolation of untrusted inputs), locked Rust/WASM build, unit/security/size tests.
 2. **Stage 2 (`package-and-scan`, `permissions: contents: read`):** Allowlist staging, per-pack `LICENSE.txt`, Cargo.lock-derived `THIRD-PARTY-NOTICES.txt` + `sbom.json`, `runtime-manifest.json`, deterministic ZIP archive, `SHA256SUMS`, forbidden-path/secret scan, round-trip verification. Uploads verified build artifact only.

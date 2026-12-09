@@ -31,7 +31,7 @@ import { fileURLToPath } from 'node:url';
 import zlib from 'node:zlib';
 import { verifyRawBytes } from './sign-artifact.mjs';
 
-export const ALLOWLISTED_RUNTIMES = new Set(['zipp-dotnet', 'zipp-flash', 'zipp-android', 'zipp-ios', 'zipp-bi']);
+export const ALLOWLISTED_RUNTIMES = new Set(['zipp-dotnet', 'zipp-flash', 'zipp-android', 'zipp-ios', 'zipp-bi', 'zipp-office']);
 export const PROPRIETARY_LICENSE = 'LicenseRef-ZIPP-Runtime-Proprietary';
 
 export const PACK_LIMITS = Object.freeze({
@@ -71,7 +71,7 @@ const FORBIDDEN_PATH_PATTERNS = [
   /\.p12$/i,
   /\.pfx$/i,
   /(?:^|\/)\.env(?:\.|$)/i,
-  /\.(?:exe|dll|apk|dex|ipa|swf|abf|pbix|pbit)$/i,
+  /\.(?:exe|dll|apk|dex|ipa|swf|abf|pbix|pbit|mdb|accdb|xlsx|xlsm|xlsb|xls)$/i,
 ];
 
 const SECRET_PATTERNS = [

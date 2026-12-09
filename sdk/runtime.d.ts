@@ -14,7 +14,8 @@ export type ExtensionRuntimeId =
   | 'zipp-flash'
   | 'zipp-android'
   | 'zipp-ios'
-  | 'zipp-bi';
+  | 'zipp-bi'
+  | 'zipp-office';
 
 export type ExtensionLicenseIdentifier = 'LicenseRef-ZIPP-Runtime-Proprietary';
 
@@ -31,7 +32,17 @@ export type ExtensionInputFormat =
   | 'pbip-zip'
   | 'bi-native'
   | 'pbix'
-  | 'pbit';
+  | 'pbit'
+  | 'vba-source'
+  | 'vba-project'
+  | 'vba-project-bin'
+  | 'access-bundle'
+  | 'mdb'
+  | 'accdb'
+  | 'xlsx'
+  | 'xlsm'
+  | 'xlsb'
+  | 'xls';
 
 export type PermittedDevelopmentHost = 'softn' | 'oaiy';
 

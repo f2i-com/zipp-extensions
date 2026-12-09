@@ -4,7 +4,7 @@ Public **binary distribution catalogue and integration SDK** for the proprietary
 
 > **Important Licensing Notice:** This repository is a **mixed-licence binary distribution and integration catalogue**, **not** an open-source distribution of the proprietary runtime implementations.
 >
-> - **Proprietary Runtime Binaries (`LicenseRef-ZIPP-Runtime-Proprietary`, Version 1.0):** Compiled WebAssembly packs published under GitHub Releases for `zipp-dotnet` (including optional VB6 support), `zipp-flash`, `zipp-android`, `zipp-ios`, and `zipp-bi` remain **private and proprietary to Website Live Pty Ltd (ABN 71 656 677 280, ACN 656 677 280)**. Public availability of compiled `.wasm` files does **not** make them open source or public domain. Their source repositories remain private. See [LICENSE-RUNTIMES.txt](LICENSE-RUNTIMES.txt) *(Version 1.0, effective 2026-12-09)*.
+> - **Proprietary Runtime Binaries (`LicenseRef-ZIPP-Runtime-Proprietary`, Version 1.0):** Compiled WebAssembly packs published under GitHub Releases for `zipp-dotnet` (including optional VB6 support), `zipp-flash`, `zipp-android`, `zipp-ios`, `zipp-bi`, and `zipp-office` remain **private and proprietary to Website Live Pty Ltd (ABN 71 656 677 280, ACN 656 677 280)**. Public availability of compiled `.wasm` files does **not** make them open source or public domain. Their source repositories remain private. See [LICENSE-RUNTIMES.txt](LICENSE-RUNTIMES.txt) *(Version 1.0, effective 2026-12-09)*.
 > - **Public SDK, Schemas & Verification Scripts (`Apache-2.0`):** The integration loader (`sdk/`), JSON schemas (`schemas/`), verification scripts (`scripts/`), and documentation (`docs/`) are Apache-2.0 licensed. See [LICENSE-SDK](LICENSE-SDK).
 > - **ZIPP Core & SoftN Core (`Apache-2.0`):** Retain their existing Apache-2.0 licences and remain free for both commercial and non-commercial use.
 > - **User Applications:** Software created by users retains its own ownership and licensing and may be sold or licensed independently without royalties, provided it does not involve unauthorised commercial use, embedding, or redistribution of the proprietary runtime binaries.
@@ -40,6 +40,7 @@ Compiled `.wasm` packs are published as **immutable GitHub Release ZIPs** (never
 | `zipp-android` | `android-vX.Y.Z` | `.apk`, `.dex`, `.jar` | Alpha / Experimental (documented JVM/Android subset) | Pinned independently (`v0.0.48`) |
 | `zipp-ios` | `ios-vX.Y.Z` | Unencrypted authorized `.ipa` / Mach-O ARM64 | **Alpha / Experimental** (`experimental: true`, requires opt-in) | Standalone ARM64 interpreter |
 | `zipp-bi` | `bi-vX.Y.Z` | PBIP/PBIR/TMDL ZIP (`pbip-zip`), FormLogic native (`bi-native`), inspect-only `pbix`/`pbit` | Alpha / Experimental (documented DAX/M/PBIR subset) | Standalone Rust/WASM BI runtime (`xdb-sqlite` v0.1.4 on native/WASI) |
+| `zipp-office` | `office-vX.Y.Z` | VBA (`vba-source`, `vba-project`, `vba-project-bin`), Access (`access-bundle`, `.mdb`, `.accdb`, lazy `access`), Excel (`.xlsx`, `.xlsm`, `.xlsb`, `.xls`, lazy `excel`) | Alpha / Experimental (documented VBA/Access/Excel subset) | Standalone Rust/WASM Office runtime (`xdb-sqlite` v0.1.4) |
 
 > All runtimes are currently early alpha (`0.0.x`). No runtime claims arbitrary compatibility with all Windows EXEs, Flash SWFs, Android APKs, or iOS IPAs. See [docs/compatibility.md](docs/compatibility.md).
 
@@ -47,7 +48,7 @@ Compiled `.wasm` packs are published as **immutable GitHub Release ZIPs** (never
 
 Every release tag (e.g. `dotnet-v0.0.2`) attaches the **standalone compiled WebAssembly binaries** right on the release page alongside the **verified atomic `.zip` pack** (which preserves relative `pkg/` and `adapters/` folder layouts):
 
-- **`*.wasm` & `*.wasm.br`** — directly inspectable compiled WebAssembly modules (raw + Brotli-11, e.g. `zipp_dotnet_wasm_bg.wasm`, `zipp_vb6_wasm_bg.wasm`, `zipp_flash_wasm_bg.wasm`, `zipp_android_wasm_bg.wasm`, `zipp_ios_wasm_bg.wasm`, `zipp_bi_wasm_bg.wasm`)
+- **`*.wasm` & `*.wasm.br`** — directly inspectable compiled WebAssembly modules (raw + Brotli-11, e.g. `zipp_dotnet_wasm_bg.wasm`, `zipp_vb6_wasm_bg.wasm`, `zipp_flash_wasm_bg.wasm`, `zipp_android_wasm_bg.wasm`, `zipp_ios_wasm_bg.wasm`, `zipp_bi_wasm_bg.wasm`, `zipp_vba_wasm_bg.wasm`, `zipp_access_wasm_bg.wasm`, `zipp_excel_wasm_bg.wasm`)
 - **`LICENSE.txt` & `THIRD-PARTY-NOTICES.txt`** — canonical `LicenseRef-ZIPP-Runtime-Proprietary` v1.0 terms and Cargo crate notices
 - **`zipp-<short>-<version>.zip`** — deterministic atomic runtime pack (JS glue, adapter, Worker/renderer host, `.wasm`, `.wasm.br`, `runtime-manifest.json`, `LICENSE.txt`, `THIRD-PARTY-NOTICES.txt`) used by SoftN / `verify-pack.mjs`
 - **`runtime-manifest.json`** — exact copy of the pack's distribution manifest (includes `licenseVersion` and `licenseSha256`)
@@ -131,7 +132,7 @@ node packages/@softn/container/scripts/sync-extension-assets.mjs \
 </script>
 ```
 
-For `zipp-dotnet` (`.exe`/`.dll` `pe-managed` or `vb6`), `zipp-android` (`.apk`/`.dex`/`.jar`), `zipp-bi` (`pbip-zip` or `bi-native` analytics dashboards), or experimental `zipp-ios` (unencrypted `.ipa`/Mach-O ARM64, requires `allowExperimental: true`), see each release page's tailored embed snippet or [docs/integration.md](docs/integration.md).
+For `zipp-dotnet` (`.exe`/`.dll` `pe-managed` or `vb6`), `zipp-android` (`.apk`/`.dex`/`.jar`), `zipp-bi` (`pbip-zip` or `bi-native` analytics dashboards), `zipp-office` (VBA modules, Access databases/bundles, and Excel `.xlsx`/`.xlsm`/`.xlsb`/`.xls` workbooks), or experimental `zipp-ios` (unencrypted `.ipa`/Mach-O ARM64, requires `allowExperimental: true`), see each release page's tailored embed snippet or [docs/integration.md](docs/integration.md).
 
 ## Quick Verification (Zero Dependencies, Node >= 24)
 

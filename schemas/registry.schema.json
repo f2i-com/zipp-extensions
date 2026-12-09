@@ -52,14 +52,15 @@
         "zipp-flash": { "$ref": "#/$defs/runtimeEntry" },
         "zipp-android": { "$ref": "#/$defs/runtimeEntry" },
         "zipp-ios": { "$ref": "#/$defs/runtimeEntry" },
-        "zipp-bi": { "$ref": "#/$defs/runtimeEntry" }
+        "zipp-bi": { "$ref": "#/$defs/runtimeEntry" },
+        "zipp-office": { "$ref": "#/$defs/runtimeEntry" }
       }
     }
   },
   "$defs": {
     "runtimeId": {
       "type": "string",
-      "enum": ["zipp-dotnet", "zipp-flash", "zipp-android", "zipp-ios", "zipp-bi"]
+      "enum": ["zipp-dotnet", "zipp-flash", "zipp-android", "zipp-ios", "zipp-bi", "zipp-office"]
     },
     "semver": {
       "type": "string",
@@ -122,9 +123,9 @@
         "adapterApiVersion": { "type": "integer", "minimum": 1 },
         "tag": {
           "type": "string",
-          "pattern": "^(dotnet|flash|android|ios|bi)-v[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.-]+)?$"
+          "pattern": "^(dotnet|flash|android|ios|bi|office)-v[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.-]+)?$"
         },
-        "archiveFile": { "type": "string", "pattern": "^zipp-(dotnet|flash|android|ios|bi)-[0-9A-Za-z.-]+\\.zip$" },
+        "archiveFile": { "type": "string", "pattern": "^zipp-(dotnet|flash|android|ios|bi|office)-[0-9A-Za-z.-]+\\.zip$" },
         "archiveBytes": { "type": "integer", "minimum": 1 },
         "archiveSha256": { "$ref": "#/$defs/sha256" },
         "manifestSha256": { "$ref": "#/$defs/sha256" },

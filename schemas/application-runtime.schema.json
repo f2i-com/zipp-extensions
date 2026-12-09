@@ -9,7 +9,7 @@
   "properties": {
     "id": {
       "type": "string",
-      "enum": ["zipp-dotnet", "zipp-flash", "zipp-android", "zipp-ios", "zipp-bi"],
+      "enum": ["zipp-dotnet", "zipp-flash", "zipp-android", "zipp-ios", "zipp-bi", "zipp-office"],
       "description": "Allowlisted sibling runtime identifier resolved exclusively through the host's verified extensions lock."
     },
     "adapterApiVersion": {
@@ -30,7 +30,31 @@
     },
     "format": {
       "type": "string",
-      "enum": ["pe-managed", "vb6", "swf", "zbc", "apk", "dex", "jar", "ipa", "macho-arm64", "pbip-zip", "bi-native", "pbix", "pbit"],
+      "enum": [
+        "pe-managed",
+        "vb6",
+        "swf",
+        "zbc",
+        "apk",
+        "dex",
+        "jar",
+        "ipa",
+        "macho-arm64",
+        "pbip-zip",
+        "bi-native",
+        "pbix",
+        "pbit",
+        "vba-source",
+        "vba-project",
+        "vba-project-bin",
+        "access-bundle",
+        "mdb",
+        "accdb",
+        "xlsx",
+        "xlsm",
+        "xlsb",
+        "xls"
+      ],
       "description": "Optional declared binary format hint (verified by signature inspection before loading)."
     },
     "optionalModules": {
@@ -40,7 +64,7 @@
         "pattern": "^[a-z0-9][a-z0-9-]{0,31}$"
       },
       "uniqueItems": true,
-      "description": "Optional lazy runtime submodules requested (e.g. ['vb6'] for Classic VB6)."
+      "description": "Optional lazy runtime submodules requested (e.g. ['vb6'] for Classic VB6, or ['access', 'excel'] for ZIPP-Office)."
     },
     "args": {
       "type": "array",

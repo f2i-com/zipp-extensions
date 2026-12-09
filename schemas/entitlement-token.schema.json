@@ -63,7 +63,7 @@
           "minItems": 1,
           "items": {
             "type": "string",
-            "enum": ["zipp-dotnet", "zipp-flash", "zipp-android", "zipp-ios", "zipp-bi"]
+            "enum": ["zipp-dotnet", "zipp-flash", "zipp-android", "zipp-ios", "zipp-bi", "zipp-office"]
           },
           "uniqueItems": true
         },

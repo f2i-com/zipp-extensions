@@ -61,6 +61,7 @@ Each GitHub Release attaches the raw `.wasm` and `.wasm.br` modules alongside `L
 | `zipp-android` | `zipp_android_wasm_bg.wasm` (+ `.br`) | `apk` / `dex` / `jar` | Dedicated Worker + Canvas 2D renderer |
 | `zipp-ios` | `zipp_ios_wasm_bg.wasm` (+ `.br`) | `ipa` / `macho-arm64` | Pass `allowExperimental: true`; unencrypted ARM64 only |
 | `zipp-bi` | `zipp_bi_wasm_bg.wasm` (+ `.br`) | `pbip-zip` / `bi-native` | Dedicated Worker + XSS-safe SVG/DOM renderer; explicit datasets required (no `.abf` decoding) |
+| `zipp-office` | `zipp_vba_wasm_bg.wasm` (+ `.br`), `zipp_access_wasm_bg.wasm` (+ `.br`), `zipp_excel_wasm_bg.wasm` (+ `.br`) | `xlsm` / `xlsx` / `access-bundle` / `mdb` / `vba-source` | Base VBA module + lazy `access` (XDB SQLite) & `excel` submodules; macros default-off until SHA-256 trust-approved |
 
 ### Direct Release Verification (PowerShell / Bash)
 

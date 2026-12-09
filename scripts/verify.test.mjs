@@ -543,3 +543,115 @@ test('zipp-bi runtime pack, registry record (bi-v*), .abf rejection, and entitle
   assert.equal(freeBi.allowed, true);
   assert.equal(freeBi.mode, 'free-noncommercial');
 });
+
+test('zipp-office runtime pack, registry record (office-v*), Office fixture rejection, and entitlements verify cleanly', async () => {
+  const { publicRecord, privateKeyPem } = generateKeyPair('rel-office-1');
+  const { zip, manifestBytes } = buildValidPack({
+    runtimeId: 'zipp-office',
+    displayName: 'ZIPP-Office (VBA, Access & Excel)',
+    runtimeVersion: '0.0.1',
+    supportedInputKinds: ['vba-source', 'vba-project', 'vba-project-bin', 'access-bundle', 'mdb', 'accdb', 'xlsx', 'xlsm', 'xlsb', 'xls'],
+    internalEngines: { 'xdb-sqlite': '0.1.4', 'wasm-bindgen': '0.2.126' },
+  });
+  const sig = signRawBytes(manifestBytes, privateKeyPem, 'rel-office-1');
+
+  const ok = verifyPackBuffer(zip, {
+    signatureEnvelope: sig,
+    trustedKeys: [publicRecord],
+    requireSignature: true,
+    requireLicenseDigest: true,
+    expectedRuntime: 'zipp-office',
+    expectedVersion: '0.0.1',
+  });
+  assert.equal(ok.ok, true, ok.errors.join('; '));
+
+  // Forbidden Office binary fixtures (.mdb/.xlsm) must never enter public packs
+  const withMdb = buildValidPack(
+    { runtimeId: 'zipp-office', displayName: 'ZIPP-Office (VBA, Access & Excel)' },
+    [{ name: 'sample.mdb', data: 'fake-mdb' }]
+  );
+  const mdbRes = verifyPackBuffer(withMdb.zip);
+  assert.equal(mdbRes.ok, false);
+  assert.ok(mdbRes.errors.some((e) => /Forbidden file/.test(e)));
+
+  const withXlsm = buildValidPack(
+    { runtimeId: 'zipp-office', displayName: 'ZIPP-Office (VBA, Access & Excel)' },
+    [{ name: 'invoice.xlsm', data: 'fake-xlsm' }]
+  );
+  const xlsmRes = verifyPackBuffer(withXlsm.zip);
+  assert.equal(xlsmRes.ok, false);
+  assert.ok(xlsmRes.errors.some((e) => /Forbidden file/.test(e)));
+
+  // Registry record with office-v0.0.1 tag validates cleanly
+  const regBytes = Buffer.from(JSON.stringify({
+    schemaVersion: 1,
+    sequence: 13,
+    updatedAt: '2026-12-09T00:00:00Z',
+    repository: 'https://github.com/f2i-com/zipp-extensions',
+    license: PROPRIETARY_LICENSE,
+    licenseVersion: '1.0',
+    licenseSha256: 'a'.repeat(64),
+    licensing: {
+      nonCommercialDevelopment: true,
+      commercialEvaluationPermitted: true,
+      commercialEvaluationDays: 30,
+      publicHostingRequiresLicense: true,
+      permittedDevelopmentHosts: ['softn', 'oaiy'],
+      commercialLicenseRequired: true,
+      commercialLicensingUrl: 'https://formlogic.com',
+      licenseUrl: 'https://github.com/f2i-com/zipp-extensions/blob/main/LICENSE-RUNTIMES.txt',
+      redistributionRequiresPermission: true,
+      sourceAvailable: false,
+      userCodeUnencumbered: true,
+    },
+    runtimes: {
+      'zipp-office': {
+        version: '0.0.1',
+        adapterApiVersion: 1,
+        tag: 'office-v0.0.1',
+        archiveFile: 'zipp-office-0.0.1.zip',
+        archiveBytes: zip.length,
+        archiveSha256: sha256Hex(zip),
+        manifestSha256: sha256Hex(manifestBytes),
+        sumsSha256: 'b'.repeat(64),
+        publishedAt: '2026-12-09T00:00:00Z',
+        formats: ['vba-source', 'vba-project', 'vba-project-bin', 'access-bundle', 'mdb', 'accdb', 'xlsx', 'xlsm', 'xlsb', 'xls'],
+        optionalModules: ['access', 'excel'],
+        license: PROPRIETARY_LICENSE,
+        licenseVersion: '1.0',
+        licenseSha256: 'a'.repeat(64),
+        licensing: {
+          nonCommercialDevelopment: true,
+          commercialEvaluationPermitted: true,
+          commercialEvaluationDays: 30,
+          publicHostingRequiresLicense: true,
+          permittedDevelopmentHosts: ['softn', 'oaiy'],
+          commercialLicenseRequired: true,
+          commercialLicensingUrl: 'https://formlogic.com',
+          licenseUrl: 'https://github.com/f2i-com/zipp-extensions/blob/main/LICENSE-RUNTIMES.txt',
+          redistributionRequiresPermission: true,
+          sourceAvailable: false,
+          userCodeUnencumbered: true,
+        },
+        experimental: false,
+      },
+    },
+  }));
+  const regSig = signRawBytes(regBytes, privateKeyPem, 'rel-office-1');
+  const regRes = verifyRegistryBytes(regBytes, {
+    signatureEnvelope: regSig,
+    trustedKeys: [publicRecord],
+    minSequence: 13,
+    requireSignature: true,
+  });
+  assert.equal(regRes.ok, true, regRes.errors.join('; '));
+
+  // Entitlement evaluation accepts zipp-office
+  const freeOffice = await evaluateRuntimeEntitlement({
+    runtimeId: 'zipp-office',
+    hostKind: 'softn',
+    usageMode: 'personal-noncommercial',
+  });
+  assert.equal(freeOffice.allowed, true);
+  assert.equal(freeOffice.mode, 'free-noncommercial');
+});

@@ -1,0 +1,17 @@
+{
+  "engine": 2,
+  "name": "Invoice Workbook",
+  "version": "1.0.0",
+  "description": "Macro-enabled Excel invoice workbook packaged for SoftN with lazy zipp-office Excel submodule.",
+  "main": "workbooks/invoice.xlsm",
+  "applicationRuntime": {
+    "id": "zipp-office",
+    "adapterApiVersion": 1,
+    "entry": "workbooks/invoice.xlsm",
+    "format": "xlsm",
+    "optionalModules": ["excel"],
+    "display": {
+      "fitViewport": true
+    }
+  }
+}
