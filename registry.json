@@ -1,8 +1,8 @@
 {
   "$schema": "./schemas/registry.schema.json",
   "schemaVersion": 1,
-  "sequence": 12,
-  "updatedAt": "2026-12-09T11:18:28Z",
+  "sequence": 13,
+  "updatedAt": "2026-12-09T11:21:53Z",
   "repository": "https://github.com/f2i-com/zipp-extensions",
   "license": "LicenseRef-ZIPP-Runtime-Proprietary",
   "licenseVersion": "1.0",
@@ -529,6 +529,112 @@
             "bi-native",
             "pbix",
             "pbit"
+          ],
+          "license": "LicenseRef-ZIPP-Runtime-Proprietary",
+          "licenseVersion": "1.1",
+          "licenseSha256": "ea2f3a011efb858b90249ef89ada6b54c50c9ab99549ce786df8b4e9af98beec",
+          "licensing": {
+            "licensor": "Website Live Pty Ltd",
+            "nonCommercialDevelopment": true,
+            "commercialEvaluationPermitted": true,
+            "commercialEvaluationDays": 30,
+            "publicHostingRequiresLicense": true,
+            "permittedDevelopmentHosts": [
+              "softn",
+              "oaiy"
+            ],
+            "commercialLicenseRequired": true,
+            "commercialLicensingUrl": "https://formlogic.com",
+            "licenseUrl": "https://github.com/f2i-com/zipp-extensions/blob/main/LICENSE-RUNTIMES.txt",
+            "redistributionRequiresPermission": true,
+            "sourceAvailable": false,
+            "userCodeUnencumbered": true
+          },
+          "experimental": false
+        }
+      }
+    },
+    "zipp-office": {
+      "version": "0.0.1",
+      "adapterApiVersion": 1,
+      "tag": "office-v0.0.1",
+      "archiveFile": "zipp-office-0.0.1.zip",
+      "archiveBytes": 3882409,
+      "archiveSha256": "fcb2295157933669e1f787ad0d6a5fd29cd503e8261b37224a0892aafce45a97",
+      "manifestSha256": "d6f22b1ae19ad11fab8645993fcdf26e19d57114b9c7ab5d179a792082569c27",
+      "sumsSha256": "5fc06ef463e9053509e70f4156a180320ffd305040d58280253a842047ebda5c",
+      "signatureKeyId": "zipp-ext-release-2026-1",
+      "publishedAt": "2026-12-09T11:10:49Z",
+      "sourceCommit": "43fed22762cfb356c64ba9d219fa10f63dbb802b",
+      "wasmRawBytes": 771887,
+      "wasmBrotliBytes": 248953,
+      "formats": [
+        "vba-source",
+        "vba-project",
+        "vba-project-bin",
+        "access-bundle",
+        "mdb",
+        "accdb",
+        "xlsx",
+        "xlsm",
+        "xlsb",
+        "xls"
+      ],
+      "optionalModules": [
+        "access",
+        "excel"
+      ],
+      "license": "LicenseRef-ZIPP-Runtime-Proprietary",
+      "licenseVersion": "1.1",
+      "licenseSha256": "ea2f3a011efb858b90249ef89ada6b54c50c9ab99549ce786df8b4e9af98beec",
+      "licensing": {
+        "licensor": "Website Live Pty Ltd",
+        "nonCommercialDevelopment": true,
+        "commercialEvaluationPermitted": true,
+        "commercialEvaluationDays": 30,
+        "publicHostingRequiresLicense": true,
+        "permittedDevelopmentHosts": [
+          "softn",
+          "oaiy"
+        ],
+        "commercialLicenseRequired": true,
+        "commercialLicensingUrl": "https://formlogic.com",
+        "licenseUrl": "https://github.com/f2i-com/zipp-extensions/blob/main/LICENSE-RUNTIMES.txt",
+        "redistributionRequiresPermission": true,
+        "sourceAvailable": false,
+        "userCodeUnencumbered": true
+      },
+      "experimental": false,
+      "releases": {
+        "0.0.1": {
+          "version": "0.0.1",
+          "adapterApiVersion": 1,
+          "tag": "office-v0.0.1",
+          "archiveFile": "zipp-office-0.0.1.zip",
+          "archiveBytes": 3882409,
+          "archiveSha256": "fcb2295157933669e1f787ad0d6a5fd29cd503e8261b37224a0892aafce45a97",
+          "manifestSha256": "d6f22b1ae19ad11fab8645993fcdf26e19d57114b9c7ab5d179a792082569c27",
+          "sumsSha256": "5fc06ef463e9053509e70f4156a180320ffd305040d58280253a842047ebda5c",
+          "signatureKeyId": "zipp-ext-release-2026-1",
+          "publishedAt": "2026-12-09T11:10:49Z",
+          "sourceCommit": "43fed22762cfb356c64ba9d219fa10f63dbb802b",
+          "wasmRawBytes": 771887,
+          "wasmBrotliBytes": 248953,
+          "formats": [
+            "vba-source",
+            "vba-project",
+            "vba-project-bin",
+            "access-bundle",
+            "mdb",
+            "accdb",
+            "xlsx",
+            "xlsm",
+            "xlsb",
+            "xls"
+          ],
+          "optionalModules": [
+            "access",
+            "excel"
           ],
           "license": "LicenseRef-ZIPP-Runtime-Proprietary",
           "licenseVersion": "1.1",
