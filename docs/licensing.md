@@ -21,7 +21,7 @@
 | :--- | :--- | :--- |
 | **Developer Licence** | **Free** | Personal, educational, and non-commercial development, caching, local serving, private CI/CD, and offline testing inside official SoftN and OAIY distributions (including Licensor-operated browser-based dev environments). |
 | **Commercial Evaluation Licence** | **Free for 30 days** | Single non-restarting organisation-wide period for genuine internal, non-production technical evaluation only (commercial development outside evaluation requires a licence even during the first 30 days; extensions in writing only). |
-| **FormLogic Hosted Licence** | **Included in eligible paid plans** | Commercial production hosting through FormLogic (`https://formlogic.com`). |
+| **FormLogic Hosted Licence** | **Included in eligible paid plans** | Commercial production hosting through FormLogic (`https://formlogic.com`). Authorised end users accessing deployed apps need no separate runtime licence (Section 6.1). |
 | **Commercial Self-Hosted Licence** | **Paid annual licence** | Production deployment on customer-owned or customer-controlled infrastructure. |
 | **OEM & Redistribution Licence** | **Negotiated pricing** | Embedding in third-party commercial products, hosting platforms, and authorised runtime redistribution. |
 
