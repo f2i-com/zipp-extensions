@@ -1,8 +1,8 @@
 {
   "$schema": "./schemas/registry.schema.json",
   "schemaVersion": 1,
-  "sequence": 8,
-  "updatedAt": "2026-12-09T00:32:16Z",
+  "sequence": 9,
+  "updatedAt": "2026-12-09T00:41:40Z",
   "repository": "https://github.com/f2i-com/zipp-extensions",
   "license": "LicenseRef-ZIPP-Runtime-Proprietary",
   "licenseVersion": "1.0",
@@ -141,17 +141,17 @@
       }
     },
     "zipp-dotnet": {
-      "version": "0.0.1",
+      "version": "0.0.2",
       "adapterApiVersion": 1,
-      "tag": "dotnet-v0.0.1",
-      "archiveFile": "zipp-dotnet-0.0.1.zip",
-      "archiveBytes": 2625957,
-      "archiveSha256": "7acaf6748ba9b2ef66450b1cd3c6539a85cac7664091866996787c114611f03b",
-      "manifestSha256": "f8eed4934ddfc12a710c4ff5fe833f1d6dbf4caed521ade7e1ce08f3536093e6",
-      "sumsSha256": "a8a2b64ce5226b81f2a4946dea4c4c48fd6b390b8600ac67d3b815429b8411e2",
+      "tag": "dotnet-v0.0.2",
+      "archiveFile": "zipp-dotnet-0.0.2.zip",
+      "archiveBytes": 2632608,
+      "archiveSha256": "0fade898d2b5376c2b3b0e2835471d193020e23213fcbae11a7b860d91f3a765",
+      "manifestSha256": "6e8f25b04164163362f181d9a5591d96f5282f625498d65bb3016e5cf29c7f1a",
+      "sumsSha256": "77df9283bd24c8b214b195fb34704af114efbcb32447af8552e003a53ff523ae",
       "signatureKeyId": "zipp-ext-release-2026-1",
-      "publishedAt": "2026-12-08T22:29:59Z",
-      "sourceCommit": "656152656adecc09b9feaca446367a15c8276553",
+      "publishedAt": "2026-12-09T00:09:05Z",
+      "sourceCommit": "c63da2f4ce432b5e011192c903b05b84f45c3ce8",
       "wasmRawBytes": 1735590,
       "wasmBrotliBytes": 553617,
       "formats": [
@@ -162,15 +162,20 @@
         "vb6"
       ],
       "license": "LicenseRef-ZIPP-Runtime-Proprietary",
+      "licenseVersion": "1.0",
+      "licenseSha256": "48c84031bcb07bd0036dbc414f8446841a30ebad7028036e807969899ced43f6",
       "licensing": {
         "nonCommercialDevelopment": true,
         "commercialEvaluationPermitted": true,
+        "commercialEvaluationDays": 30,
+        "publicHostingRequiresLicense": true,
         "permittedDevelopmentHosts": [
           "softn",
           "oaiy"
         ],
         "commercialLicenseRequired": true,
         "commercialLicensingUrl": "https://formlogic.com",
+        "licenseUrl": "https://github.com/f2i-com/zipp-extensions/blob/main/LICENSE-RUNTIMES.txt",
         "redistributionRequiresPermission": true,
         "sourceAvailable": false,
         "userCodeUnencumbered": true
@@ -208,6 +213,48 @@
             ],
             "commercialLicenseRequired": true,
             "commercialLicensingUrl": "https://formlogic.com",
+            "redistributionRequiresPermission": true,
+            "sourceAvailable": false,
+            "userCodeUnencumbered": true
+          },
+          "experimental": false
+        },
+        "0.0.2": {
+          "version": "0.0.2",
+          "adapterApiVersion": 1,
+          "tag": "dotnet-v0.0.2",
+          "archiveFile": "zipp-dotnet-0.0.2.zip",
+          "archiveBytes": 2632608,
+          "archiveSha256": "0fade898d2b5376c2b3b0e2835471d193020e23213fcbae11a7b860d91f3a765",
+          "manifestSha256": "6e8f25b04164163362f181d9a5591d96f5282f625498d65bb3016e5cf29c7f1a",
+          "sumsSha256": "77df9283bd24c8b214b195fb34704af114efbcb32447af8552e003a53ff523ae",
+          "signatureKeyId": "zipp-ext-release-2026-1",
+          "publishedAt": "2026-12-09T00:09:05Z",
+          "sourceCommit": "c63da2f4ce432b5e011192c903b05b84f45c3ce8",
+          "wasmRawBytes": 1735590,
+          "wasmBrotliBytes": 553617,
+          "formats": [
+            "pe-managed",
+            "vb6"
+          ],
+          "optionalModules": [
+            "vb6"
+          ],
+          "license": "LicenseRef-ZIPP-Runtime-Proprietary",
+          "licenseVersion": "1.0",
+          "licenseSha256": "48c84031bcb07bd0036dbc414f8446841a30ebad7028036e807969899ced43f6",
+          "licensing": {
+            "nonCommercialDevelopment": true,
+            "commercialEvaluationPermitted": true,
+            "commercialEvaluationDays": 30,
+            "publicHostingRequiresLicense": true,
+            "permittedDevelopmentHosts": [
+              "softn",
+              "oaiy"
+            ],
+            "commercialLicenseRequired": true,
+            "commercialLicensingUrl": "https://formlogic.com",
+            "licenseUrl": "https://github.com/f2i-com/zipp-extensions/blob/main/LICENSE-RUNTIMES.txt",
             "redistributionRequiresPermission": true,
             "sourceAvailable": false,
             "userCodeUnencumbered": true
