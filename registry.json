@@ -1,8 +1,8 @@
 {
   "$schema": "./schemas/registry.schema.json",
   "schemaVersion": 1,
-  "sequence": 9,
-  "updatedAt": "2026-12-09T00:41:40Z",
+  "sequence": 10,
+  "updatedAt": "2026-12-09T00:56:24Z",
   "repository": "https://github.com/f2i-com/zipp-extensions",
   "license": "LicenseRef-ZIPP-Runtime-Proprietary",
   "licenseVersion": "1.0",
@@ -342,6 +342,88 @@
             "userCodeUnencumbered": true
           },
           "experimental": true
+        }
+      }
+    },
+    "zipp-android": {
+      "version": "0.0.2",
+      "adapterApiVersion": 1,
+      "tag": "android-v0.0.2",
+      "archiveFile": "zipp-android-0.0.2.zip",
+      "archiveBytes": 4425889,
+      "archiveSha256": "63ab0f43be4b2a373716825c84c4fd50aca9f6d7d0d17817384ef519689a632c",
+      "manifestSha256": "0943987944291bb0f42e7bc982c09a452cb292f2e5576e0c87a35ddc73caaebd",
+      "sumsSha256": "20853fef5d9320d3931d7ee441503051a60e670cf1f282a17835653eac12fa54",
+      "signatureKeyId": "zipp-ext-release-2026-1",
+      "publishedAt": "2026-12-09T00:09:09Z",
+      "sourceCommit": "d075ab227cde4cb1a50fe162421257b9589a33ff",
+      "wasmRawBytes": 7491152,
+      "wasmBrotliBytes": 1898037,
+      "formats": [
+        "apk",
+        "dex",
+        "jar"
+      ],
+      "license": "LicenseRef-ZIPP-Runtime-Proprietary",
+      "licenseVersion": "1.0",
+      "licenseSha256": "48c84031bcb07bd0036dbc414f8446841a30ebad7028036e807969899ced43f6",
+      "licensing": {
+        "nonCommercialDevelopment": true,
+        "commercialEvaluationPermitted": true,
+        "commercialEvaluationDays": 30,
+        "publicHostingRequiresLicense": true,
+        "permittedDevelopmentHosts": [
+          "softn",
+          "oaiy"
+        ],
+        "commercialLicenseRequired": true,
+        "commercialLicensingUrl": "https://formlogic.com",
+        "licenseUrl": "https://github.com/f2i-com/zipp-extensions/blob/main/LICENSE-RUNTIMES.txt",
+        "redistributionRequiresPermission": true,
+        "sourceAvailable": false,
+        "userCodeUnencumbered": true
+      },
+      "experimental": false,
+      "releases": {
+        "0.0.2": {
+          "version": "0.0.2",
+          "adapterApiVersion": 1,
+          "tag": "android-v0.0.2",
+          "archiveFile": "zipp-android-0.0.2.zip",
+          "archiveBytes": 4425889,
+          "archiveSha256": "63ab0f43be4b2a373716825c84c4fd50aca9f6d7d0d17817384ef519689a632c",
+          "manifestSha256": "0943987944291bb0f42e7bc982c09a452cb292f2e5576e0c87a35ddc73caaebd",
+          "sumsSha256": "20853fef5d9320d3931d7ee441503051a60e670cf1f282a17835653eac12fa54",
+          "signatureKeyId": "zipp-ext-release-2026-1",
+          "publishedAt": "2026-12-09T00:09:09Z",
+          "sourceCommit": "d075ab227cde4cb1a50fe162421257b9589a33ff",
+          "wasmRawBytes": 7491152,
+          "wasmBrotliBytes": 1898037,
+          "formats": [
+            "apk",
+            "dex",
+            "jar"
+          ],
+          "license": "LicenseRef-ZIPP-Runtime-Proprietary",
+          "licenseVersion": "1.0",
+          "licenseSha256": "48c84031bcb07bd0036dbc414f8446841a30ebad7028036e807969899ced43f6",
+          "licensing": {
+            "nonCommercialDevelopment": true,
+            "commercialEvaluationPermitted": true,
+            "commercialEvaluationDays": 30,
+            "publicHostingRequiresLicense": true,
+            "permittedDevelopmentHosts": [
+              "softn",
+              "oaiy"
+            ],
+            "commercialLicenseRequired": true,
+            "commercialLicensingUrl": "https://formlogic.com",
+            "licenseUrl": "https://github.com/f2i-com/zipp-extensions/blob/main/LICENSE-RUNTIMES.txt",
+            "redistributionRequiresPermission": true,
+            "sourceAvailable": false,
+            "userCodeUnencumbered": true
+          },
+          "experimental": false
         }
       }
     }
