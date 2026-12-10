@@ -1,8 +1,8 @@
 {
   "$schema": "./schemas/registry.schema.json",
   "schemaVersion": 1,
-  "sequence": 17,
-  "updatedAt": "2026-12-10T06:12:10Z",
+  "sequence": 18,
+  "updatedAt": "2026-12-10T06:14:15Z",
   "repository": "https://github.com/f2i-com/zipp-extensions",
   "license": "LicenseRef-ZIPP-Runtime-Proprietary",
   "licenseVersion": "1.0",
@@ -222,17 +222,17 @@
       }
     },
     "zipp-dotnet": {
-      "version": "0.0.2",
+      "version": "0.0.3",
       "adapterApiVersion": 1,
-      "tag": "dotnet-v0.0.2",
-      "archiveFile": "zipp-dotnet-0.0.2.zip",
-      "archiveBytes": 2632608,
-      "archiveSha256": "0fade898d2b5376c2b3b0e2835471d193020e23213fcbae11a7b860d91f3a765",
-      "manifestSha256": "6e8f25b04164163362f181d9a5591d96f5282f625498d65bb3016e5cf29c7f1a",
-      "sumsSha256": "77df9283bd24c8b214b195fb34704af114efbcb32447af8552e003a53ff523ae",
+      "tag": "dotnet-v0.0.3",
+      "archiveFile": "zipp-dotnet-0.0.3.zip",
+      "archiveBytes": 2633315,
+      "archiveSha256": "a05ec8d4eed661cf4d742638c7df8fcf5362ffcb1b5a2f23bfc0e1567c7d2dd8",
+      "manifestSha256": "a5223089bf6de1571fb3c816fe5e7a7dd94659de0c30211260352a07c64e04c6",
+      "sumsSha256": "c809c22259d08bfca4675d1b945272bed242a88d9fdda3f57d4cafa2251aee3e",
       "signatureKeyId": "zipp-ext-release-2026-1",
-      "publishedAt": "2026-12-09T00:09:05Z",
-      "sourceCommit": "c63da2f4ce432b5e011192c903b05b84f45c3ce8",
+      "publishedAt": "2026-12-10T05:40:15Z",
+      "sourceCommit": "3096e6b04ed6dc0e9681578d4d37d64c9d170281",
       "wasmRawBytes": 1735590,
       "wasmBrotliBytes": 553617,
       "formats": [
@@ -243,9 +243,10 @@
         "vb6"
       ],
       "license": "LicenseRef-ZIPP-Runtime-Proprietary",
-      "licenseVersion": "1.0",
-      "licenseSha256": "48c84031bcb07bd0036dbc414f8446841a30ebad7028036e807969899ced43f6",
+      "licenseVersion": "1.1",
+      "licenseSha256": "ea2f3a011efb858b90249ef89ada6b54c50c9ab99549ce786df8b4e9af98beec",
       "licensing": {
+        "licensor": "Website Live Pty Ltd",
         "nonCommercialDevelopment": true,
         "commercialEvaluationPermitted": true,
         "commercialEvaluationDays": 30,
@@ -325,6 +326,49 @@
           "licenseVersion": "1.0",
           "licenseSha256": "48c84031bcb07bd0036dbc414f8446841a30ebad7028036e807969899ced43f6",
           "licensing": {
+            "nonCommercialDevelopment": true,
+            "commercialEvaluationPermitted": true,
+            "commercialEvaluationDays": 30,
+            "publicHostingRequiresLicense": true,
+            "permittedDevelopmentHosts": [
+              "softn",
+              "oaiy"
+            ],
+            "commercialLicenseRequired": true,
+            "commercialLicensingUrl": "https://formlogic.com",
+            "licenseUrl": "https://github.com/f2i-com/zipp-extensions/blob/main/LICENSE-RUNTIMES.txt",
+            "redistributionRequiresPermission": true,
+            "sourceAvailable": false,
+            "userCodeUnencumbered": true
+          },
+          "experimental": false
+        },
+        "0.0.3": {
+          "version": "0.0.3",
+          "adapterApiVersion": 1,
+          "tag": "dotnet-v0.0.3",
+          "archiveFile": "zipp-dotnet-0.0.3.zip",
+          "archiveBytes": 2633315,
+          "archiveSha256": "a05ec8d4eed661cf4d742638c7df8fcf5362ffcb1b5a2f23bfc0e1567c7d2dd8",
+          "manifestSha256": "a5223089bf6de1571fb3c816fe5e7a7dd94659de0c30211260352a07c64e04c6",
+          "sumsSha256": "c809c22259d08bfca4675d1b945272bed242a88d9fdda3f57d4cafa2251aee3e",
+          "signatureKeyId": "zipp-ext-release-2026-1",
+          "publishedAt": "2026-12-10T05:40:15Z",
+          "sourceCommit": "3096e6b04ed6dc0e9681578d4d37d64c9d170281",
+          "wasmRawBytes": 1735590,
+          "wasmBrotliBytes": 553617,
+          "formats": [
+            "pe-managed",
+            "vb6"
+          ],
+          "optionalModules": [
+            "vb6"
+          ],
+          "license": "LicenseRef-ZIPP-Runtime-Proprietary",
+          "licenseVersion": "1.1",
+          "licenseSha256": "ea2f3a011efb858b90249ef89ada6b54c50c9ab99549ce786df8b4e9af98beec",
+          "licensing": {
+            "licensor": "Website Live Pty Ltd",
             "nonCommercialDevelopment": true,
             "commercialEvaluationPermitted": true,
             "commercialEvaluationDays": 30,
