@@ -1,8 +1,8 @@
 {
   "$schema": "./schemas/registry.schema.json",
   "schemaVersion": 1,
-  "sequence": 15,
-  "updatedAt": "2026-12-10T05:50:15Z",
+  "sequence": 16,
+  "updatedAt": "2026-12-10T06:05:17Z",
   "repository": "https://github.com/f2i-com/zipp-extensions",
   "license": "LicenseRef-ZIPP-Runtime-Proprietary",
   "licenseVersion": "1.0",
@@ -27,17 +27,17 @@
   "revokedReleases": [],
   "runtimes": {
     "zipp-flash": {
-      "version": "0.0.3",
+      "version": "0.0.4",
       "adapterApiVersion": 1,
-      "tag": "flash-v0.0.3",
-      "archiveFile": "zipp-flash-0.0.3.zip",
-      "archiveBytes": 2425834,
-      "archiveSha256": "73f6f75e11ca03f3b5c621b24c93a1b95f82752598890dbcc43c0812292d001c",
-      "manifestSha256": "06ae666ad3a61cc14f7f64f88c3d61bf934bc59233fd3bbaab5a9384e447ab47",
-      "sumsSha256": "f895587ea5e20513515a90045ad3d47011f8fe0c8ff2c6f088a199996170c307",
+      "tag": "flash-v0.0.4",
+      "archiveFile": "zipp-flash-0.0.4.zip",
+      "archiveBytes": 2426720,
+      "archiveSha256": "4024bb71209bb7eb5cb8180ee60509032c31eeb2392fadb0b6dfbb702a79015a",
+      "manifestSha256": "de2a8de6c0532f82d57b9a507fc43e0dfe8666fc4a6951c81e6a9b01e4d28ae7",
+      "sumsSha256": "23ae9c5965552a4e66cd960a6428e08305be4d0e51c47b5d6631ec614232685f",
       "signatureKeyId": "zipp-ext-release-2026-1",
-      "publishedAt": "2026-12-09T00:21:06Z",
-      "sourceCommit": "159edf3baee90d26039e8b2bc29c29ff470ab7c1",
+      "publishedAt": "2026-12-10T05:40:11Z",
+      "sourceCommit": "371fd2654422689a464065fab3d5b6774387e414",
       "wasmRawBytes": 3703344,
       "wasmBrotliBytes": 1027604,
       "formats": [
@@ -45,8 +45,8 @@
         "zbc"
       ],
       "license": "LicenseRef-ZIPP-Runtime-Proprietary",
-      "licenseVersion": "1.0",
-      "licenseSha256": "48c84031bcb07bd0036dbc414f8446841a30ebad7028036e807969899ced43f6",
+      "licenseVersion": "1.1",
+      "licenseSha256": "ea2f3a011efb858b90249ef89ada6b54c50c9ab99549ce786df8b4e9af98beec",
       "licensing": {
         "licensor": "Website Live Pty Ltd",
         "nonCommercialDevelopment": true,
@@ -160,6 +160,46 @@
           "license": "LicenseRef-ZIPP-Runtime-Proprietary",
           "licenseVersion": "1.0",
           "licenseSha256": "48c84031bcb07bd0036dbc414f8446841a30ebad7028036e807969899ced43f6",
+          "licensing": {
+            "licensor": "Website Live Pty Ltd",
+            "nonCommercialDevelopment": true,
+            "commercialEvaluationPermitted": true,
+            "commercialEvaluationDays": 30,
+            "publicHostingRequiresLicense": true,
+            "permittedDevelopmentHosts": [
+              "softn",
+              "oaiy"
+            ],
+            "commercialLicenseRequired": true,
+            "commercialLicensingUrl": "https://formlogic.com",
+            "licenseUrl": "https://github.com/f2i-com/zipp-extensions/blob/main/LICENSE-RUNTIMES.txt",
+            "redistributionRequiresPermission": true,
+            "sourceAvailable": false,
+            "userCodeUnencumbered": true
+          },
+          "experimental": false
+        },
+        "0.0.4": {
+          "version": "0.0.4",
+          "adapterApiVersion": 1,
+          "tag": "flash-v0.0.4",
+          "archiveFile": "zipp-flash-0.0.4.zip",
+          "archiveBytes": 2426720,
+          "archiveSha256": "4024bb71209bb7eb5cb8180ee60509032c31eeb2392fadb0b6dfbb702a79015a",
+          "manifestSha256": "de2a8de6c0532f82d57b9a507fc43e0dfe8666fc4a6951c81e6a9b01e4d28ae7",
+          "sumsSha256": "23ae9c5965552a4e66cd960a6428e08305be4d0e51c47b5d6631ec614232685f",
+          "signatureKeyId": "zipp-ext-release-2026-1",
+          "publishedAt": "2026-12-10T05:40:11Z",
+          "sourceCommit": "371fd2654422689a464065fab3d5b6774387e414",
+          "wasmRawBytes": 3703344,
+          "wasmBrotliBytes": 1027604,
+          "formats": [
+            "swf",
+            "zbc"
+          ],
+          "license": "LicenseRef-ZIPP-Runtime-Proprietary",
+          "licenseVersion": "1.1",
+          "licenseSha256": "ea2f3a011efb858b90249ef89ada6b54c50c9ab99549ce786df8b4e9af98beec",
           "licensing": {
             "licensor": "Website Live Pty Ltd",
             "nonCommercialDevelopment": true,
