@@ -3,7 +3,7 @@
   "algorithm": "Ed25519",
   "keyId": "zipp-ext-release-2026-1",
   "encoding": "base64url-nopad",
-  "payloadSha256": "93c701479f769b02571a321df57f9fbca098f35bd393a8c78ce2ed1bb889afda",
-  "signedAt": "2026-12-14T06:12:51Z",
-  "signature": "FSbxsWdoysWhINCuhUF9G6Kv2cNQKsieV4H1AMYxX63YjGpyC96y68FTf0huYvsf_TocOrP-9mckWQYujamdBw"
+  "payloadSha256": "b1f829469fd0efb29b5d51face6df8191f02d160e34dace32b035dc2b5e0aec0",
+  "signedAt": "2026-12-14T06:20:26Z",
+  "signature": "nUCZ-Pd-U241Kh9sneLo19bTAcmOvMloqCLiMdvEYVQ04uD2WzBpoSQ5IL6tHnz8NDpCynPYKY7T6eLpjqkBDQ"
 }
