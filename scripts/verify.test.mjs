@@ -16,6 +16,7 @@ import {
 } from './sign-artifact.mjs';
 import { PROPRIETARY_LICENSE, verifyPackBuffer } from './verify-pack.mjs';
 import { verifyRegistryBytes } from './verify-registry.mjs';
+import { catalogueLicense } from './update-registry.mjs';
 import {
   createLicenseAcceptanceRecord,
   evaluateRuntimeEntitlement,
@@ -26,6 +27,17 @@ import {
   verifyDetachedSignature,
   verifyEntitlementToken,
 } from '../sdk/runtime-loader.js';
+
+test('catalogue header follows the licence text independently of old releases', () => {
+  const bytes = Buffer.from('Sample terms\r\nVersion: 2.4\r\n');
+  const reg = { licenseVersion: '1.0', runtimes: { historical: { licenseVersion: '1.0' } } };
+  const next = { ...reg, ...catalogueLicense(bytes) };
+  assert.equal(next.licenseVersion, '2.4');
+  assert.equal(next.licenseSha256, sha256Hex(bytes));
+  assert.equal(next.runtimes.historical.licenseVersion, '1.0');
+  assert.throws(() => catalogueLicense(Buffer.from('Version: ..')), /Missing version/);
+  assert.match(catalogueLicense().licenseVersion, /^\d+\.\d+/);
+});
 
 function makeZip(entries) {
   const localParts = [];
