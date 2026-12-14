@@ -1,8 +1,8 @@
 {
   "$schema": "./schemas/registry.schema.json",
   "schemaVersion": 1,
-  "sequence": 21,
-  "updatedAt": "2026-12-14T06:33:53Z",
+  "sequence": 22,
+  "updatedAt": "2026-12-14T07:34:37Z",
   "repository": "https://github.com/f2i-com/zipp-extensions",
   "license": "LicenseRef-ZIPP-Runtime-Proprietary",
   "licenseVersion": "1.1",
@@ -27,19 +27,19 @@
   "revokedReleases": [],
   "runtimes": {
     "zipp-flash": {
-      "version": "0.0.5",
+      "version": "0.0.6",
       "adapterApiVersion": 1,
-      "tag": "flash-v0.0.5",
-      "archiveFile": "zipp-flash-0.0.5.zip",
-      "archiveBytes": 2427324,
-      "archiveSha256": "d06a41b0a617284415721f13d073c50dc833e5d26df8e58a0045b5375e62656a",
-      "manifestSha256": "d9392482b4de55cc39a1c63990c619117b1c80ae69c3be88080b61e2f2cc3264",
-      "sumsSha256": "b7ddbd7b4b069a7b375a28871e84c76caeb17560d5fb62f4f492c74b7eb25cc7",
+      "tag": "flash-v0.0.6",
+      "archiveFile": "zipp-flash-0.0.6.zip",
+      "archiveBytes": 2412326,
+      "archiveSha256": "4f8948bec5cf80a2bf5e85c20b83a2f64b75ee4b501db1e63be4bfeaaa096c79",
+      "manifestSha256": "36b195bee749572132c02c56a5177721be1d49ffc2bd0cebf2ec935d9fa759e6",
+      "sumsSha256": "e9066cc3c45ec54f7fb9957ff8eae78d96baf6451de65bc281a7d3422a885b41",
       "signatureKeyId": "zipp-ext-release-2026-1",
-      "publishedAt": "2026-12-14T05:46:59Z",
-      "sourceCommit": "67352020ebc0d357e6ab4571f8788e80a8ead1d2",
-      "wasmRawBytes": 3703344,
-      "wasmBrotliBytes": 1027604,
+      "publishedAt": "2026-12-14T07:02:18Z",
+      "sourceCommit": "77188f37e0a82f9c7066a12cffbb966f6bc596f3",
+      "wasmRawBytes": 3616564,
+      "wasmBrotliBytes": 1023569,
       "formats": [
         "swf",
         "zbc"
@@ -233,6 +233,46 @@
           "sourceCommit": "67352020ebc0d357e6ab4571f8788e80a8ead1d2",
           "wasmRawBytes": 3703344,
           "wasmBrotliBytes": 1027604,
+          "formats": [
+            "swf",
+            "zbc"
+          ],
+          "license": "LicenseRef-ZIPP-Runtime-Proprietary",
+          "licenseVersion": "1.1",
+          "licenseSha256": "ea2f3a011efb858b90249ef89ada6b54c50c9ab99549ce786df8b4e9af98beec",
+          "licensing": {
+            "licensor": "Website Live Pty Ltd",
+            "nonCommercialDevelopment": true,
+            "commercialEvaluationPermitted": true,
+            "commercialEvaluationDays": 30,
+            "publicHostingRequiresLicense": true,
+            "permittedDevelopmentHosts": [
+              "softn",
+              "oaiy"
+            ],
+            "commercialLicenseRequired": true,
+            "commercialLicensingUrl": "https://formlogic.com",
+            "licenseUrl": "https://github.com/f2i-com/zipp-extensions/blob/main/LICENSE-RUNTIMES.txt",
+            "redistributionRequiresPermission": true,
+            "sourceAvailable": false,
+            "userCodeUnencumbered": true
+          },
+          "experimental": false
+        },
+        "0.0.6": {
+          "version": "0.0.6",
+          "adapterApiVersion": 1,
+          "tag": "flash-v0.0.6",
+          "archiveFile": "zipp-flash-0.0.6.zip",
+          "archiveBytes": 2412326,
+          "archiveSha256": "4f8948bec5cf80a2bf5e85c20b83a2f64b75ee4b501db1e63be4bfeaaa096c79",
+          "manifestSha256": "36b195bee749572132c02c56a5177721be1d49ffc2bd0cebf2ec935d9fa759e6",
+          "sumsSha256": "e9066cc3c45ec54f7fb9957ff8eae78d96baf6451de65bc281a7d3422a885b41",
+          "signatureKeyId": "zipp-ext-release-2026-1",
+          "publishedAt": "2026-12-14T07:02:18Z",
+          "sourceCommit": "77188f37e0a82f9c7066a12cffbb966f6bc596f3",
+          "wasmRawBytes": 3616564,
+          "wasmBrotliBytes": 1023569,
           "formats": [
             "swf",
             "zbc"
