@@ -19,6 +19,13 @@ import { sha256Hex, signRawBytes } from './sign-artifact.mjs';
 import { verifyPackBuffer } from './verify-pack.mjs';
 import { verifyRegistryBytes } from './verify-registry.mjs';
 
+// Keep catalogue terms independent of the individual release being added.
+export function catalogueLicense(bytes = fs.readFileSync(new URL('../LICENSE-RUNTIMES.txt', import.meta.url))) {
+  const licenseVersion = /^Version:[ \t]*(\d+(?:\.\d+)+)[ \t]*\r?$/m.exec(bytes.toString('utf8'))?.[1];
+  if (!licenseVersion) throw new Error('Missing version in LICENSE-RUNTIMES.txt');
+  return { licenseVersion, licenseSha256: sha256Hex(bytes) };
+}
+
 function getOpt(args, flag) {
   const i = args.indexOf(flag);
   return i >= 0 ? args[i + 1] : undefined;
@@ -101,6 +108,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   existingReleases[record.version] = record;
   const nextReg = {
     ...reg,
+    ...catalogueLicense(),
     sequence: (Number(reg.sequence) || 0) + 1,
     updatedAt: new Date().toISOString().replace(/\.\d{3}Z$/, 'Z'),
     runtimes: {
