@@ -1,8 +1,8 @@
 {
   "$schema": "./schemas/registry.schema.json",
   "schemaVersion": 1,
-  "sequence": 30,
-  "updatedAt": "2026-12-29T09:38:16Z",
+  "sequence": 31,
+  "updatedAt": "2026-12-29T12:53:16Z",
   "repository": "https://github.com/f2i-com/zipp-extensions",
   "license": "LicenseRef-ZIPP-Runtime-Proprietary",
   "licenseVersion": "1.1",
@@ -382,19 +382,19 @@
       }
     },
     "zipp-dotnet": {
-      "version": "0.0.5",
+      "version": "0.0.6",
       "adapterApiVersion": 1,
-      "tag": "dotnet-v0.0.5",
-      "archiveFile": "zipp-dotnet-0.0.5.zip",
-      "archiveBytes": 2631657,
-      "archiveSha256": "bb7113b66069f0ad4a143a151d388c1a6514e332000624e9344d8b8e405cc22d",
-      "manifestSha256": "7aa30c28422ea723aa842c0cc6e3f44875de30cfd7af54e8b770bba9e6319a11",
-      "sumsSha256": "7ef09cf4583be00c71a7ace898703c8f63c17753c53dff1717ee6a936f2e93ff",
+      "tag": "dotnet-v0.0.6",
+      "archiveFile": "zipp-dotnet-0.0.6.zip",
+      "archiveBytes": 2643853,
+      "archiveSha256": "e0a5579d118d001555d77601e258c801794df04682fb32f53b2d1cc314d54948",
+      "manifestSha256": "3149559360588f0660f5e16484de3e0709ea33ee78fad14b17eb723954a8bb3c",
+      "sumsSha256": "505088f0d90164380e705f0aab59c04aa1eba92a646fb42b0b05d4d74996f03b",
       "signatureKeyId": "zipp-ext-release-2026-1",
-      "publishedAt": "2026-12-29T03:17:54Z",
-      "sourceCommit": "e7e08c1bb76f387ee2bb53a60e05d397f989043f",
-      "wasmRawBytes": 1730781,
-      "wasmBrotliBytes": 552399,
+      "publishedAt": "2026-12-29T12:06:31Z",
+      "sourceCommit": "3c46dc29193b7c05b04a5ee58e5a4b728c127000",
+      "wasmRawBytes": 1742480,
+      "wasmBrotliBytes": 558435,
       "formats": [
         "pe-managed",
         "vb6"
@@ -603,6 +603,49 @@
           "sourceCommit": "e7e08c1bb76f387ee2bb53a60e05d397f989043f",
           "wasmRawBytes": 1730781,
           "wasmBrotliBytes": 552399,
+          "formats": [
+            "pe-managed",
+            "vb6"
+          ],
+          "optionalModules": [
+            "vb6"
+          ],
+          "license": "LicenseRef-ZIPP-Runtime-Proprietary",
+          "licenseVersion": "1.1",
+          "licenseSha256": "ea2f3a011efb858b90249ef89ada6b54c50c9ab99549ce786df8b4e9af98beec",
+          "licensing": {
+            "licensor": "Website Live Pty Ltd",
+            "nonCommercialDevelopment": true,
+            "commercialEvaluationPermitted": true,
+            "commercialEvaluationDays": 30,
+            "publicHostingRequiresLicense": true,
+            "permittedDevelopmentHosts": [
+              "softn",
+              "oaiy"
+            ],
+            "commercialLicenseRequired": true,
+            "commercialLicensingUrl": "https://formlogic.com",
+            "licenseUrl": "https://github.com/f2i-com/zipp-extensions/blob/main/LICENSE-RUNTIMES.txt",
+            "redistributionRequiresPermission": true,
+            "sourceAvailable": false,
+            "userCodeUnencumbered": true
+          },
+          "experimental": false
+        },
+        "0.0.6": {
+          "version": "0.0.6",
+          "adapterApiVersion": 1,
+          "tag": "dotnet-v0.0.6",
+          "archiveFile": "zipp-dotnet-0.0.6.zip",
+          "archiveBytes": 2643853,
+          "archiveSha256": "e0a5579d118d001555d77601e258c801794df04682fb32f53b2d1cc314d54948",
+          "manifestSha256": "3149559360588f0660f5e16484de3e0709ea33ee78fad14b17eb723954a8bb3c",
+          "sumsSha256": "505088f0d90164380e705f0aab59c04aa1eba92a646fb42b0b05d4d74996f03b",
+          "signatureKeyId": "zipp-ext-release-2026-1",
+          "publishedAt": "2026-12-29T12:06:31Z",
+          "sourceCommit": "3c46dc29193b7c05b04a5ee58e5a4b728c127000",
+          "wasmRawBytes": 1742480,
+          "wasmBrotliBytes": 558435,
           "formats": [
             "pe-managed",
             "vb6"
